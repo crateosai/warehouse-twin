@@ -220,3 +220,31 @@ it('reads the exported ZIP as a downstream consumer and rejects missing balances
     await rm(dir, { recursive: true })
   }
 })
+
+it('verifies a saved replay ZIP with the same checks as an extracted bundle', async () => {
+  const { facility, events } = await bundle()
+  const dir = await mkdtemp(join(tmpdir(), 'verify-bundle-'))
+  try {
+    const files = documents(facility, events)
+    for (const [name, body] of Object.entries(files)) {
+      await writeFile(join(dir, name), new Uint8Array(await body.arrayBuffer()))
+    }
+    const path = join(dir, 'export.zip')
+    await writeFile(path, await archive(files))
+    const verify = (input: string) => spawnSync(process.execPath, ['scripts/verify-replay-bundle.mjs', input], { encoding: 'utf8' })
+    const directory = verify(dir)
+    expect(directory.status, directory.stderr).toBe(0)
+    expect(JSON.parse(directory.stdout)).toMatchObject({ site: 'KESTREL', events: 4 })
+    const zipped = verify(path)
+    expect(zipped.status, zipped.stderr).toBe(0)
+    expect(JSON.parse(zipped.stdout)).toEqual(JSON.parse(directory.stdout))
+
+    await writeFile(path, zipSync({ 'facility.json': new TextEncoder().encode(JSON.stringify(facility)) }))
+    const incomplete = verify(path)
+    expect(incomplete.status).toBe(1)
+    expect(incomplete.stdout).toBe('')
+    expect(incomplete.stderr).toContain('Missing events.epcis.json')
+  } finally {
+    await rm(dir, { recursive: true })
+  }
+})
