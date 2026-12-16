@@ -20,7 +20,7 @@ Select an image to open the full viewer screenshot. All four examples use synthe
 
 **Warehouse shift**
 
-[![Blue trucks pulling up to the loading docks](docs/images/warehouse-yard.png)](docs/images/warehouse-yard.png)
+[![Blue sleeper tractor with a white dry van backed up to a loading dock](docs/images/warehouse-yard.png)](docs/images/warehouse-yard.png)
 
 Follow a trailer from the yard to a dock, then switch to Shipping to see how orders leave the building.
 

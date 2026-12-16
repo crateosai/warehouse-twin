@@ -21,6 +21,13 @@ def test_private_paths(name):
         check_path(name)
 
 
+def test_renaming_retired_media_cannot_bypass_review(monkeypatch):
+    data = b'synthetic retired model'
+    monkeypatch.setattr('scripts.publication.RETIRED_MEDIA', {hashlib.sha256(data).hexdigest()})
+    with pytest.raises(ValueError, match='retired media'):
+        scan('models/another-name.glb', data)
+
+
 def test_rejects_changed_input():
     name = 'verification/fixtures/pick.csv'
     records = {name: ['schema-config-or-synthetic-data', hashlib.sha256(b'synthetic').hexdigest()]}

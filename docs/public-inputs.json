@@ -5,7 +5,7 @@
   ],
   "app/public/models/library.json": [
     "schema-config-or-synthetic-data",
-    "126346fe3aa319b037fa97766a0aec0d21527b179c855e3c80945fe15256dc12"
+    "c1ecadc6aa669190bdb0e57343eff0ab093e895778d7e24caa037dc24b7d952c"
   ],
   "app/public/models/order-picker.glb": [
     "model",
@@ -21,7 +21,7 @@
   ],
   "app/public/models/semi-truck.glb": [
     "model",
-    "dc4f5475fe687825b2c1c5ebc3b59c94f81be31d3c93d975564f2e1c70ea71f0"
+    "fda07451a1662ce8192053e2ac2c9c53138667ed0d1d69da2c92f8e7555cb2ed"
   ],
   "app/public/models/worker.glb": [
     "model",
@@ -65,11 +65,11 @@
   ],
   "app/src/ui/media/shift-dark.webp": [
     "demo-image",
-    "74d80f8176b31cb4bda7a6abc40de6dfcf24a6ae475d5f2a7ba1adca8b2ab32e"
+    "c973c194fedaec57ef9c5e26a82cfe2cac8538794cd93b1dcee9ef74fb67034b"
   ],
   "app/src/ui/media/shift-light.webp": [
     "demo-image",
-    "8a1c07ec70f41a9b1b4b39d7e1fd52369fddab2ff8a6bfdcd8be422fbf894180"
+    "5ee0b2eeef1704fcbb20a9b878e5d224a3cc7c92b171111b45f67355736db610"
   ],
   "app/src/ui/media/shuttle-dark.webp": [
     "demo-image",
@@ -109,7 +109,7 @@
   ],
   "docs/images/warehouse-yard.png": [
     "demo-image",
-    "f72a7597089a34d6105f0b74bb7e098c780e864aef4c0422a26d6e0671c2e1a5"
+    "1e791cdd217f23b911285f7159b1b2d011c744f7c39691b5e2cd068039eb0e23"
   ],
   "gateway/tsconfig.json": [
     "schema-config-or-synthetic-data",
@@ -289,11 +289,11 @@
   ],
   "package-lock.json": [
     "dependencies",
-    "4eb0167b7d2ebae42be173e10935e4257423f32ece28643b0def1de86ba980ed"
+    "5771f29e5f0130e87dedce61555f8d4a8b37efa43721b5a9edf824ebc0b86e93"
   ],
   "package.json": [
     "dependencies",
-    "15ce46ad12819b8191a572f98b144d9fff0cf4327eeb757d3ad80eb28982b4ce"
+    "f9cad157a7ec018bd6f190bd12fa22b46f3b6345f24c546ebb337b1df4286854"
   ],
   "schemas/facility.schema.json": [
     "schema-config-or-synthetic-data",

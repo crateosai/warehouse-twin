@@ -50,7 +50,19 @@ def check_path(name):
         raise ValueError('unapproved source path or type')
 
 
+# Retired tractor, its yard captures, and the noncommercial demo asset.
+RETIRED_MEDIA = {
+    'dc4f5475fe687825b2c1c5ebc3b59c94f81be31d3c93d975564f2e1c70ea71f0',
+    'f72a7597089a34d6105f0b74bb7e098c780e864aef4c0422a26d6e0671c2e1a5',
+    '74d80f8176b31cb4bda7a6abc40de6dfcf24a6ae475d5f2a7ba1adca8b2ab32e',
+    '8a1c07ec70f41a9b1b4b39d7e1fd52369fddab2ff8a6bfdcd8be422fbf894180',
+    'ee1b00ceb63a1f4138c2f9b9421b3b9bd946eecad7221f0939eabddf1a66176d',
+}
+
+
 def scan(name, data, terms=()):
+    if Path(name).suffix in MEDIA and hashlib.sha256(data).hexdigest() in RETIRED_MEDIA:
+        raise ValueError('retired media cannot be published')
     if terms and any(term in data.lower() for term in terms):
         raise ValueError('restricted term')
     if name.endswith('.gz'):
