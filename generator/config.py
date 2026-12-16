@@ -1004,6 +1004,10 @@ def _overlay(instance: Any, data: dict, path: str) -> Any:
             if not isinstance(value, (list, tuple)) or len(value) != len(current):
                 raise ConfigError(f"{path}{key} expects {len(current)} values")
             updates[key] = tuple(type(c)(v) for c, v in zip(current, value))
+        elif isinstance(current, bool):
+            if not isinstance(value, bool):
+                raise ConfigError(f"{path}{key} must be a boolean")
+            updates[key] = value
         elif is_dataclass(current):
             # A block is set field by field: a bare value would land in its first field.
             raise ConfigError(f"{path}{key} is a block of settings and takes an object")
