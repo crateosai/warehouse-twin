@@ -41,7 +41,7 @@
       "boundsM": [[2.8, 3.1], [4, 4.3], [15.8, 16.2]],
       "label": "Articulated tractor and dry van",
       "license": "Apache-2.0",
-      "source": ["scripts/build-semi-truck.py"]
+      "source": ["scripts/build-highway-rig.py"]
     }
   ]
 }
