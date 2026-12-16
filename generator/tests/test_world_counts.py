@@ -21,6 +21,6 @@ def test_world_count_validation_rejects_values_before_generation(flag, value, se
         generate.build_config(generate.parse_args([flag, value]))
 
 
-def test_world_accepts_a_day_without_orders_or_receipts():
-    world = generate.build_config(generate.parse_args(["--skus", "1", "--orders", "0", "--asns", "0", "--seed", "0"])).world
-    assert (world.skus, world.orders, world.inbound_asns, world.seed) == (1, 0, 0, 0)
+def test_world_accepts_an_empty_day_without_an_assortment():
+    world = generate.build_config(generate.parse_args(["--skus", "0", "--orders", "0", "--asns", "0", "--seed", "0"])).world
+    assert (world.skus, world.orders, world.inbound_asns, world.seed) == (0, 0, 0, 0)
