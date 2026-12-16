@@ -8,7 +8,7 @@ The demo AMR is an original procedural model built from boxes and cylinders. Its
 
 The AMR script uses the demo's mounting points and replay envelope. The model uses no external meshes, images, textures, or reference renders. The model and its source use the [project license](../LICENSE).
 
-The README screenshot shows a close-up of a worker and robot at 09:30 in the synthetic robot picking demo. The camera looks from (88.7, 2.85, 35.3) toward (85, 1.02, 31.85) in metres. The twelve WebP previews in `app/src/ui/media/` are light and dark views of synthetic scenes in Twin. The `shift` and `robot-picking` pairs show the standard demos. The `cart`, `robots` and `shuttle` pairs show the three study layouts. The `small` pair shows the guided import example.
+The README screenshot shows a close-up of a worker and robot at 09:30 in the synthetic robot picking demo. The camera looks from (88.7, 2.85, 35.3) toward (85, 1.02, 31.85) in metres. The four gallery screenshots show the yard, shuttle storage, robot-assisted picking and the sample import in the same viewer. The twelve WebP previews in `app/src/ui/media/` are light and dark views of synthetic scenes in Twin. The `shift` and `robot-picking` pairs show the standard demos. The `cart`, `robots` and `shuttle` pairs show the three study layouts. The `small` pair shows the guided import example.
 
 These project illustrations use the [project license](../LICENSE). The [input inventory](public-inputs.json) identifies the exact files. When replacing a preview, capture the corresponding synthetic example with the repository models and record any additional artwork and its license here.
 

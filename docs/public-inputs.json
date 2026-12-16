@@ -91,9 +91,25 @@
     "schema-config-or-synthetic-data",
     "e704c197e787fbc61165f34ed4b768449282f566ad574e47ff8583372e662e92"
   ],
+  "docs/images/robot-aisles.png": [
+    "demo-image",
+    "697c818c069525f59f5836f84156b80f5d0da55d98a50ca907bdbc6a51b9fee1"
+  ],
+  "docs/images/sample-import.png": [
+    "demo-image",
+    "59f26e6cb306a24baf3b76f5f6aa03787ec558c8d107aa319daab343132ffb9f"
+  ],
+  "docs/images/shuttle-storage.png": [
+    "demo-image",
+    "1b21c3ab691a8b2a391df0f49c6a0fc8092a5b5e3f324cab38f1ffb62d19cf33"
+  ],
   "docs/images/warehouse-replay.png": [
     "demo-image",
     "3e79a7862a472d179cfdcea3b2f7c13a08ef45901f8057ab416115818ca730bd"
+  ],
+  "docs/images/warehouse-yard.png": [
+    "demo-image",
+    "f72a7597089a34d6105f0b74bb7e098c780e864aef4c0422a26d6e0671c2e1a5"
   ],
   "gateway/tsconfig.json": [
     "schema-config-or-synthetic-data",
