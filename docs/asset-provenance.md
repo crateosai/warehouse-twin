@@ -4,7 +4,7 @@ The worker, order picker, and pallet in the standalone viewer are built from geo
 
 The AMR script uses the demo's mounting points and replay envelope. The model uses no external meshes, images, textures, or reference renders. The model and its source use the [project license](../LICENSE).
 
-The README screenshot shows the conventional warehouse generated from seed 42. The twelve WebP previews in `app/src/ui/media/` are light and dark views of synthetic scenes in Twin. The `shift` and `robot-picking` pairs show the standard demos. The `cart`, `robots` and `shuttle` pairs show the three study layouts. The `small` pair shows the guided import example.
+The README screenshot shows the Robot zone at 09:30 in the synthetic robot picking demo. The twelve WebP previews in `app/src/ui/media/` are light and dark views of synthetic scenes in Twin. The `shift` and `robot-picking` pairs show the standard demos. The `cart`, `robots` and `shuttle` pairs show the three study layouts. The `small` pair shows the guided import example.
 
 These project illustrations use the [project license](../LICENSE). The [input inventory](public-inputs.json) identifies the exact files. When replacing a preview, capture the corresponding synthetic example with the repository models and record any additional artwork and its license here.
 

@@ -1,6 +1,6 @@
 # Public roadmap
 
-CrateOS Twin is a framework for building warehouse digital twins. You can [run a synthetic shift](../README.md#run-the-demos) or replay recorded events today. To call a deployment a digital twin, identify what it tracks at a real site and measure [how closely and how often it matches the site](evidence.md).
+Warehouse Twin is a framework for building warehouse digital twins. You can [run a synthetic shift](../README.md#run-the-demos) or replay recorded events today. To call a deployment a digital twin, identify what it tracks at a real site and measure [how closely and how often it matches the site](evidence.md).
 
 **Available** covers features you can try now. **Next** describes the improvements we plan to tackle first. **Exploring** lists ideas we’d like to test with contributors. We haven’t set delivery dates.
 

@@ -1,4 +1,4 @@
-# Extend CrateOS Twin
+# Extend Warehouse Twin
 
 | Change | Entry point | Proof to include |
 |---|---|---|

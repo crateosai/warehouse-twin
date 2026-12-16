@@ -1,6 +1,6 @@
-# CrateOS Twin
+# Warehouse Twin
 
-CrateOS Twin is an open-source framework for building warehouse digital twins. In this developer preview, you can replay warehouse records in 3D, follow a synthetic robot shift and compare simulated changes to parts of a warehouse.
+Warehouse Twin is an open-source framework for building warehouse digital twins. In this developer preview, you can replay warehouse records in 3D, follow a synthetic robot shift and compare simulated changes to parts of a warehouse.
 
 A pick record tells you which bin an item came from and when. It can’t tell you how a worker got there. Twin labels estimated routes separately.
 
@@ -8,7 +8,7 @@ A pick record tells you which bin an item came from and when. It can’t tell yo
 
 The demos simulate warehouse activity. Importing your own records gives you a replay. To build a digital twin of a real warehouse, decide what you need to track, connect a source of observations and measure how often and how closely the model matches the site. Document how you resolve discrepancies. The [live pick demo](docs/live-quickstart.md) shows how to connect a synthetic feed. See [what the replay can tell you](docs/evidence.md) and the [public roadmap](docs/roadmap.md).
 
-![Standard viewer showing a synthetic shift, units handled, elapsed time and five alerts](docs/images/warehouse-replay.png)
+![Warehouse Twin replay showing robots moving between storage racks during a synthetic picking shift](docs/images/warehouse-replay.png)
 
 ## Run the demos
 

@@ -1,6 +1,6 @@
 {
-  "name": "crateos-twin",
-  "version": "0.1.0",
+  "name": "warehouse-twin",
+  "version": "0.1.1",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",

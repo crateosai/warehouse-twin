@@ -81,7 +81,7 @@
   ],
   "docs/images/warehouse-replay.png": [
     "demo-image",
-    "7b22f7adc46ddc06e26a6c11423a438a87075007112ee2b247ac2b703566bf5a"
+    "0837b735d82ae203c01cd32bb98bc3965949b03e04acc5641709c7f02bfd9772"
   ],
   "gateway/tsconfig.json": [
     "schema-config-or-synthetic-data",
@@ -261,15 +261,15 @@
   ],
   "package-lock.json": [
     "dependencies",
-    "fc9b9c458b7e129c5f91a5373b7288d7bbbbf7448059dd74b440d1b95b18db6a"
+    "a7e8710c47578ef21d27fc0cce77b55ef63b7c56953eae79c8961cbba87f6b5e"
   ],
   "package.json": [
     "dependencies",
-    "899fa4794c798474373d49cccaa1744cd7e7d431ee47863ce17561a13faa33d2"
+    "967b30ed5adfbf00bb966dcee8e32fe1de3d1d2369cd81661671e4b0a679bd37"
   ],
   "schemas/facility.schema.json": [
     "schema-config-or-synthetic-data",
-    "50ace544841240f0c212732ecf8495286b04bb30f23e8146217d91dd4c1b83b7"
+    "fa84277d44912c828abbc8a52eebe8b88adc09db7686aad64cae8dbf3032894d"
   ],
   "schemas/fixtures/live-v1.json": [
     "schema-config-or-synthetic-data",
@@ -277,7 +277,7 @@
   ],
   "schemas/live-v1.schema.json": [
     "schema-config-or-synthetic-data",
-    "2ed45ef8b6447d7f1344c5f15640328a9fe53b91f265fe934ddc143855fe8ed8"
+    "11d4b162082392f277c5d1081a24873ebb9b489a932c8af12a4b3710a9f3af32"
   ],
   "schemas/stock-balance.schema.json": [
     "schema-config-or-synthetic-data",
@@ -313,10 +313,10 @@
   ],
   "verification/package-lock.json": [
     "dependencies",
-    "069f4d1ef5fb8dacd529008e26cec9a4bd50360573904a6931187b6fbb392593"
+    "82b9e0e464400da2e75c2d160875826390ae9f0219dc6bac5eb0fdf57b1724a3"
   ],
   "verification/package.json": [
     "dependencies",
-    "ccf850020b6351ace6d1bdc174fe11fa9cf7f646eed7a4aa207123c53c28f6b7"
+    "94fe1b9e25860fd9868b86ee9d25cc7ff5b40d22e3606a55c3d836be0843c894"
   ]
 }

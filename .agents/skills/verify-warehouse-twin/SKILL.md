@@ -1,9 +1,9 @@
 ---
-name: verify-crateos-twin
-description: Verify warehouse replay, data contracts, or AMR behavior in the CrateOS Twin repository. Use when a change needs runnable evidence against the synthetic demos or the recorded warehouse replay baseline.
+name: verify-warehouse-twin
+description: Verify warehouse replay, data contracts, or AMR behavior in the Warehouse Twin repository. Use when a change needs runnable evidence against the synthetic demos or the recorded warehouse replay baseline.
 ---
 
-# Verify CrateOS Twin
+# Verify Warehouse Twin
 
 For edits confined to `README.md`, `CONTRIBUTING.md` or Markdown under `docs/`, use the short documentation path in `CONTRIBUTING.md`. Check the affected text and publication rules, fill in Claim and Evidence and let CI run the subsystem suite. Skip the post-CI comment.
 

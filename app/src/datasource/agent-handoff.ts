@@ -4,7 +4,7 @@ const maxBytes = 128 * 1024 * 1024
 const encoder = new TextEncoder()
 const instructions = `# Build a warehouse replay
 
-Open this handoff with your coding agent in a checkout of CrateOS Twin. Ask it to read
+Open this handoff with your coding agent in a checkout of Warehouse Twin. Ask it to read
 .agents/skills/build-warehouse-twin/SKILL.md and build a replay from the supplied files.
 
 Run npm run -s guide -- show warehouse-drop for the task and verification steps.
