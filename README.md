@@ -2,17 +2,69 @@
 
 Warehouse Twin is an open-source framework for building warehouse digital twins. In this developer preview, you can replay warehouse records in 3D, follow a synthetic robot shift and compare simulated changes to parts of a warehouse.
 
+![Warehouse Twin replay showing a warehouse worker and a mobile robot at a picking station during a synthetic shift](docs/images/warehouse-replay.png)
+
 A pick record tells you which bin an item came from and when. It can’t tell you how a worker got there. Twin labels estimated routes separately.
 
 ## What qualifies as a digital twin?
 
 The demos simulate warehouse activity. Importing your own records gives you a replay. To build a digital twin of a real warehouse, decide what you need to track, connect a source of observations and measure how often and how closely the model matches the site. Document how you resolve discrepancies. The [live pick demo](docs/live-quickstart.md) shows how to connect a synthetic feed. See [what the replay can tell you](docs/evidence.md) and the [public roadmap](docs/roadmap.md).
 
-![Warehouse Twin replay showing a warehouse worker and a mobile robot at a picking station during a synthetic shift](docs/images/warehouse-replay.png)
+## Explore the examples
+
+Select an image to open the full viewer screenshot. All four examples use synthetic data.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Warehouse shift**
+
+[![Blue trucks pulling up to the loading docks](docs/images/warehouse-yard.png)](docs/images/warehouse-yard.png)
+
+Follow a trailer from the yard to a dock, then switch to Shipping to see how orders leave the building.
+
+</td>
+<td width="50%" valign="top">
+
+**Shuttle storage**
+
+[![Shuttle racks, lifts and conveyors viewed from above](docs/images/shuttle-storage.png)](docs/images/shuttle-storage.png)
+
+Trace a tote from a storage aisle to a worker at the conveyor.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Robot-assisted picking**
+
+[![Mobile robots and workers in parallel picking aisles](docs/images/robot-aisles.png)](docs/images/robot-aisles.png)
+
+Watch robots carry cartons between workers. Open Cart picking to see the same orders handled with carts.
+
+</td>
+<td width="50%" valign="top">
+
+**Sample import**
+
+[![Small warehouse with four rows of shelving and an entry point](docs/images/sample-import.png)](docs/images/sample-import.png)
+
+Replay four recorded picks and check the stock changes against the sample files. No worker routes are recorded.
+
+</td>
+</tr>
+</table>
 
 ## Run the demos
 
-[Run from source](#run-from-source) or, when a release is available, download `warehouse-replay.zip` and `warehouse-replay.sha256` from [Releases](https://github.com/crateosai/warehouse-twin/releases). Verify the ZIP from the download directory with `shasum -a 256 -c warehouse-replay.sha256`. Extract it, then start a local HTTP server with Python 3 from the extracted folder.
+[Run from source](#run-from-source) or choose one ZIP and its matching `.sha256` file from [Releases](https://github.com/crateosai/warehouse-twin/releases).
+
+- **warehouse-replay.zip** includes Warehouse shift, Robot picking and the sample import.
+- **warehouse-study.zip** adds Cart picking, Shuttle storage and Robot-assisted picking.
+
+Verify your download with `shasum -a 256 -c warehouse-replay.sha256` or `shasum -a 256 -c warehouse-study.sha256`. Extract the ZIP, then start a local HTTP server with Python 3 from the extracted folder.
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
