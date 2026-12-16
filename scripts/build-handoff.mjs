@@ -14,13 +14,14 @@ const requireValue = (ok, message) => {
   if (!ok) throw Error(message)
 }
 requireValue(
-  archive && mapping && output,
+  archive && mapping && output && process.argv.length === 5,
   'Usage: npm run build:handoff -- <ZIP> <reviewed mapping.json> <new output directory>',
 )
 const source = await readFile(archive)
 const digest = (data) => createHash('sha256').update(data).digest('hex')
 const map = JSON.parse(await readFile(mapping, 'utf8'))
 const { site, name, timeZone, columns, plan } = map
+const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 requireValue(
   map.version === 1 &&
     map.scope === 'confirmed-unit-picks' &&
@@ -49,6 +50,11 @@ function input(filename) {
   requireValue(path.startsWith('inputs/') && files[path]?.length === bytes, 'Invalid input: ' + filename)
   return files[path]
 }
+requireValue(
+  record(plan) && typeof plan.file === 'string' && Array.isArray(plan.boundsPx) &&
+    plan.boundsPx.length === 4 && record(plan.racksPx) && record(columns),
+  'Mapping requires a floor plan and a CSV column map',
+)
 input(plan.file)
 const [left, top, right, bottom] = plan.boundsPx
 const { widthM: w, depthM: d, ceilingM: h, rackHeightM: height } = plan
