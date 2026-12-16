@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Twin stock balance v1",
+  "type": "object",
+  "required": ["version", "site", "location", "sku", "unit", "windowStart", "windowEnd", "mode", "sourceKind", "datasetId", "inventoryOrigin", "opening", "closing"],
+  "properties": {
+    "version": { "const": "1.0.0" },
+    "site": { "type": "string", "minLength": 1 },
+    "location": { "type": "string", "minLength": 1 },
+    "sku": { "type": "string", "minLength": 1 },
+    "unit": { "const": "lowest-pickable-unit" },
+    "windowStart": { "type": "integer", "description": "UTC epoch milliseconds" },
+    "windowEnd": { "type": "integer", "description": "UTC epoch milliseconds" },
+    "mode": { "enum": ["recorded", "reconstructed", "synthetic"] },
+    "sourceKind": { "enum": ["imported", "synthetic", null] },
+    "datasetId": { "type": ["string", "null"] },
+    "inventoryOrigin": { "enum": ["observed", "derived", "modeled", "synthetic", null] },
+    "opening": { "type": "number", "minimum": 0 },
+    "closing": { "type": "number", "minimum": 0 }
+  }
+}

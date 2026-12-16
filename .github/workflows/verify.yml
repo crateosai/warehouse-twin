@@ -1,0 +1,195 @@
+name: Verify Twin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      live_profile:
+        description: Run the full one-hour live gateway profile
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: twin-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  warehouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: 'generator/requirements*.txt'
+      - run: npm ci
+      - run: python -m pip install --require-hashes -r generator/requirements-dev.txt
+      - run: npm run prepare:demo
+      - run: npm run typecheck
+      - run: npm run typecheck:gateway
+      - name: Require component discovery, typed handoffs and pallet wrapper acceptance
+        run: npm run verify:composition
+      - name: Verify publication regressions, subsystem ownership, consumer tests and stock output
+        run: npm run verify:subsystems
+        env:
+          TWIN_SCALE_REPORT: ${{ runner.temp }}/twin-scale.json
+      - run: npm run import:csv -- verification/fixtures/pick.csv app/public/dataset/facility.json "$RUNNER_TEMP/csv-warehouse"
+      - run: npm run verify:bundle -- "$RUNNER_TEMP/csv-warehouse"
+      - name: Reject a CSV pick whose SKU is missing from the facility
+        run: |
+          sed 's/SKU-0193/UNKNOWN-SKU/' verification/fixtures/pick.csv > "$RUNNER_TEMP/unknown-sku.csv"
+          if npm run import:csv -- "$RUNNER_TEMP/unknown-sku.csv" app/public/dataset/facility.json "$RUNNER_TEMP/invalid-import" > "$RUNNER_TEMP/invalid-import.log" 2>&1; then
+            echo 'The importer accepted an unknown SKU.'
+            exit 1
+          fi
+          grep -F 'unknown sku "UNKNOWN-SKU"' "$RUNNER_TEMP/invalid-import.log"
+          test ! -e "$RUNNER_TEMP/invalid-import"
+      - name: Keep extra records and CSV columns from the synthetic records example
+        run: |
+          npm run import:csv -- verification/fixtures/master-records/events.csv verification/fixtures/master-records/facility.json "$RUNNER_TEMP/records-warehouse" | tee "$RUNNER_TEMP/records-import.log"
+          grep -F 'Kept as event attributes, not interpreted: lot, pick_list, reason_code' "$RUNNER_TEMP/records-import.log"
+          npm run verify:bundle -- "$RUNNER_TEMP/records-warehouse"
+      - name: Stage a synthetic import in the local development path
+        run: cp -R "$RUNNER_TEMP/csv-warehouse" app/public/dataset/imported
+      - run: npm run build
+      - name: Verify the build excludes local imports
+        run: |
+          test ! -e app/dist/dataset/imported
+          diff -qr --exclude=imported app/public/dataset app/dist/dataset
+      - name: Verify the model library and shipped copies
+        run: python scripts/verify_assets.py --dist app/dist
+      - name: Verify the license and bundled notices
+        run: |
+          cmp LICENSE app/dist/LICENSE
+          cmp NOTICE app/dist/NOTICE
+          test -s app/dist/THIRD_PARTY_NOTICES.md
+      - name: Verify the warehouse and EPCIS schemas
+        run: |
+          # verify-schemas.py checks the pinned SHA-256 before parsing.
+          curl --fail --silent --show-error --location https://ref.gs1.org/standards/epcis/2.0.1/epcis-json-schema.json --output "$RUNNER_TEMP/epcis-schema.json"
+          python scripts/verify-schemas.py "$RUNNER_TEMP/epcis-schema.json" app/public/dataset app/public/dataset/amr "$RUNNER_TEMP/csv-warehouse" "$RUNNER_TEMP/records-warehouse"
+          python scripts/verify-live-schema.py
+      - name: Install browser verification dependencies
+        run: |
+          npm ci --prefix verification
+          npm exec --prefix verification -- playwright install --with-deps chromium
+      - name: Verify the warehouse replay and AMR demos in Chromium
+        run: |
+          preview=$(mktemp -d)
+          cp -R app/dist/. "$preview/"
+          node verification/prepare-contract-cases.mjs "$preview"
+          node verification/prepare-component-cases.mjs "$preview"
+          python scripts/verify-schemas.py "$RUNNER_TEMP/epcis-schema.json" "$preview/dataset/sorter-pack" "$preview/dataset/sorter-conveyor"
+          python scripts/verify-schemas.py "$RUNNER_TEMP/epcis-schema.json" "$preview/dataset/shuttle-standalone" "$preview/dataset/shuttle-conveyor"
+          cp -R "$RUNNER_TEMP/csv-warehouse" "$preview/dataset/csv-pick"
+          python -m http.server 8812 --bind 127.0.0.1 --directory "$preview" > "$RUNNER_TEMP/twin-preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8812/ > /dev/null
+          npm run verify:handoff -- http://127.0.0.1:8812/ "$RUNNER_TEMP/owner-handoff"
+          python scripts/verify-schemas.py "$RUNNER_TEMP/epcis-schema.json" "$RUNNER_TEMP/owner-handoff/bundle"
+          node verification/pallet-wrapper.mjs http://127.0.0.1:8812/ "$RUNNER_TEMP/pallet-wrapper.png"
+          node verification/study-library.mjs http://127.0.0.1:8812/
+          node verification/warehouse-library.mjs http://127.0.0.1:8812/ "$RUNNER_TEMP/library-browser"
+          npm --prefix verification run browser -- 'http://127.0.0.1:8812/?fidelity=simple' "$RUNNER_TEMP/twin-browser" --milestone
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: warehouse-browser-evidence
+          path: |
+            ${{ runner.temp }}/twin-browser/
+            ${{ runner.temp }}/pallet-wrapper.png
+            ${{ runner.temp }}/library-browser/
+            ${{ runner.temp }}/twin-preview.log
+            ${{ runner.temp }}/twin-scale.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Package the verified replay
+        run: |
+          python scripts/package-replay.py "$RUNNER_TEMP/warehouse-replay.zip" > "$RUNNER_TEMP/warehouse-replay.sha256"
+          python scripts/verify_release.py "$RUNNER_TEMP/warehouse-replay.zip" "$(git rev-parse HEAD)"
+          unzip -p "$RUNNER_TEMP/warehouse-replay.zip" START-HERE.txt | grep -Fx "$(git rev-parse HEAD)"
+          git archive --format=zip --prefix=warehouse-twin/ HEAD -o "$RUNNER_TEMP/source.zip"
+          (cd "$RUNNER_TEMP" && sha256sum source.zip > source.sha256 && sha256sum -c source.sha256 warehouse-replay.sha256)
+          unzip -p "$RUNNER_TEMP/warehouse-replay.zip" help.json | cmp - app/dist/help.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: warehouse-replay-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/warehouse-replay.zip
+            ${{ runner.temp }}/warehouse-replay.sha256
+            ${{ runner.temp }}/source.zip
+            ${{ runner.temp }}/source.sha256
+          if-no-files-found: error
+      - name: Package the live candidate
+        run: |
+          npm run build:live
+          python scripts/package-replay.py --live "$RUNNER_TEMP/warehouse-live.zip" > "$RUNNER_TEMP/warehouse-live.sha256"
+          python scripts/verify_release.py "$RUNNER_TEMP/warehouse-live.zip" "$(git rev-parse HEAD)" --live
+      - name: Verify the packaged live gateway and Chromium viewer
+        env:
+          FULL_LIVE_PROFILE: ${{ inputs.live_profile }}
+        run: |
+          set -euo pipefail
+          release=$(mktemp -d)
+          unzip -q "$RUNNER_TEMP/warehouse-live.zip" -d "$release"
+          export TWIN_LIVE_STATIC="$release"
+          export TWIN_LIVE_FACILITY="$release/dataset/facility.json"
+          export TWIN_LIVE_SOURCE_ID=synthetic-wms
+          export TWIN_LIVE_PORT=8813
+          TWIN_LIVE_READER_TOKEN=$(openssl rand -hex 32)
+          TWIN_LIVE_PRODUCER_TOKEN=$(openssl rand -hex 32)
+          export TWIN_LIVE_READER_TOKEN TWIN_LIVE_PRODUCER_TOKEN
+          printf '::add-mask::%s\n' "$TWIN_LIVE_READER_TOKEN" "$TWIN_LIVE_PRODUCER_TOKEN"
+          npm --prefix verification run live:fixtures
+          node verification/live-crash.mjs "$release/gateway/main.mjs" "$TWIN_LIVE_FACILITY" "$RUNNER_TEMP/twin-live-crash"
+          for check in browser profile; do
+            (
+              state=$(mktemp -d)
+              export TWIN_LIVE_STATE="$state/live.sqlite"
+              node "$release/gateway/main.mjs" > "$RUNNER_TEMP/live-gateway-$check.log" 2>&1 &
+              export TWIN_LIVE_GATEWAY_PID=$!
+              trap 'kill "$TWIN_LIVE_GATEWAY_PID" 2>/dev/null || true; wait "$TWIN_LIVE_GATEWAY_PID" || true' EXIT
+              origin=http://127.0.0.1:8813
+              curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 "$origin" > /dev/null
+              if [[ "$check" == browser ]]; then
+                npm --prefix verification run live:browser -- "$origin" "$TWIN_LIVE_FACILITY" "$RUNNER_TEMP/twin-live-browser"
+                node "$release/gateway/feed.mjs" "$origin" "$TWIN_LIVE_FACILITY" --events 3 --rate 10
+              elif [[ "$FULL_LIVE_PROFILE" == true ]]; then
+                npm --prefix verification run profile:live -- "$origin" "$TWIN_LIVE_FACILITY" "$RUNNER_TEMP/twin-live-profile"
+              else
+                npm --prefix verification run profile:live -- "$origin" "$TWIN_LIVE_FACILITY" "$RUNNER_TEMP/twin-live-profile" --steady-seconds 20 --burst-seconds 1
+              fi
+            )
+          done
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: warehouse-live-evidence
+          path: |
+            ${{ runner.temp }}/twin-live-browser/
+            ${{ runner.temp }}/twin-live-crash/
+            ${{ runner.temp }}/twin-live-profile/
+            ${{ runner.temp }}/live-gateway-browser.log
+            ${{ runner.temp }}/live-gateway-profile.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v6
+        with:
+          name: warehouse-live-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/warehouse-live.zip
+            ${{ runner.temp }}/warehouse-live.sha256

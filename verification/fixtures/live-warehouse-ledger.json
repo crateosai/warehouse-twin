@@ -1,0 +1,8 @@
+{
+  "message_id": "PICK-000027",
+  "distribution_center": "DC-01",
+  "confirmed_at": "2026-06-15T05:34:43.466-04:00",
+  "bin_code": "A11E01-L0",
+  "item_code": "SKU-0193",
+  "picked": { "count": 5, "unit": "EACH" }
+}

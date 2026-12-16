@@ -1,0 +1,66 @@
+@import './styles/twin-tokens.css';
+
+@config '../tailwind.config.js';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(222 47% 11%);
+  --card: hsl(0 0% 100%);
+  --muted: hsl(214 32% 94%);
+  --muted-foreground: hsl(215 16% 42%);
+  --primary: hsl(226 69% 43%);
+  --primary-foreground: hsl(0 0% 100%);
+  --accent: hsl(226 60% 81%);
+  --border: hsl(214 21% 84%);
+  --destructive: hsl(0 70% 42%);
+  --destructive-foreground: hsl(0 0% 100%);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: hsl(225 10% 8%);
+  --foreground: hsl(220 12% 95%);
+  --card: hsl(225 9% 14%);
+  --muted: hsl(225 8% 22%);
+  --muted-foreground: hsl(220 9% 72%);
+  --primary: hsl(225 12% 93%);
+  --primary-foreground: hsl(225 12% 12%);
+  --accent: hsl(227 36% 45%);
+  --border: hsl(225 8% 29%);
+  --destructive: hsl(0 65% 45%);
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-background text-foreground; }
+
+body { font-family: var(--font-sans, system-ui, sans-serif); }
+.study-editor, .study-editor label { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.study-editor label { @apply grid gap-1 text-sm; }
+.study-editor select, .study-editor input {
+  @apply w-full min-w-0 rounded-lg border border-border bg-card px-3 py-2 text-foreground;
+}
+.workbench th, .workbench td {
+  @apply border-b border-border px-3 py-2 text-left align-top;
+  min-width: 9rem;
+  overflow-wrap: anywhere;
+}
+.workbench th { @apply font-medium; }
+.workbench td small { @apply mt-1 block text-xs; }
+@media (max-width: 640px) {
+  .workbench th:first-child { @apply sticky left-0 bg-card; min-width: 7rem; }
+  .workbench { padding: .875rem; }
+}
+
+.viewer-header > :first-child > div {
+  @apply border-l border-border pl-3;
+}
+@media (max-width: 1023px) {
+  .viewer-header > :first-child > div { display: none; }
+}
+@media (max-width: 639px) {
+  .viewer-header { @apply flex-wrap gap-1; }
+  .viewer-header > :last-child { @apply justify-start gap-1; }
+}

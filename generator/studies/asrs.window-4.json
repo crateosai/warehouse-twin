@@ -1,0 +1,23 @@
+{
+  "name": "Shuttle module: a release window of 4 source totes a station instead of 6",
+  "policy": {
+    "roster": {
+      "order_pickers": 0,
+      "case_pickers": 0,
+      "bulk_forklifts": 0,
+      "packers": 0,
+      "gtp_pickers": 6,
+      "decanters": 11,
+      "replen_trucks": 4,
+      "palletizers": 1,
+      "putaway_trucks": 1,
+      "receivers": 1,
+      "shippers": 1,
+      "loaders": 2
+    },
+    "putaway_to": "free",
+    "asrs": {
+      "station_queue": 4
+    }
+  }
+}

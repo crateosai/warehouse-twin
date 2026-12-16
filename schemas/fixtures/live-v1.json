@@ -1,0 +1,68 @@
+{
+  "snapshot": {
+    "version": 1,
+    "projectionVersion": 1,
+    "cursor": { "site": "DC-DEMO", "epoch": "fixture-epoch", "revision": "fixture-revision", "sequence": 1 },
+    "floor": { "site": "DC-DEMO", "epoch": "fixture-epoch", "revision": "fixture-revision", "sequence": 0 },
+    "source": {
+      "sourceId": "demo-wms", "checkedAt": 1780308000500, "staleAfterMs": 30000, "incomplete": false, "reason": null
+    },
+    "picks": [
+      {
+        "id": "pick-001", "eventId": "urn:crateos:twin:event:pick-001", "location": "A11E01-L0", "sku": "SKU-0193",
+        "quantity": 5, "eventTime": 1780308000000, "receivedAt": 1780308000500
+      }
+    ],
+    "receivedAt": 1780308000500
+  },
+  "history": {
+    "version": 1,
+    "cursor": { "site": "DC-DEMO", "epoch": "fixture-epoch", "revision": "fixture-revision", "sequence": 1 },
+    "floor": { "site": "DC-DEMO", "epoch": "fixture-epoch", "revision": "fixture-revision", "sequence": 0 },
+    "events": [
+      {
+        "type": "pick",
+        "cursor": { "site": "DC-DEMO", "epoch": "fixture-epoch", "revision": "fixture-revision", "sequence": 1 },
+        "previous": { "site": "DC-DEMO", "epoch": "fixture-epoch", "revision": "fixture-revision", "sequence": 0 },
+        "pick": {
+          "id": "pick-001", "eventId": "urn:crateos:twin:event:pick-001", "location": "A11E01-L0", "sku": "SKU-0193",
+          "quantity": 5, "eventTime": 1780308000000, "receivedAt": 1780308000500
+        }
+      }
+    ]
+  },
+  "pickFrame": {
+    "type": "pick",
+    "cursor": { "site": "DC-DEMO", "epoch": "fixture-epoch", "revision": "fixture-revision", "sequence": 1 },
+    "previous": { "site": "DC-DEMO", "epoch": "fixture-epoch", "revision": "fixture-revision", "sequence": 0 },
+    "pick": {
+      "id": "pick-001", "eventId": "urn:crateos:twin:event:pick-001", "location": "A11E01-L0", "sku": "SKU-0193",
+      "quantity": 5, "eventTime": 1780308000000, "receivedAt": 1780308000500
+    }
+  },
+  "statusFrame": {
+    "type": "status",
+    "serverTime": 1780308000500,
+    "source": {
+      "sourceId": "demo-wms", "checkedAt": null, "staleAfterMs": 30000, "incomplete": true, "reason": "Source coverage incomplete"
+    }
+  },
+  "resetFrame": { "type": "reset", "reason": "Rewind cursor expired" },
+  "ingest": {
+    "events": [
+      {
+        "type": "ObjectEvent",
+        "eventID": "urn:crateos:twin:event:pick-001",
+        "eventTime": "2026-06-01T10:00:00.000Z",
+        "eventTimeZoneOffset": "+00:00",
+        "twin:site": "DC-DEMO",
+        "action": "OBSERVE",
+        "bizStep": "https://ref.gs1.org/cbv/BizStep-picking",
+        "readPoint": { "id": "urn:crateos:twin:location:A11E01-L0" },
+        "quantityList": [{ "epcClass": "urn:crateos:twin:item:SKU-0193", "quantity": 5 }],
+        "twin:record": { "system": "WMS", "refs": {} }
+      }
+    ],
+    "progress": { "token": "fixture-page-001", "previousToken": null }
+  }
+}

@@ -1,0 +1,533 @@
+{
+  "version": "1.0.0",
+  "site": "KESTREL",
+  "name": "Small warehouse with item, order and inbound records",
+  "units": "m",
+  "timeZone": "America/Toronto",
+  "meta": {
+    "windowStart": 1793710859000,
+    "windowEnd": 1793711041000,
+    "focusStart": 1793710860000,
+    "focusEnd": 1793711041000,
+    "tickMs": 100,
+    "version": "1.0.0",
+    "layoutHash": "content-v1:1941fb82",
+    "layout": {
+      "mode": "site-map",
+      "source": {
+        "kind": "drawing",
+        "reference": "annex.png R3",
+        "status": "installed"
+      },
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          40,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "storage": {
+        "bays": [
+          {
+            "id": "B-07",
+            "position": [
+              30,
+              0,
+              16.5
+            ],
+            "size": [
+              4,
+              2.1,
+              5
+            ],
+            "locationIds": [
+              "B-07"
+            ],
+            "levels": [
+              {
+                "kind": "shelf",
+                "y": 0,
+                "locationIds": [
+                  "B-07"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "B-08",
+            "position": [
+              30,
+              0,
+              8.5
+            ],
+            "size": [
+              4,
+              2.1,
+              5
+            ],
+            "locationIds": [
+              "B-08"
+            ],
+            "levels": [
+              {
+                "kind": "shelf",
+                "y": 0,
+                "locationIds": [
+                  "B-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "J-11",
+            "position": [
+              10,
+              0,
+              16.5
+            ],
+            "size": [
+              4,
+              2.1,
+              5
+            ],
+            "locationIds": [
+              "J-11"
+            ],
+            "levels": [
+              {
+                "kind": "shelf",
+                "y": 0,
+                "locationIds": [
+                  "J-11"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "J-12",
+            "position": [
+              10,
+              0,
+              8.5
+            ],
+            "size": [
+              4,
+              2.1,
+              5
+            ],
+            "locationIds": [
+              "J-12"
+            ],
+            "levels": [
+              {
+                "kind": "shelf",
+                "y": 0,
+                "locationIds": [
+                  "J-12"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "views": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "position": [
+            20,
+            38,
+            -14.399999999999999
+          ],
+          "target": [
+            20,
+            0,
+            12
+          ]
+        }
+      ]
+    },
+    "params": {
+      "speeds": {},
+      "mast": {}
+    },
+    "facilityId": "KESTREL",
+    "encoding": "identity",
+    "generatedAt": "2026-11-03T13:04:01.000Z",
+    "source": {
+      "kind": "synthetic",
+      "datasetId": "master-records-example",
+      "label": "Synthetic records example",
+      "timezone": "America/Toronto"
+    },
+    "counts": {
+      "events": 4,
+      "orders": 1,
+      "orderLines": 1,
+      "handlingTasks": 0,
+      "skus": 2,
+      "locations": 6
+    },
+    "grounding": {
+      "layout": "synthetic",
+      "inventory": "synthetic",
+      "orders": "synthetic",
+      "resources": "synthetic",
+      "timestamps": "synthetic",
+      "motion": "synthetic"
+    }
+  },
+  "master": {
+    "facility": {
+      "id": "KESTREL",
+      "name": "Small warehouse with item, order and inbound records",
+      "size": [
+        40,
+        6,
+        24
+      ],
+      "zones": [
+        "Dock A",
+        "Exit D",
+        "Storage"
+      ]
+    },
+    "locations": {
+      "B-07": {
+        "id": "B-07",
+        "type": "EACH_PICK",
+        "zone": "Storage",
+        "pos": [
+          30,
+          0,
+          16.5
+        ],
+        "maxWeight": 250,
+        "slotDims": [
+          1.2,
+          0.6,
+          0.5
+        ],
+        "pickZone": "PZ-B",
+        "locationClass": "SHELF",
+        "pickSequence": 30
+      },
+      "B-08": {
+        "id": "B-08",
+        "type": "EACH_PICK",
+        "zone": "Storage",
+        "pos": [
+          30,
+          0,
+          8.5
+        ],
+        "maxWeight": 250,
+        "slotDims": [
+          1.2,
+          0.6,
+          0.5
+        ],
+        "pickZone": "PZ-B",
+        "locationClass": "SHELF",
+        "pickSequence": 40
+      },
+      "J-11": {
+        "id": "J-11",
+        "type": "EACH_PICK",
+        "zone": "Storage",
+        "pos": [
+          10,
+          0,
+          16.5
+        ],
+        "maxWeight": 400,
+        "slotDims": [
+          1.2,
+          0.8,
+          0.6
+        ],
+        "pickZone": "PZ-J",
+        "locationClass": "SHELF",
+        "pickSequence": 10
+      },
+      "J-12": {
+        "id": "J-12",
+        "type": "EACH_PICK",
+        "zone": "Storage",
+        "pos": [
+          10,
+          0,
+          8.5
+        ],
+        "maxWeight": 400,
+        "slotDims": [
+          1.2,
+          0.8,
+          0.6
+        ],
+        "pickZone": "PZ-J",
+        "locationClass": "SHELF",
+        "pickSequence": 20
+      },
+      "Exit D": {
+        "id": "Exit D",
+        "type": "DOCK_OUT",
+        "zone": "Exit D",
+        "pos": [
+          20,
+          0,
+          0
+        ]
+      },
+      "Dock A": {
+        "id": "Dock A",
+        "type": "DOCK_IN",
+        "zone": "Dock A",
+        "pos": [
+          20,
+          0,
+          24
+        ],
+        "locationClass": "DOOR"
+      }
+    },
+    "skus": {
+      "BLUE": {
+        "id": "BLUE",
+        "name": "Blue storage bin",
+        "dims": [
+          0.3,
+          0.2,
+          0.15
+        ],
+        "weight": 0.4,
+        "velocity": "A",
+        "unitsPerCase": 6,
+        "casesPerPallet": 40,
+        "stackHeight": 2,
+        "pickUnit": "EACH",
+        "family": "Storage",
+        "ti": 8,
+        "hi": 5,
+        "innerPackQty": 3,
+        "layerQty": 48,
+        "stackable": true,
+        "maxStack": 6,
+        "packLevels": [
+          {
+            "level": "EACH",
+            "qty": 1,
+            "dims": [
+              0.3,
+              0.2,
+              0.15
+            ],
+            "weight": 0.4
+          },
+          {
+            "level": "INNER",
+            "qty": 3,
+            "dims": [
+              0.31,
+              0.21,
+              0.46
+            ],
+            "weight": 1.25
+          },
+          {
+            "level": "CASE",
+            "qty": 6,
+            "dims": [
+              0.62,
+              0.42,
+              0.46
+            ],
+            "weight": 2.6
+          },
+          {
+            "level": "LAYER",
+            "qty": 48,
+            "dims": [
+              1.2,
+              1,
+              0.46
+            ],
+            "weight": 21
+          },
+          {
+            "level": "PALLET",
+            "qty": 240,
+            "dims": [
+              1.2,
+              1,
+              2.45
+            ],
+            "weight": 130
+          }
+        ],
+        "tempClass": "AMBIENT",
+        "hazmat": false,
+        "conveyable": true,
+        "lotControlled": true,
+        "sourceCategory": "Housewares"
+      },
+      "RED": {
+        "id": "RED",
+        "name": "Red storage bin",
+        "dims": [
+          0.3,
+          0.2,
+          0.15
+        ],
+        "weight": 0.4,
+        "velocity": "B",
+        "unitsPerCase": 12,
+        "casesPerPallet": 30,
+        "stackHeight": 1,
+        "pickUnit": "EACH",
+        "family": "Storage",
+        "ti": 6,
+        "hi": 5,
+        "layerQty": 72,
+        "stackable": false,
+        "tempClass": "AMBIENT",
+        "hazmat": false,
+        "conveyable": true,
+        "lotControlled": false
+      }
+    },
+    "carriers": {
+      "CAR-1": {
+        "id": "CAR-1",
+        "name": "Sample Carrier One",
+        "code": "SC1"
+      }
+    },
+    "customers": {
+      "CUST-001": {
+        "id": "CUST-001",
+        "name": "Sample store group",
+        "region": "East"
+      }
+    },
+    "resources": {},
+    "orders": {
+      "ORD-1": {
+        "id": "ORD-1",
+        "service": "STANDARD",
+        "shipBy": 1793714400000,
+        "lines": [
+          {
+            "id": "ORD-1-L1",
+            "sku": "BLUE",
+            "qty": 3,
+            "pickType": "EACH",
+            "lot": "L2611-A"
+          }
+        ],
+        "customer": "CUST-001",
+        "store": "STORE-014",
+        "orderType": "STORE_REPLENISHMENT",
+        "priority": 2
+      }
+    },
+    "loads": {},
+    "trailers": {
+      "TRL-IN-1": {
+        "id": "TRL-IN-1",
+        "carrier": "CAR-1",
+        "direction": "IN",
+        "appointment": 1793710800000,
+        "asnId": "ASN-1",
+        "sealNumber": "S-55821"
+      }
+    },
+    "asns": {
+      "ASN-1": {
+        "id": "ASN-1",
+        "trailerId": "TRL-IN-1",
+        "appointment": 1793710800000,
+        "doorId": "Dock A",
+        "supplier": "SUP-01",
+        "lines": [
+          {
+            "sku": "BLUE",
+            "pallets": 1,
+            "unitsPerPallet": 240,
+            "qty": 240,
+            "kind": "PALLET",
+            "lot": "L2612-C",
+            "expiry": "2027-08-31"
+          },
+          {
+            "sku": "RED",
+            "pallets": 1,
+            "unitsPerPallet": 36,
+            "kind": "CASE",
+            "lot": "R-0447"
+          }
+        ]
+      }
+    },
+    "trucks": {
+      "TRK-1": {
+        "id": "TRK-1",
+        "route": "RTE-1",
+        "carrier": "CAR-1",
+        "departs": 1793714400000,
+        "spotAt": 1793712600000,
+        "stagedBy": 1793713800000,
+        "orderIds": [
+          "ORD-1"
+        ],
+        "trailerId": null,
+        "loadId": null
+      }
+    },
+    "inventory": {
+      "B-07|BLUE": 18,
+      "B-08|BLUE": 16,
+      "J-11|RED": 17,
+      "J-12|RED": 15
+    },
+    "inventoryDetail": [
+      {
+        "location": "B-07",
+        "sku": "BLUE",
+        "qty": 12,
+        "lot": "L2611-A",
+        "status": "AVAILABLE",
+        "lpn": "PLT-0041",
+        "expiry": "2027-05-31"
+      },
+      {
+        "location": "B-07",
+        "sku": "BLUE",
+        "qty": 6,
+        "lot": "L2611-B",
+        "status": "HOLD",
+        "lpn": "PLT-0042",
+        "expiry": "2027-06-30",
+        "holdReason": "QA"
+      },
+      {
+        "location": "J-11",
+        "sku": "RED",
+        "qty": 17,
+        "status": "AVAILABLE",
+        "lpn": "PLT-0077"
+      }
+    ]
+  }
+}

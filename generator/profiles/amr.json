@@ -1,0 +1,18 @@
+{
+  "label": "AMR study: the standard shell with a collaborative robot pick module, its stations and a takeaway belt to a sort and build area in front of it, in place of the pack line",
+  "amrModule": {
+    "fromAisle": 8,
+    "toAisle": 13,
+    "sections": 3,
+    "apronBays": 4,
+    "pickLevels": 4,
+    "slotsPerLevel": 6,
+    "stations": 4,
+    "sortLanes": 5
+  },
+  "reserveAisles": {
+    "fromAisle": 0,
+    "toAisle": 7
+  },
+  "packStations": 0
+}

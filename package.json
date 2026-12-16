@@ -1,0 +1,59 @@
+{
+  "name": "crateos-twin",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "guide": "node scripts/guide.mjs",
+    "prepare:demo": "node scripts/prepare-demo.mjs",
+    "build:handoff": "node scripts/build-handoff.mjs",
+    "import:csv": "node scripts/import-csv.mjs",
+    "dev": "vite app",
+    "build": "vite build app",
+    "build:gateway": "vite build --ssr gateway/main.ts --outDir .local/live-gateway",
+    "build:live": "VITE_TWIN_ENABLE_LIVE=true npm run build && npm run build:gateway && vite build --ssr verification/feed-live.mjs --outDir .local/live-feeder",
+    "live:gateway": "node .local/live-gateway/main.js",
+    "preview": "vite preview app",
+    "typecheck": "tsc -p app/tsconfig.json",
+    "typecheck:gateway": "tsc -p gateway/tsconfig.json",
+    "scaffold:component": "node scripts/scaffold-component.mjs",
+    "verify:publication": "python3.11 scripts/publication.py",
+    "verify:extension": "npm run typecheck && vitest run tests/subsystems.test.ts tests/extension-tools.test.ts tests/conveyor-components.test.ts tests/sorter-component.test.ts tests/shuttle-storage.test.ts tests/shuttle-clearance.test.ts tests/warehouse-contract.test.ts tests/standalone-parity.test.ts && python3.11 scripts/verify_assets.py",
+    "verify:handoff": "node verification/handoff-journey.mjs",
+    "verify:composition": "node verification/extension-discovery.mjs && vitest run tests/pallet-wrapper.test.ts tests/study-library.test.ts tests/subsystems.test.ts",
+    "verify:scale": "vitest run tests/scale.test.ts",
+    "read:stock": "node scripts/read-stock.mjs",
+    "subsystems": "python3.11 scripts/subsystems.py",
+    "verify:subsystems": "python3.11 scripts/subsystems.py --verify",
+    "verify:contracts": "vitest run tests/master-records.test.ts tests/warehouse-contract.test.ts && python3.11 -m pytest generator/tests/test_master_records.py -q && python3.11 scripts/verify-stock-output.py",
+    "verify:replay": "node scripts/verify-replay-bundle.mjs app/public/dataset && vitest run tests/standalone-parity.test.ts",
+    "verify:bundle": "node scripts/verify-replay-bundle.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "csv-parse": "7.0.3",
+    "fflate": "0.8.3",
+    "lucide-react": "0.454.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.185.1",
+    "zustand": "5.0.11"
+  },
+  "devDependencies": {
+    "@types/node": "22.12.0",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.185.0",
+    "@vitejs/plugin-react": "6.0.3",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.5.26",
+    "tailwindcss": "3.4.14",
+    "typescript": "5.6.3",
+    "vite": "8.4.1",
+    "vitest": "4.1.12"
+  }
+}

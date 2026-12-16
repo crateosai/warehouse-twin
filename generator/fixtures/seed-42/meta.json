@@ -1,0 +1,1953 @@
+{
+  "seed": 42,
+  "windowStart": 1781503200000,
+  "windowEnd": 1781546400000,
+  "focusStart": 1781515800000,
+  "focusEnd": 1781526600000,
+  "tickMs": 1000,
+  "generatedAt": "seed-42-v1.0.0",
+  "version": "1.0.0",
+  "routingStrategy": "serpentine",
+  "facilityId": "DC-01",
+  "params": {
+    "speeds": {
+      "walk": 1.3,
+      "forklift": 2.5,
+      "orderPicker": 2.2,
+      "truck": 4,
+      "yardManoeuvre": 1.8,
+      "yardRoad": 2.8,
+      "conveyor": 1.6
+    },
+    "mast": {
+      "levelHeightM": 2.4,
+      "hoistSpeedMps": 0.6
+    }
+  },
+  "layout": {
+    "profile": "standard",
+    "buildingSize": [
+      180,
+      12,
+      90
+    ],
+    "outline": [
+      [
+        0,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        180,
+        90
+      ],
+      [
+        0,
+        90
+      ]
+    ],
+    "notches": [],
+    "dockIn": {
+      "count": 8,
+      "x_start": 10,
+      "x_step": 8,
+      "z": 0
+    },
+    "dockOut": {
+      "count": 8,
+      "x_start": 112,
+      "x_step": 8,
+      "z": 0
+    },
+    "receiving": {
+      "zone": "R1",
+      "x": [
+        6,
+        54
+      ],
+      "z": [
+        8,
+        24
+      ],
+      "cols": 12,
+      "rows": 4
+    },
+    "pack": {
+      "zone": "PK",
+      "xs": [
+        64,
+        74,
+        84,
+        94
+      ],
+      "z": 19.5,
+      "benchSize": [
+        4.5,
+        1,
+        2.2
+      ],
+      "buildSize": [
+        1.2,
+        1
+      ],
+      "queueGap": 0.6
+    },
+    "packInduct": {
+      "xs": [
+        64,
+        74,
+        84,
+        94
+      ],
+      "z": 24.5
+    },
+    "stage": {
+      "zone": "SS",
+      "x": [
+        100,
+        175
+      ],
+      "z": [
+        6.9,
+        10.4
+      ],
+      "cols": 40,
+      "rows": 4
+    },
+    "storage": {
+      "zone": "PR",
+      "aisle_count": 24,
+      "x0": 20,
+      "pitch": 6.5,
+      "z": [
+        30,
+        80
+      ],
+      "faces_per_aisle": 30,
+      "reserve_levels": [
+        1,
+        2,
+        3
+      ],
+      "level_height": 2.4,
+      "bay_width": 2.7,
+      "bay_depth": 1.2,
+      "aisle_width": 3.6,
+      "bulk_aisles": [
+        22,
+        23
+      ],
+      "blockTops": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "eachPickAisles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "casePickAisles": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "packStandXs": [
+      59,
+      69,
+      79,
+      89,
+      99
+    ],
+    "charge": {
+      "north": {
+        "z": 87,
+        "x0": 20,
+        "step": 2.9,
+        "count": 53
+      },
+      "dock": {
+        "z": 21,
+        "x0": 112,
+        "step": 2.4,
+        "count": 10
+      },
+      "laneGap": 3
+    },
+    "approach": {
+      "dockDx": 6,
+      "dockZ": -20,
+      "bayDx": 13,
+      "roadTurnDx": 10
+    },
+    "yard": {
+      "z": [
+        -72,
+        -6
+      ],
+      "slot_count": 16,
+      "slot_spacing": 9.5,
+      "slot_x0": 18,
+      "slot_z": -56,
+      "gate": [
+        90,
+        -66
+      ],
+      "gate_throat": 13
+    },
+    "corridors": {
+      "dock": 6,
+      "front": 16,
+      "mid": 28,
+      "north": 84,
+      "northRuns": [
+        [
+          4,
+          176,
+          84
+        ]
+      ],
+      "stage": 11,
+      "yardRoad": -34
+    },
+    "packQueue": {
+      "cols": 8,
+      "rows": 2,
+      "pitchX": 0.9,
+      "pitchZ": 1.1
+    },
+    "standClearance": 0.8,
+    "stageLevels": 1,
+    "stageStand": {
+      "dz": 2.4,
+      "every": 6
+    },
+    "revision": 32,
+    "graph": [
+      {
+        "axis": "x",
+        "fixed": 6,
+        "lo": 4,
+        "hi": 176
+      },
+      {
+        "axis": "x",
+        "fixed": 16,
+        "lo": 4,
+        "hi": 176
+      },
+      {
+        "axis": "x",
+        "fixed": 28,
+        "lo": 4,
+        "hi": 176
+      },
+      {
+        "axis": "x",
+        "fixed": 84,
+        "lo": 4,
+        "hi": 176
+      },
+      {
+        "axis": "x",
+        "fixed": 11,
+        "lo": 98,
+        "hi": 176
+      },
+      {
+        "axis": "z",
+        "fixed": 10,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 16.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 18,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 20,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 23.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 26,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 29.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 30,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 34,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 36.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 40,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 42,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 42.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 49.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 50,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 55.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 58,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 60,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 62.25,
+        "lo": 6,
+        "hi": 18
+      },
+      {
+        "axis": "z",
+        "fixed": 66,
+        "lo": 6,
+        "hi": 18
+      },
+      {
+        "axis": "z",
+        "fixed": 68.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 70,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 75.25,
+        "lo": 6,
+        "hi": 18
+      },
+      {
+        "axis": "z",
+        "fixed": 80,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 81.75,
+        "lo": 6,
+        "hi": 18
+      },
+      {
+        "axis": "z",
+        "fixed": 88.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 90,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 94.75,
+        "lo": 6,
+        "hi": 18
+      },
+      {
+        "axis": "z",
+        "fixed": 100,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 101.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 107.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 110,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 112,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 114.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 120,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 120.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 127.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 128,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 130,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 133.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 136,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 140,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 140.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 144,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 146.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 150,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 152,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 153.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 159.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 160,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 166.25,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 168,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 170,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 172.75,
+        "lo": 6,
+        "hi": 28
+      },
+      {
+        "axis": "z",
+        "fixed": 16.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 23.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 29.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 36.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 42.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 49.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 55.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 62.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 68.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 75.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 81.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 88.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 94.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 101.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 107.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 114.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 120.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 127.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 133.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 140.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 146.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 153.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 159.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 166.25,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 172.75,
+        "lo": 28,
+        "hi": 84
+      },
+      {
+        "axis": "z",
+        "fixed": 20,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 22.9,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 25.8,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 28.7,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 31.6,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 34.5,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 37.4,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 40.3,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 43.2,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 46.099999999999994,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 49,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 51.9,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 54.8,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 57.699999999999996,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 60.6,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 63.5,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 66.4,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 69.3,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 72.19999999999999,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 75.1,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 78,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 80.9,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 83.8,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 86.7,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 89.6,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 92.5,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 95.39999999999999,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 98.3,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 101.2,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 104.1,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 107,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 109.89999999999999,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 112.8,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 115.7,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 118.6,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 121.5,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 124.39999999999999,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 127.3,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 130.2,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 133.1,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 136,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 138.89999999999998,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 141.8,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 144.7,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 147.6,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 150.5,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 153.4,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 156.29999999999998,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 159.2,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 162.1,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 165,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 167.9,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "z",
+        "fixed": 170.79999999999998,
+        "lo": 84,
+        "hi": 87
+      },
+      {
+        "axis": "x",
+        "fixed": 18,
+        "lo": 110,
+        "hi": 135.6
+      },
+      {
+        "axis": "z",
+        "fixed": 112,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 114.4,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 116.8,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 119.2,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 121.6,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 124,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 126.4,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 128.8,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 131.2,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 133.6,
+        "lo": 18,
+        "hi": 21
+      },
+      {
+        "axis": "z",
+        "fixed": 10,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 18,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 26,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 34,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 42,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 50,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 58,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 66,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 112,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 120,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 128,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 136,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 144,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 152,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 160,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "z",
+        "fixed": 168,
+        "lo": 0,
+        "hi": 6
+      },
+      {
+        "axis": "x",
+        "fixed": -34,
+        "lo": 10,
+        "hi": 176
+      },
+      {
+        "axis": "x",
+        "fixed": -20,
+        "lo": 4,
+        "hi": 176
+      },
+      {
+        "axis": "z",
+        "fixed": 90,
+        "lo": -66,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 18,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 27.5,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 37,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 46.5,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 56,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 65.5,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 75,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 103.5,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 113,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 122.5,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 132,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 141.5,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 151,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 160.5,
+        "lo": -56,
+        "hi": -34
+      },
+      {
+        "axis": "z",
+        "fixed": 10,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 18,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 26,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 34,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 42,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 50,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 58,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 66,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 112,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 120,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 128,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 136,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 144,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 152,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 160,
+        "lo": -34,
+        "hi": 0
+      },
+      {
+        "axis": "z",
+        "fixed": 168,
+        "lo": -34,
+        "hi": 0
+      }
+    ]
+  },
+  "config": {
+    "name": "baseline",
+    "world": {
+      "demand": {
+        "service_mix": [
+          0.2,
+          0.5,
+          0.3
+        ],
+        "surge_at_hours": 4.75,
+        "surge_spread_minutes": 45,
+        "surge_express_share": 0.42,
+        "case_heavy_share": 0.2,
+        "lead_hours_express": 1.25,
+        "lead_hours_standard": 2.5,
+        "lead_hours_economy": 4
+      },
+      "orders": 1200,
+      "skus": 800,
+      "inbound_asns": 10,
+      "seed": 42,
+      "families": [
+        "apparel",
+        "home",
+        "electronics"
+      ],
+      "site": "DC-01",
+      "site_name": "Sample Distribution Centre",
+      "profile": "standard"
+    },
+    "policy": {
+      "roster": {
+        "order_pickers": 9,
+        "case_pickers": 4,
+        "bulk_forklifts": 3,
+        "putaway_trucks": 2,
+        "replen_trucks": 4,
+        "packers": 4,
+        "receivers": 3,
+        "shippers": 3,
+        "loaders": 5
+      },
+      "waves": {
+        "interval_minutes": 35,
+        "first_offset_minutes": 20,
+        "last_release_hours": 9.6,
+        "order_cutoff_hours": 9.5,
+        "replen_lead_minutes": 15
+      },
+      "dispatch": {
+        "units_per_trailer": 30,
+        "max_stage_dwell_minutes": 60,
+        "depart_before_ship_by_minutes": 10,
+        "max_on_door_minutes": 60
+      },
+      "times": {
+        "pick_ms": [
+          20000,
+          45000
+        ],
+        "pack_ms": [
+          40000,
+          90000
+        ],
+        "putaway_ms": [
+          30000,
+          60000
+        ],
+        "replen_ms": [
+          45000,
+          90000
+        ],
+        "receive_ms": [
+          20000,
+          40000
+        ],
+        "load_ms": [
+          8000,
+          16000
+        ],
+        "load_pickup_ms": 6000,
+        "wrap_ms": 60000,
+        "carton_to_pallet_ms": 9000,
+        "build_timeout_ms": 720000,
+        "cartons_per_pallet": 8
+      },
+      "picking": {
+        "method": "discrete",
+        "batch_size": 4,
+        "max_cart_positions": 6,
+        "batch_sort_ms": 7000,
+        "defer_starved_stops": true
+      },
+      "physics": {
+        "walk_speed": 1.3,
+        "forklift_speed": 2.5,
+        "order_picker_speed": 2.2,
+        "truck_speed": 4,
+        "yard_manoeuvre_speed": 1.8,
+        "yard_road_speed": 2.8,
+        "conveyor_speed": 1.6,
+        "level_height_m": 2.4,
+        "hoist_speed_mps": 0.6,
+        "lane_offset_m": 0.85
+      },
+      "slotting": "velocity",
+      "routing": "serpentine"
+    },
+    "disruptions": [],
+    "timesSource": "assumed"
+  },
+  "scenario": {
+    "name": "baseline",
+    "world": {
+      "demand": {
+        "service_mix": [
+          0.2,
+          0.5,
+          0.3
+        ],
+        "surge_at_hours": 4.75,
+        "surge_spread_minutes": 45,
+        "surge_express_share": 0.42,
+        "case_heavy_share": 0.2,
+        "lead_hours_express": 1.25,
+        "lead_hours_standard": 2.5,
+        "lead_hours_economy": 4
+      },
+      "orders": 1200,
+      "skus": 800,
+      "inbound_asns": 10,
+      "seed": 42,
+      "families": [
+        "apparel",
+        "home",
+        "electronics"
+      ],
+      "site": "DC-01",
+      "site_name": "Sample Distribution Centre",
+      "profile": "standard"
+    },
+    "policy": {
+      "roster": {
+        "order_pickers": 9,
+        "case_pickers": 4,
+        "bulk_forklifts": 3,
+        "putaway_trucks": 2,
+        "replen_trucks": 4,
+        "packers": 4,
+        "receivers": 3,
+        "shippers": 3,
+        "loaders": 5
+      },
+      "waves": {
+        "interval_minutes": 35,
+        "first_offset_minutes": 20,
+        "last_release_hours": 9.6,
+        "order_cutoff_hours": 9.5,
+        "replen_lead_minutes": 15
+      },
+      "dispatch": {
+        "units_per_trailer": 30,
+        "max_stage_dwell_minutes": 60,
+        "depart_before_ship_by_minutes": 10,
+        "max_on_door_minutes": 60
+      },
+      "times": {
+        "pick_ms": [
+          20000,
+          45000
+        ],
+        "pack_ms": [
+          40000,
+          90000
+        ],
+        "putaway_ms": [
+          30000,
+          60000
+        ],
+        "replen_ms": [
+          45000,
+          90000
+        ],
+        "receive_ms": [
+          20000,
+          40000
+        ],
+        "load_ms": [
+          8000,
+          16000
+        ],
+        "load_pickup_ms": 6000,
+        "wrap_ms": 60000,
+        "carton_to_pallet_ms": 9000,
+        "build_timeout_ms": 720000,
+        "cartons_per_pallet": 8
+      },
+      "picking": {
+        "method": "discrete",
+        "batch_size": 4,
+        "max_cart_positions": 6,
+        "batch_sort_ms": 7000,
+        "defer_starved_stops": true
+      },
+      "physics": {
+        "walk_speed": 1.3,
+        "forklift_speed": 2.5,
+        "order_picker_speed": 2.2,
+        "truck_speed": 4,
+        "yard_manoeuvre_speed": 1.8,
+        "yard_road_speed": 2.8,
+        "conveyor_speed": 1.6,
+        "level_height_m": 2.4,
+        "hoist_speed_mps": 0.6,
+        "lane_offset_m": 0.85
+      },
+      "slotting": "velocity",
+      "routing": "serpentine"
+    },
+    "disruptions": []
+  },
+  "encoding": "gzip",
+  "layoutHash": "content-v1:76facd2c",
+  "counts": {
+    "events": 27626,
+    "orders": 1200,
+    "orderLines": 3549,
+    "handlingTasks": 6910,
+    "skus": 800,
+    "locations": 3182
+  },
+  "grounding": {
+    "layout": "synthetic",
+    "motion": "synthetic",
+    "timestamps": "synthetic",
+    "inventory": "synthetic",
+    "orders": "synthetic",
+    "resources": "synthetic"
+  },
+  "findings": [
+    {
+      "id": "harness-in-furniture:furniture:4:1",
+      "kind": "in-furniture",
+      "headline": "SH-01 inside pack-build-2 — 16 min of equipment standing in furniture",
+      "position": [
+        82.5,
+        16.9
+      ],
+      "zone": "furniture",
+      "window": [
+        1781505880000,
+        1781538910000
+      ],
+      "cost": {
+        "metric": "in-furnitureHours",
+        "value": 0.258,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-in-furniture:furniture:3:1",
+      "kind": "in-furniture",
+      "headline": "SH-02 inside pack-build-1 — 9 min of equipment standing in furniture",
+      "position": [
+        67,
+        16.9
+      ],
+      "zone": "furniture",
+      "window": [
+        1781507470000,
+        1781538770000
+      ],
+      "cost": {
+        "metric": "in-furnitureHours",
+        "value": 0.144,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-in-furniture:furniture:5:1",
+      "kind": "in-furniture",
+      "headline": "SH-01 inside pack-build-4 — 8 min of equipment standing in furniture",
+      "position": [
+        97,
+        16.9
+      ],
+      "zone": "furniture",
+      "window": [
+        1781505620000,
+        1781538920000
+      ],
+      "cost": {
+        "metric": "in-furnitureHours",
+        "value": 0.136,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:storage:4:2",
+      "kind": "collision",
+      "headline": "RP-01 × RP-02 — 2 min of machines inside each other",
+      "position": [
+        76.6,
+        34.7
+      ],
+      "zone": "storage",
+      "window": [
+        1781520180000,
+        1781536380000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.039,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:ship:6:0",
+      "kind": "collision",
+      "headline": "CP-03 × LD-05 — 2 min of machines inside each other",
+      "position": [
+        119,
+        6.3
+      ],
+      "zone": "ship",
+      "window": [
+        1781509710000,
+        1781538550000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.028,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:ship:5:0",
+      "kind": "collision",
+      "headline": "LD-01 × SH-02 — 1 min of machines inside each other",
+      "position": [
+        104.4,
+        6.6
+      ],
+      "zone": "ship",
+      "window": [
+        1781511590000,
+        1781536900000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.019,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:ship:7:0",
+      "kind": "collision",
+      "headline": "LD-03 × SH-03 — 1 min of machines inside each other",
+      "position": [
+        137.3,
+        6.4
+      ],
+      "zone": "ship",
+      "window": [
+        1781505600000,
+        1781537390000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.017,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:ship:8:0",
+      "kind": "collision",
+      "headline": "LD-03 × SH-03 — 1 min of machines inside each other",
+      "position": [
+        158.3,
+        5.1
+      ],
+      "zone": "ship",
+      "window": [
+        1781512130000,
+        1781528000000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.017,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:pack:4:1",
+      "kind": "collision",
+      "headline": "PK-01 × PK-02 — 1 min of machines inside each other",
+      "position": [
+        77.7,
+        24.9
+      ],
+      "zone": "pack",
+      "window": [
+        1781504820000,
+        1781528710000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.014,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:ship:6:1",
+      "kind": "collision",
+      "headline": "CP-03 × LD-02 — 1 min of machines inside each other",
+      "position": [
+        119,
+        21.4
+      ],
+      "zone": "ship",
+      "window": [
+        1781519940000,
+        1781526060000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.014,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:receiving:2:1",
+      "kind": "collision",
+      "headline": "PK-08 × PK-09 — 1 min of machines inside each other",
+      "position": [
+        41.1,
+        28.2
+      ],
+      "zone": "receiving",
+      "window": [
+        1781505080000,
+        1781534850000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.011,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:pack:5:1",
+      "kind": "collision",
+      "headline": "PK-04 × PK-06 — 1 min of machines inside each other",
+      "position": [
+        96,
+        25.2
+      ],
+      "zone": "pack",
+      "window": [
+        1781519480000,
+        1781537690000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.011,
+        "unit": "h"
+      },
+      "evidence": []
+    },
+    {
+      "id": "harness-collision:storage:3:2",
+      "kind": "collision",
+      "headline": "PK-03 × PK-09 — 1 min of machines inside each other",
+      "position": [
+        63.7,
+        42
+      ],
+      "zone": "storage",
+      "window": [
+        1781523240000,
+        1781533050000
+      ],
+      "cost": {
+        "metric": "collisionHours",
+        "value": 0.011,
+        "unit": "h"
+      },
+      "evidence": []
+    }
+  ]
+}

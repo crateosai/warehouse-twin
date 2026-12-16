@@ -1,0 +1,2 @@
+event_id,event_time,event_type,system,actor,from_location,sku,quantity
+E0007886,2026-06-15T09:34:43.466Z,PICK_CONFIRM,WMS,PK-08,A11E01-L0,SKU-0193,5

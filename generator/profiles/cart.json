@@ -1,0 +1,18 @@
+{
+  "label": "Shuttle study, before: the standard shell with a pick module of people-height shelving worked by cart, stations on its front, and the same takeaway belt and sort and build area a shuttle module has in front of it",
+  "amrModule": {
+    "fromAisle": 4,
+    "toAisle": 13,
+    "sections": 1,
+    "apronBays": 4,
+    "pickLevels": 5,
+    "slotsPerLevel": 9,
+    "stations": 8,
+    "sortLanes": 5
+  },
+  "reserveAisles": {
+    "fromAisle": 0,
+    "toAisle": 3
+  },
+  "packStations": 0
+}

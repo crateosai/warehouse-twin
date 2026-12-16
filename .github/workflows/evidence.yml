@@ -1,0 +1,17 @@
+name: Review evidence
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Identify documentation-only changes
+        run: git diff --no-renames --name-only -z HEAD^1 HEAD > "$RUNNER_TEMP/pr-files"
+      - run: node scripts/check-pr-evidence.mjs "$RUNNER_TEMP/pr-files"

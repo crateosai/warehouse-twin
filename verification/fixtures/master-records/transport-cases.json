@@ -1,0 +1,11 @@
+[
+  {"block":"trucks","id":"TRK-1","field":"departs","value":"14:00","valid":false},
+  {"block":"trucks","id":"TRK-1","field":"spotAt","value":1.5,"valid":false},
+  {"block":"trucks","id":"TRK-1","field":"stagedBy","value":null,"valid":false},
+  {"block":"trucks","id":"TRK-1","field":"orderIds","value":"ORD-1","valid":false},
+  {"block":"trucks","id":"TRK-1","field":"orderIds","value":[""],"valid":false},
+  {"block":"trucks","id":"TRK-1","field":"loadId","value":null,"valid":true},
+  {"block":"trucks","id":"TRK-1","field":"departs","value":1793714400000,"valid":true},
+  {"block":"carriers","id":"CAR-1","field":"code","value":1,"valid":false},
+  {"block":"carriers","id":"CAR-1","field":"region","value":"West","valid":true}
+]

@@ -1,0 +1,18 @@
+{
+  "label": "Shuttle study: the standard shell with a tote shuttle module, goods-to-person stations and decant where the robot module stood, the same takeaway belt and sort and build area in front of it, and pallet reserve in the blocks to its west",
+  "asrsModule": {
+    "fromAisle": 8,
+    "toAisle": 13,
+    "aisles": 6,
+    "levels": 20,
+    "positions": 80,
+    "stations": 6,
+    "decantStations": 4,
+    "sortLanes": 5
+  },
+  "reserveAisles": {
+    "fromAisle": 0,
+    "toAisle": 7
+  },
+  "packStations": 0
+}

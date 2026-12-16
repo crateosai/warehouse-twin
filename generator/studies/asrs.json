@@ -1,0 +1,24 @@
+{
+  "standards_file": "store-day",
+  "world": {
+    "site": "DC-ASRS",
+    "site_name": "Shuttle Study DC",
+    "profile": "asrs",
+    "orders": 360,
+    "skus": 4800,
+    "demand": { "book": "store", "routes": 5, "cycle_stock": true, "safety_days": 3.0 }
+  },
+  "policy": {
+    "waves": { "release": "truck", "standard_lines_per_hour": 306.0, "release_when_stocked": true },
+    "restock": { "layered": true },
+    "asrs": { "decant_ahead_days": 2.0, "demand_decant": true, "decant_ahead_after_picking": true, "decant_wanted_lots_first": true, "opening_empty_totes": 1500 },
+    "physics": { "hoist_speed_mps": 0.46 },
+    "standards": { "on": true },
+    "shifts": {
+      "on": true,
+      "late_crew": { "decanters": 3, "replen_trucks": 1, "putaway_trucks": 1, "loaders": 1 },
+      "night_crew": { "decanters": 4, "replen_trucks": 1 },
+      "moves": true
+    }
+  }
+}

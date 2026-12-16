@@ -1,0 +1,15 @@
+{
+  "name": "crateos-twin-verification",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "browser": "node run-browser.mjs",
+    "profile:scale": "node profile-scale.mjs",
+    "live:fixtures": "node --test live-fixtures.test.mjs",
+    "live:browser": "node run-live-browser.mjs",
+    "profile:live": "node profile-live.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

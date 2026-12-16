@@ -1,0 +1,107 @@
+{
+  "dataset": {
+    "seed": 42,
+    "layoutHash": "content-v1:76facd2c",
+    "eventCount": 27626
+  },
+  "fixtureSha256": {
+    "meta.json": "71d85032784e559cf092abe27170c6c69bf332a18e067ec208b132483f18a707",
+    "events.json.gz": "99f35ac800be5125654f55be6e479554e9db6a700a28fa482b6233f78c5afdc2",
+    "master.json.gz": "770ff1613a4fb283da48f6bfc55151ae52cc071b05e7b534f99a96749fe4790d",
+    "handling.json.gz": "c8d40761f3f4397f8ab3d9c7bdecc3d375eff6e6f87e323aac2439e39b1365db"
+  },
+  "samplePick": {
+    "id": "E0007886",
+    "time": "2026-06-15T09:34:43.466Z",
+    "timeMs": 1781516083466,
+    "location": "A11E01-L0",
+    "actor": "PK-08"
+  },
+  "states": {
+    "firstView": {
+      "time": "2026-06-15T09:30:00.000Z",
+      "timeMs": 1781515800000,
+      "totals": {
+        "unitsHandled": 48231,
+        "linesPicked": 1028,
+        "cartonsBuilt": 323,
+        "ordersShipped": 568,
+        "trucksDeparted": 23
+      },
+      "pickCountAtSampleLocation": 3,
+      "sampleActorPosition": [
+        76.5,
+        0,
+        45
+      ]
+    },
+    "beforePick": {
+      "time": "2026-06-15T09:34:43.465Z",
+      "timeMs": 1781516083465,
+      "totals": {
+        "unitsHandled": 48750,
+        "linesPicked": 1065,
+        "cartonsBuilt": 338,
+        "ordersShipped": 590,
+        "trucksDeparted": 23
+      },
+      "pickCountAtSampleLocation": 3,
+      "sampleActorPosition": [
+        93.5,
+        0,
+        35
+      ]
+    },
+    "atPick": {
+      "time": "2026-06-15T09:34:43.466Z",
+      "timeMs": 1781516083466,
+      "totals": {
+        "unitsHandled": 48755,
+        "linesPicked": 1066,
+        "cartonsBuilt": 338,
+        "ordersShipped": 590,
+        "trucksDeparted": 23
+      },
+      "pickCountAtSampleLocation": 4,
+      "sampleActorPosition": [
+        93.5,
+        0,
+        35
+      ]
+    },
+    "afterScrub": {
+      "time": "2026-06-15T09:35:00.000Z",
+      "timeMs": 1781516100000,
+      "totals": {
+        "unitsHandled": 48766,
+        "linesPicked": 1066,
+        "cartonsBuilt": 338,
+        "ordersShipped": 592,
+        "trucksDeparted": 23
+      },
+      "pickCountAtSampleLocation": 4,
+      "sampleActorPosition": [
+        99,
+        0,
+        24.5
+      ]
+    },
+    "end": {
+      "time": "2026-06-15T18:00:00.000Z",
+      "timeMs": 1781546400000,
+      "totals": {
+        "unitsHandled": 145568,
+        "linesPicked": 3549,
+        "cartonsBuilt": 1129,
+        "ordersShipped": 2218,
+        "trucksDeparted": 87
+      },
+      "pickCountAtSampleLocation": 11,
+      "sampleActorPosition": [
+        60.6,
+        0,
+        87
+      ]
+    }
+  }
+}

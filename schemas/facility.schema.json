@@ -1,0 +1,396 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CrateOS Twin facility v1",
+  "type": "object",
+  "required": ["version", "site", "units", "meta", "master"],
+  "properties": {
+    "version": { "const": "1.0.0" },
+    "site": { "$ref": "#/definitions/id" },
+    "units": { "const": "m" },
+    "timeZone": { "$ref": "#/definitions/id" },
+    "eventSource": { "type": "string", "format": "uri" },
+    "epcisIdentifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "readPoints": { "$ref": "#/definitions/identifierMap" },
+        "epcClasses": { "$ref": "#/definitions/identifierMap" }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": ["windowStart", "windowEnd", "focusStart", "focusEnd", "tickMs", "generatedAt", "version", "facilityId", "encoding", "layout", "layoutHash", "params"],
+      "properties": {
+        "windowStart": { "type": "integer" },
+        "windowEnd": { "type": "integer" },
+        "focusStart": { "type": "integer" },
+        "focusEnd": { "type": "integer" },
+        "tickMs": { "type": "number", "exclusiveMinimum": 0 },
+        "generatedAt": { "$ref": "#/definitions/id" },
+        "version": { "$ref": "#/definitions/id" },
+        "facilityId": { "$ref": "#/definitions/id" },
+        "encoding": { "enum": ["gzip", "identity"] },
+        "layoutHash": { "type": "string", "pattern": "^content-v1:[a-f0-9]{8}$" },
+        "layout": {
+          "type": "object",
+          "properties": {
+            "components": { "type": "array", "items": { "oneOf": [{ "$ref": "#/definitions/conveyor" }, { "$ref": "#/definitions/sorter" }, { "$ref": "#/definitions/shuttleStorage" }] } },
+            "models": { "type": "array", "items": { "$ref": "#/definitions/modelPlacement" } }
+          }
+        },
+        "orderBook": {
+          "type": "object",
+          "required": ["digest"],
+          "properties": {
+            "digest": { "$ref": "#/definitions/id" },
+            "kind": { "type": "string" },
+            "orders": { "type": "integer", "minimum": 0 },
+            "lines": { "type": "integer", "minimum": 0 },
+            "units": { "type": "integer", "minimum": 0 },
+            "routes": { "type": "integer", "minimum": 0 },
+            "trucks": { "type": "integer", "minimum": 0 },
+            "stores": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "shifts": {
+          "type": "object",
+          "required": ["people"],
+          "properties": {
+            "people": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["role", "shift", "start", "end"],
+                "properties": {
+                  "role": { "$ref": "#/definitions/id" },
+                  "shift": { "$ref": "#/definitions/id" },
+                  "start": { "type": "integer" },
+                  "end": { "type": "integer" },
+                  "staysOn": { "type": "boolean" },
+                  "gaps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["paid"],
+                      "properties": {
+                        "paid": { "type": "boolean" },
+                        "kind": { "type": "string" },
+                        "scheduled": { "type": "integer" },
+                        "minutes": { "type": "number", "minimum": 0 },
+                        "start": { "type": "integer" },
+                        "end": { "type": "integer" }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "shifts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["start", "end"],
+                "properties": { "start": { "type": "integer" }, "end": { "type": "integer" } }
+              }
+            },
+            "crew": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } } },
+            "moves": { "type": "boolean" }
+          }
+        },
+        "standards": { "type": "object" },
+        "standardsFile": {
+          "type": "object",
+          "required": ["name", "digest", "derived"],
+          "properties": {
+            "name": { "$ref": "#/definitions/id" },
+            "digest": { "type": "string", "pattern": "^[a-f0-9]{16}$" },
+            "derived": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/id" } }
+          }
+        },
+        "stockCheck": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["open", "received", "picked", "close"],
+            "properties": {
+              "open": { "type": "number" },
+              "received": { "type": "number" },
+              "picked": { "type": "number" },
+              "close": { "type": "number" },
+              "at": { "type": "object", "additionalProperties": { "type": "number" } }
+            }
+          }
+        },
+        "params": {
+          "type": "object",
+          "required": ["speeds", "mast"],
+          "properties": { "speeds": { "type": "object" }, "mast": { "type": "object" } }
+        }
+      }
+    },
+    "master": {
+      "type": "object",
+      "required": ["facility", "locations", "skus", "resources", "orders", "loads", "trailers", "inventory"],
+      "properties": {
+        "facility": {
+          "type": "object",
+          "required": ["id", "name", "size", "zones"],
+          "properties": {
+            "id": { "$ref": "#/definitions/id" },
+            "name": { "$ref": "#/definitions/id" },
+            "size": { "$ref": "#/definitions/position" },
+            "zones": { "type": "array" }
+          }
+        },
+        "locations": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/definitions/location" }
+        },
+        "skus": {
+          "description": "Item master keyed by SKU. Item records keep attributes Twin does not read. See docs/data-contract.md for the fields with a defined meaning and recommended names.",
+          "type": "object"
+        },
+        "carriers": {
+          "description": "Optional carrier names keyed by carrier ID, as referenced by loads, trailers and trucks.",
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/carrier" }
+        },
+        "resources": { "type": "object" },
+        "orders": { "type": "object", "additionalProperties": { "$ref": "#/definitions/order" } },
+        "loads": { "type": "object" },
+        "trailers": { "type": "object" },
+        "asns": {
+          "description": "Optional advance ship notices keyed by ASN ID. Carried, not modeled: receipts still come from events.",
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/asn" }
+        },
+        "trucks": {
+          "description": "Optional store-route departure schedule keyed by truck ID.",
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/truck" }
+        },
+        "inventory": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } },
+        "inventoryDetail": {
+          "description": "Optional on-hand detail by lot, status, container or expiry. Rows for one location and SKU add up to that key's inventory count. Replay balances read the counts only.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/inventoryDetailRow" }
+        },
+        "shuttleStorage": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["totes"],
+            "properties": {
+              "totes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "position"],
+                  "properties": {
+                    "id": { "$ref": "#/definitions/id" },
+                    "position": { "type": "integer", "minimum": 0 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "id": { "type": "string", "minLength": 1 },
+    "identifierMap": { "type": "object", "additionalProperties": { "type": "string", "format": "uri" } },
+    "position": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+    "conveyor": {
+      "type": "object",
+      "required": ["kind", "id", "fromLocation", "toLocation", "path", "width", "clearance"],
+      "properties": {
+        "kind": { "const": "conveyor" },
+        "id": { "$ref": "#/definitions/id" },
+        "fromLocation": { "$ref": "#/definitions/id" },
+        "toLocation": { "$ref": "#/definitions/id" },
+        "path": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/position" } },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "clearance": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "sorter": {
+      "type": "object",
+      "required": ["kind", "id", "fromLocation", "width", "clearance", "branches"],
+      "properties": {
+        "kind": { "const": "sorter" },
+        "id": { "$ref": "#/definitions/id" },
+        "fromLocation": { "$ref": "#/definitions/id" },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "clearance": { "type": "number", "exclusiveMinimum": 0 },
+        "branches": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "required": ["id", "toLocation", "path"],
+            "properties": {
+              "id": { "$ref": "#/definitions/id" },
+              "toLocation": { "$ref": "#/definitions/id" },
+              "path": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/position" } }
+            }
+          }
+        }
+      }
+    },
+    "shuttleStorage": {
+      "type": "object",
+      "required": ["kind", "id", "storageLocation", "positionCount", "pickStations", "decantStations"],
+      "properties": {
+        "kind": { "const": "shuttle-storage" },
+        "id": { "$ref": "#/definitions/id" },
+        "storageLocation": { "$ref": "#/definitions/id" },
+        "positionCount": { "type": "integer", "minimum": 1 },
+        "geometry": { "$ref": "#/definitions/shuttleGeometry" },
+        "pickStations": { "type": "array", "items": { "$ref": "#/definitions/id" } },
+        "decantStations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["location", "palletLocation"],
+            "properties": {
+              "location": { "$ref": "#/definitions/id" },
+              "palletLocation": { "$ref": "#/definitions/id" }
+            }
+          }
+        }
+      }
+    },
+    "shuttleGeometry": {
+      "type": "object",
+      "required": ["structure", "aisleXs", "levels", "positions", "depths", "levelY0", "levelPitch", "positionPitch", "depthDx", "tote", "lifts", "bufferZ", "tracks", "counters"],
+      "properties": {
+        "structure": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } },
+        "openings": { "type": "array", "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } } },
+        "aisleXs": { "type": "array", "minItems": 1, "items": { "type": "number" } },
+        "levels": { "type": "integer", "minimum": 1 },
+        "positions": { "type": "integer", "minimum": 1 },
+        "depths": { "type": "integer", "minimum": 1 },
+        "levelY0": { "type": "number", "exclusiveMinimum": 0 },
+        "levelPitch": { "type": "number", "exclusiveMinimum": 0 },
+        "positionPitch": { "type": "number", "exclusiveMinimum": 0 },
+        "depthDx": { "type": "array", "minItems": 1, "items": { "type": "number", "exclusiveMinimum": 0 } },
+        "tote": { "$ref": "#/definitions/position" },
+        "bufferZ": { "type": "number" },
+        "lifts": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["x", "z", "aisle", "kind"],
+            "properties": { "x": { "type": "number" }, "z": { "type": "number" }, "aisle": { "type": "integer", "minimum": 0 }, "kind": { "enum": ["in", "out"] } }
+          }
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["path", "width"],
+            "properties": {
+              "path": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/position" } },
+              "width": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          }
+        },
+        "counters": { "type": "array", "items": { "$ref": "#/definitions/position" } }
+      }
+    },
+    "modelPlacement": {
+      "type": "object",
+      "required": ["id", "model", "position"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "model": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "position": { "$ref": "#/definitions/position" },
+        "yawDegrees": { "type": "number" }
+      }
+    },
+    "order": {
+      "type": "object",
+      "required": ["lines"],
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": { "id": { "$ref": "#/definitions/id" } }
+          }
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": ["id", "type", "zone", "pos"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "type": { "$ref": "#/definitions/id" },
+        "zone": { "$ref": "#/definitions/id" },
+        "pos": { "$ref": "#/definitions/position" }
+      }
+    },
+    "count": { "type": "integer", "minimum": 0 },
+    "epochMs": { "type": "integer" },
+    "carrier": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "type": "string" },
+        "code": { "type": "string", "description": "Short code shown on the trailer side." }
+      }
+    },
+    "inventoryDetailRow": {
+      "type": "object",
+      "required": ["location", "sku", "qty"],
+      "properties": {
+        "location": { "$ref": "#/definitions/id" },
+        "sku": { "$ref": "#/definitions/id" },
+        "qty": { "$ref": "#/definitions/count", "description": "Whole count in the item's lowest pickable unit." },
+        "lot": { "type": "string", "description": "Lot or batch number." },
+        "status": { "type": "string", "description": "Inventory status as the source system names it." },
+        "lpn": { "type": "string", "description": "Pallet or container ID." },
+        "expiry": { "type": "string", "description": "Expiry date as supplied, preferably ISO 8601." }
+      }
+    },
+    "asn": {
+      "type": "object",
+      "required": ["lines"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "trailerId": { "$ref": "#/definitions/id", "description": "An inbound trailer in master.trailers." },
+        "appointment": { "$ref": "#/definitions/epochMs" },
+        "doorId": { "$ref": "#/definitions/id", "description": "Planned door, a location in master.locations." },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["sku"],
+            "properties": {
+              "sku": { "$ref": "#/definitions/id" },
+              "pallets": { "$ref": "#/definitions/count" },
+              "unitsPerPallet": { "$ref": "#/definitions/count" },
+              "qty": { "$ref": "#/definitions/count", "description": "Expected units. Less than pallets times unitsPerPallet when a pallet is partial." },
+              "kind": { "type": "string", "description": "PALLET for whole pallets. CASE for one lot of unitsPerPallet units in whole cases." }
+            }
+          }
+        }
+      }
+    },
+    "truck": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "route": { "type": "string" },
+        "carrier": { "type": "string", "description": "A carrier ID." },
+        "departs": { "$ref": "#/definitions/epochMs", "description": "Scheduled departure." },
+        "spotAt": { "$ref": "#/definitions/epochMs", "description": "When the trailer is due at its door." },
+        "stagedBy": { "$ref": "#/definitions/epochMs", "description": "When the truck's freight is due in staging." },
+        "orderIds": { "type": "array", "items": { "$ref": "#/definitions/id" } },
+        "trailerId": { "type": ["string", "null"], "description": "The outbound trailer that carried it, once known." },
+        "loadId": { "type": ["string", "null"], "description": "The load that carried it, once known." }
+      }
+    }
+  }
+}

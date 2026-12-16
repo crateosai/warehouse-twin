@@ -1,0 +1,24 @@
+{
+  "name": "Cart picking: 25 pickers with carts, 6 replenishment trucks, zone-balanced slotting, two carts a bay",
+  "policy": {
+    "roster": {
+      "order_pickers": 0,
+      "case_pickers": 0,
+      "bulk_forklifts": 0,
+      "packers": 0,
+      "cart_pickers": 25,
+      "replen_trucks": 6,
+      "palletizers": 2,
+      "putaway_trucks": 1,
+      "receivers": 1,
+      "shippers": 2,
+      "loaders": 2
+    },
+    "slotting": "zone_balanced",
+    "replenish_to": "capacity",
+    "putaway_to": "free",
+    "cart": {
+      "carts_per_bay": 2
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "@context": [
+    "https://ref.gs1.org/standards/epcis/2.0.1/epcis-context.jsonld",
+    {
+      "twin": "urn:crateos:twin:",
+      "twin:record": {
+        "@id": "urn:crateos:twin:record",
+        "@type": "@json"
+      }
+    }
+  ],
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2026-11-03T13:04:01.000Z",
+  "twin:warehouseVersion": "1.0.0",
+  "epcisBody": {
+    "eventList": [
+      {
+        "eventID": "urn:crateos:twin:event:304c4212db1a4e37d40f1d572121c7883159105bee0b1d3c5c2a8b6b2ded12c1:WMS:1793710860000:T-1",
+        "eventTime": "2026-11-03T13:01:00.000Z",
+        "eventTimeZoneOffset": "-05:00",
+        "twin:site": "OSPREY",
+        "type": "ObjectEvent",
+        "action": "OBSERVE",
+        "bizStep": "https://ref.gs1.org/cbv/BizStep-picking",
+        "readPoint": {
+          "id": "urn:crateos:twin:location:B-07"
+        },
+        "quantityList": [
+          {
+            "epcClass": "urn:crateos:twin:item:BLUE",
+            "quantity": 2
+          }
+        ],
+        "twin:record": {
+          "system": "WMS",
+          "refs": {},
+          "payload": {}
+        }
+      },
+      {
+        "eventID": "urn:crateos:twin:event:304c4212db1a4e37d40f1d572121c7883159105bee0b1d3c5c2a8b6b2ded12c1:WMS:1793710920000:T-2",
+        "eventTime": "2026-11-03T13:02:00.000Z",
+        "eventTimeZoneOffset": "-05:00",
+        "twin:site": "OSPREY",
+        "type": "ObjectEvent",
+        "action": "OBSERVE",
+        "bizStep": "https://ref.gs1.org/cbv/BizStep-picking",
+        "readPoint": {
+          "id": "urn:crateos:twin:location:B-08"
+        },
+        "quantityList": [
+          {
+            "epcClass": "urn:crateos:twin:item:BLUE",
+            "quantity": 1
+          }
+        ],
+        "twin:record": {
+          "system": "WMS",
+          "refs": {},
+          "payload": {}
+        }
+      },
+      {
+        "eventID": "urn:crateos:twin:event:304c4212db1a4e37d40f1d572121c7883159105bee0b1d3c5c2a8b6b2ded12c1:WMS:1793710980000:T-3",
+        "eventTime": "2026-11-03T13:03:00.000Z",
+        "eventTimeZoneOffset": "-05:00",
+        "twin:site": "OSPREY",
+        "type": "ObjectEvent",
+        "action": "OBSERVE",
+        "bizStep": "https://ref.gs1.org/cbv/BizStep-picking",
+        "readPoint": {
+          "id": "urn:crateos:twin:location:J-11"
+        },
+        "quantityList": [
+          {
+            "epcClass": "urn:crateos:twin:item:RED",
+            "quantity": 4
+          }
+        ],
+        "twin:record": {
+          "system": "WMS",
+          "refs": {},
+          "payload": {}
+        }
+      },
+      {
+        "eventID": "urn:crateos:twin:event:304c4212db1a4e37d40f1d572121c7883159105bee0b1d3c5c2a8b6b2ded12c1:WMS:1793711040000:T-4",
+        "eventTime": "2026-11-03T13:04:00.000Z",
+        "eventTimeZoneOffset": "-05:00",
+        "twin:site": "OSPREY",
+        "type": "ObjectEvent",
+        "action": "OBSERVE",
+        "bizStep": "https://ref.gs1.org/cbv/BizStep-picking",
+        "readPoint": {
+          "id": "urn:crateos:twin:location:J-12"
+        },
+        "quantityList": [
+          {
+            "epcClass": "urn:crateos:twin:item:RED",
+            "quantity": 3
+          }
+        ],
+        "twin:record": {
+          "system": "WMS",
+          "refs": {},
+          "payload": {}
+        }
+      }
+    ]
+  }
+}

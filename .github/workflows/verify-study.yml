@@ -1,0 +1,110 @@
+name: Verify Twin study
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+    paths:
+      - 'app/src/contracts/**'
+      - 'app/src/flows/**'
+      - 'app/src/runtime/**'
+      - 'app/src/scene/**'
+      - 'app/src/ui/DemoLanding.tsx'
+      - 'app/vite.config.ts'
+      - 'generator/**'
+      - 'schemas/**'
+      - 'scripts/prepare-study-replay.mjs'
+      - 'scripts/package-replay.py'
+      - 'scripts/verify_release.py'
+      - 'tests/study-replay.test.ts'
+      - 'verification/build-study-replay-pair.sh'
+      - 'verification/verify-shuttle-scene.mjs'
+      - 'verification/study-capture*.mjs'
+      - '.github/workflows/verify-study.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: 'generator/requirements*.txt'
+      - run: npm ci
+      - run: python -m pip install --require-hashes -r generator/requirements-dev.txt
+      - run: python -m pytest -q generator/tests
+      - run: bash verification/build-study-replay-pair.sh "$RUNNER_TEMP/study"
+      - name: Verify the facility and EPCIS schemas for the three study buildings
+        run: |
+          # verify-schemas.py checks the pinned SHA-256 before parsing.
+          curl --fail --silent --show-error --location https://ref.gs1.org/standards/epcis/2.0.1/epcis-json-schema.json --output "$RUNNER_TEMP/epcis-schema.json"
+          python scripts/verify-schemas.py "$RUNNER_TEMP/epcis-schema.json" "$RUNNER_TEMP/study/replay-asrs" "$RUNNER_TEMP/study/replay-cart" "$RUNNER_TEMP/study/replay-robots"
+      - run: node --test verification/study-capture.test.mjs
+      - name: Verify the generated 3D shuttle replay
+        run: |
+          npm run prepare:demo
+          cp -R "$RUNNER_TEMP/study/replay-asrs" app/public/dataset/shuttle
+          cp -R "$RUNNER_TEMP/study/replay-cart" app/public/dataset/cart
+          cp -R "$RUNNER_TEMP/study/replay-robots" app/public/dataset/robots
+          VITE_TWIN_ENABLE_STUDY=true npm run build
+          npm ci --prefix verification
+          npm exec --prefix verification -- playwright install --with-deps chromium
+          node verification/verify-shuttle-scene.mjs app/dist "$RUNNER_TEMP/study-browser"
+      - name: Package the tested study viewer
+        run: |
+          python scripts/package-replay.py "$RUNNER_TEMP/warehouse-study.zip" --study
+          python scripts/verify_release.py "$RUNNER_TEMP/warehouse-study.zip" "$(git rev-parse HEAD)" --study
+      - uses: actions/upload-artifact@v6
+        with:
+          name: warehouse-study-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/warehouse-study.zip
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: shuttle-study-browser-evidence
+          path: ${{ runner.temp }}/study-browser/
+
+  paired-study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'paired-study')
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seed: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: 'generator/requirements*.txt'
+      - run: npm ci
+      - run: python -m pip install --require-hashes -r generator/requirements-dev.txt
+      - name: Verify the shared order book and the three replays
+        env:
+          STUDY_SEED: ${{ matrix.seed }}
+        run: |
+          bash verification/build-study-replay-pair.sh "$RUNNER_TEMP/study" "$STUDY_SEED"
+          # verify-schemas.py checks the pinned SHA-256 before parsing.
+          curl --fail --silent --show-error --location https://ref.gs1.org/standards/epcis/2.0.1/epcis-json-schema.json --output "$RUNNER_TEMP/epcis-schema.json"
+          python scripts/verify-schemas.py "$RUNNER_TEMP/epcis-schema.json" "$RUNNER_TEMP/study/replay-asrs" "$RUNNER_TEMP/study/replay-cart" "$RUNNER_TEMP/study/replay-robots"

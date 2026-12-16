@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "site": "OSPREY",
+  "name": "Small picking warehouse",
+  "timeZone": "America/Toronto",
+  "synthetic": true,
+  "scope": "confirmed-unit-picks",
+  "decision": "Replay the confirmed picks and stock changes only. No worker tracks were supplied.",
+  "csv": "WMS picks.csv",
+  "columns": {
+    "id": "Transaction", "time": "ConfirmedUTC", "bin": "PickBin",
+    "sku": "Article", "quantity": "Eaches", "opening": "OpeningEachesAtBin"
+  },
+  "plan": {
+    "file": "annex.png", "revision": "R3", "status": "installed",
+    "boundsPx": [60,80,860,560], "widthM": 40, "depthM": 24,
+    "ceilingM": 6, "rackHeightM": 2.1,
+    "racksPx": {
+      "B-07": [220,180,300,280], "B-08": [220,340,300,440],
+      "J-11": [620,180,700,280], "J-12": [620,340,700,440]
+    },
+    "exitPx": {"Exit D": [460,560]}
+  }
+}

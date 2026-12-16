@@ -1,0 +1,24 @@
+{
+  "name": "Shuttle module: station picks 30 percent slower than assumed",
+  "policy": {
+    "roster": {
+      "order_pickers": 0,
+      "case_pickers": 0,
+      "bulk_forklifts": 0,
+      "packers": 0,
+      "gtp_pickers": 6,
+      "decanters": 11,
+      "replen_trucks": 4,
+      "palletizers": 1,
+      "putaway_trucks": 1,
+      "receivers": 1,
+      "shippers": 1,
+      "loaders": 2
+    },
+    "putaway_to": "free",
+    "times": {
+      "gtp_pick_ms": [5200, 9100],
+      "gtp_unit_ms": 1300
+    }
+  }
+}

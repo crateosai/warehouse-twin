@@ -1,0 +1,322 @@
+{
+  "app/public/models/amr.glb": [
+    "model",
+    "59ab8f145b82274c0cb94973627a87ef270b265293b0c3e778f5db219c7763ff"
+  ],
+  "app/public/models/library.json": [
+    "schema-config-or-synthetic-data",
+    "595d00ced9f0a95e962946304fc9afcdf0e7f522200d9ef4a0c5de30f70288d4"
+  ],
+  "app/public/models/scan-stand.glb": [
+    "model",
+    "b1da81ae7357810815e8d534bafca3a274a1d747589558a70769d7edfa7feb55"
+  ],
+  "app/public/models/semi-truck.glb": [
+    "model",
+    "dc4f5475fe687825b2c1c5ebc3b59c94f81be31d3c93d975564f2e1c70ea71f0"
+  ],
+  "app/src/examples/osprey/events.epcis.json": [
+    "schema-config-or-synthetic-data",
+    "9fb16f22b72921f3b079e0b0e0cceb9a1c06e2d9386b717ceafb2bfe6db18504"
+  ],
+  "app/src/examples/osprey/facility.json": [
+    "schema-config-or-synthetic-data",
+    "3f6ae6720d3f9d4cee285d6d2921361e898e08bf7fc3497c14e249454775c8f4"
+  ],
+  "app/src/examples/osprey/handling.json": [
+    "schema-config-or-synthetic-data",
+    "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  ],
+  "app/src/ui/media/cart-dark.webp": [
+    "demo-image",
+    "c4c29af0030c1ab7916284dcbbbb6ebb30e44655d4956c6ed845e4ee43da6e74"
+  ],
+  "app/src/ui/media/cart-light.webp": [
+    "demo-image",
+    "9591e994abb22aad7b04329d1c87d66a548417b0c764c8d9c9d761b4f4c3718d"
+  ],
+  "app/src/ui/media/robot-picking-dark.webp": [
+    "demo-image",
+    "fcacfe905cfb9341c3903c15a8d1737bafa569c171ec1acc7d0cfc80a9bf8480"
+  ],
+  "app/src/ui/media/robot-picking-light.webp": [
+    "demo-image",
+    "a16b2fb7c8f067f468fd48bdee5b098aceec3df1ec120972c32ef650341d76a7"
+  ],
+  "app/src/ui/media/robots-dark.webp": [
+    "demo-image",
+    "adb618ad0285a5597a48b04c79ae94077996c74e93e93d54c1310d27c247373c"
+  ],
+  "app/src/ui/media/robots-light.webp": [
+    "demo-image",
+    "5d213433da9da0b32459ce0a473386a6e603843d769021b6338517a47a2b7e46"
+  ],
+  "app/src/ui/media/shift-dark.webp": [
+    "demo-image",
+    "e92879ee170f2668d1ef639bb51bf46926954ede7f8d7e6236a9c32e042508a4"
+  ],
+  "app/src/ui/media/shift-light.webp": [
+    "demo-image",
+    "0afac42e4a30ebda4e64c2ae015fddcadaf64b10b9f4a5a932b7883d90facfc0"
+  ],
+  "app/src/ui/media/shuttle-dark.webp": [
+    "demo-image",
+    "57f223737878055e43aeaf305f5894b91f5b59aaefc1a8266c441e18362d98ea"
+  ],
+  "app/src/ui/media/shuttle-light.webp": [
+    "demo-image",
+    "08b35db1f417fbb3cae444099dda4deb1a9b961d0a3552321c18054edc980839"
+  ],
+  "app/src/ui/media/small-dark.webp": [
+    "demo-image",
+    "3437cf39a1a5b3b8c9763b80495f5fa0c35ba60fb6fb991fc7e8d1c2f18e241a"
+  ],
+  "app/src/ui/media/small-light.webp": [
+    "demo-image",
+    "6c90280571f3d73bb29f40adbd461aaf47e353f9ad6958586ef5f543c767cd35"
+  ],
+  "app/tsconfig.json": [
+    "schema-config-or-synthetic-data",
+    "e704c197e787fbc61165f34ed4b768449282f566ad574e47ff8583372e662e92"
+  ],
+  "docs/images/warehouse-replay.png": [
+    "demo-image",
+    "7b22f7adc46ddc06e26a6c11423a438a87075007112ee2b247ac2b703566bf5a"
+  ],
+  "gateway/tsconfig.json": [
+    "schema-config-or-synthetic-data",
+    "5fdb19e6fb081b28b96afb81149837f3b4aba1fc326cc0bb56b05d779b606dde"
+  ],
+  "generator/fixtures/seed-42/events.json.gz": [
+    "schema-config-or-synthetic-data",
+    "99f35ac800be5125654f55be6e479554e9db6a700a28fa482b6233f78c5afdc2"
+  ],
+  "generator/fixtures/seed-42/handling.json.gz": [
+    "schema-config-or-synthetic-data",
+    "c8d40761f3f4397f8ab3d9c7bdecc3d375eff6e6f87e323aac2439e39b1365db"
+  ],
+  "generator/fixtures/seed-42/master.json.gz": [
+    "schema-config-or-synthetic-data",
+    "770ff1613a4fb283da48f6bfc55151ae52cc071b05e7b534f99a96749fe4790d"
+  ],
+  "generator/fixtures/seed-42/meta.json": [
+    "schema-config-or-synthetic-data",
+    "71d85032784e559cf092abe27170c6c69bf332a18e067ec208b132483f18a707"
+  ],
+  "generator/labor-standards/store-day.json": [
+    "schema-config-or-synthetic-data",
+    "a74f39832b5e8fab79aa3dca49c0424d10afbf028f11a197e82c0097b79d9585"
+  ],
+  "generator/profiles/amr.json": [
+    "schema-config-or-synthetic-data",
+    "891133ce5a9be6db5bd8d270555146b520db8e1646f69fb6d288dc1aeda9e412"
+  ],
+  "generator/profiles/asrs.json": [
+    "schema-config-or-synthetic-data",
+    "000329da81cbf064b43ddd3e6caae7e1adfab944f91380541766c773b4ba7a89"
+  ],
+  "generator/profiles/cart.json": [
+    "schema-config-or-synthetic-data",
+    "9b6640bb84efde294ac3adb85790e0d0ecacd172afffeb48e3ba41b02d54f605"
+  ],
+  "generator/profiles/deep.json": [
+    "schema-config-or-synthetic-data",
+    "c49f278a38b3a32a8939a9f47d38573ed6bb8b4b8d74fe33241b5cfb29d1a93e"
+  ],
+  "generator/profiles/ell.json": [
+    "schema-config-or-synthetic-data",
+    "84a5fd7ea8bc65564170cc76146a8e96152d31d59fe2a864fc7ce04dc4d92afd"
+  ],
+  "generator/profiles/jay.json": [
+    "schema-config-or-synthetic-data",
+    "5113808ed91f299f2375e2272bdc314a15725982ca49e982017a2b201b624e3c"
+  ],
+  "generator/profiles/standard.json": [
+    "schema-config-or-synthetic-data",
+    "a0977ff988b61d257322aa44252dc2ad60191de976528fa7f2a7f5b7f545ad6c"
+  ],
+  "generator/profiles/tee.json": [
+    "schema-config-or-synthetic-data",
+    "6e23c821b1c8bc422b135c5e4d72717a4c6dd72e006a1c75f9c1d8aeb23e75db"
+  ],
+  "generator/profiles/wide.json": [
+    "schema-config-or-synthetic-data",
+    "f5a75e3f6adda39a95d0e420bc1ff82dd8a9f5e53597931dedc5d2928308992d"
+  ],
+  "generator/profiles/yew.json": [
+    "schema-config-or-synthetic-data",
+    "55dd4ab1c0884995ef2fcb1fcc5ef98949f1c17dae8e1352b375b74845b87073"
+  ],
+  "generator/requirements-dev.txt": [
+    "dependencies",
+    "9de3dcbf94374718eb16d85ce2afb346aa225d9889216dad0fa339e5386e7a61"
+  ],
+  "generator/requirements.txt": [
+    "dependencies",
+    "01a5503d705a6982ad5e22a6d28adf885427989bef9739ed0a88039807c9ce16"
+  ],
+  "generator/studies/amr-zone.json": [
+    "schema-config-or-synthetic-data",
+    "e19d5935416b4e64235b96d6f916fe451b3f22245e472995751e7ed60ee67e28"
+  ],
+  "generator/studies/amr-zone.robots.json": [
+    "schema-config-or-synthetic-data",
+    "14fe8b648e7c8c2b0aa6abc6d6de7d47070822924b3ca8f4a6d5c65d2de9520b"
+  ],
+  "generator/studies/asrs-amr.json": [
+    "schema-config-or-synthetic-data",
+    "ac7037e0c7614c51db591ba755d85fc4e776696739c17af36319d4c47ca3c0ea"
+  ],
+  "generator/studies/asrs-amr.robots.json": [
+    "schema-config-or-synthetic-data",
+    "50b5b4eb8df0a2c9a9b0fb5e0bb02410c8068ef9fb9aeea024582f19682b5a31"
+  ],
+  "generator/studies/asrs-before.carts.json": [
+    "schema-config-or-synthetic-data",
+    "af81dcdd479ccb57386fbe1c9d14306fa32f8774945c7320b772edae026aa901"
+  ],
+  "generator/studies/asrs-before.json": [
+    "schema-config-or-synthetic-data",
+    "e8605156acd54228a15cbf1ac274e455214d2a4b59b9588413836f7dd2559c6b"
+  ],
+  "generator/studies/asrs.closest-slotting.json": [
+    "schema-config-or-synthetic-data",
+    "a351c0e658172a320adbe5e39d159d8b248b01a6d2d7586b8acaae887a00491e"
+  ],
+  "generator/studies/asrs.decant-115.json": [
+    "schema-config-or-synthetic-data",
+    "624e432a73994a27a0b4dd8bea25ae51c226834ce93cf09be7e9998e7a272666"
+  ],
+  "generator/studies/asrs.decant-50.json": [
+    "schema-config-or-synthetic-data",
+    "0aedd93bd8d93ea58b21d0506eae15e08f704d09868d2ad4aee2b50a8d55788c"
+  ],
+  "generator/studies/asrs.exchange-3s.json": [
+    "schema-config-or-synthetic-data",
+    "635796d599810a14259e4e89cb999bf6d9b5a31a7e3e1e7a38cd1529ad4ecfd9"
+  ],
+  "generator/studies/asrs.exchange-4s.json": [
+    "schema-config-or-synthetic-data",
+    "ab92b5c573917e9b6fcae0f9305817df9382e8f33350e2707bb1a7dc171f46f2"
+  ],
+  "generator/studies/asrs.exchange-5s.json": [
+    "schema-config-or-synthetic-data",
+    "afe1dbccc933d4a8fb78dcf48ab34dd15e4c86dba69aa8a8bc0e0434e996407a"
+  ],
+  "generator/studies/asrs.five-stations.json": [
+    "schema-config-or-synthetic-data",
+    "cce49102d466b76362f10a40888109d473a00db8112ae0f600fd64445edbde79"
+  ],
+  "generator/studies/asrs.json": [
+    "schema-config-or-synthetic-data",
+    "79ab8e7af0f7e23ae2c777d9d1674ef4fc00f0f5b00316b13cf42a75b657b4c5"
+  ],
+  "generator/studies/asrs.no-affinity.json": [
+    "schema-config-or-synthetic-data",
+    "8c2948798d2860c0b489176cf3f9e16fa6f93b876ebfccef12a546afc00f5c27"
+  ],
+  "generator/studies/asrs.no-aisle-spread.json": [
+    "schema-config-or-synthetic-data",
+    "181ec3265f4a72ced876b1d6b98c21c503a962dabd3623763f37f08332f6cafd"
+  ],
+  "generator/studies/asrs.no-compartments.json": [
+    "schema-config-or-synthetic-data",
+    "0f621a49ceee8ad991c4777ec92680c935c36bde472555b0a967a0f527a9fa65"
+  ],
+  "generator/studies/asrs.no-pairing.json": [
+    "schema-config-or-synthetic-data",
+    "f82f3b017314950d929a64a5a27a31a3d2f01736407f78fb1503a2162ce083db"
+  ],
+  "generator/studies/asrs.random-slotting.json": [
+    "schema-config-or-synthetic-data",
+    "56bb5c1fc9cc91d67ed94e993bd934fb61c27b2ca513e42efd888a5e58f609e1"
+  ],
+  "generator/studies/asrs.shuttle.json": [
+    "schema-config-or-synthetic-data",
+    "b76c431c1cc941d2666f91608d789dc40ba13e45e4072f37b21ad1b78f3cab22"
+  ],
+  "generator/studies/asrs.slow-stations.json": [
+    "schema-config-or-synthetic-data",
+    "a8aa701dc6b3761a9a5f9f9e30a138690f3b475cb9318b3f47984af1bda09744"
+  ],
+  "generator/studies/asrs.two-carton-positions.json": [
+    "schema-config-or-synthetic-data",
+    "00c4db294c2a4ea3f65a4085113d28442360a51de896dc8fd19ee29df0d23f67"
+  ],
+  "generator/studies/asrs.two-day-trigger.json": [
+    "schema-config-or-synthetic-data",
+    "7ca6a8eff6c3edf1e50910c98789336740d1402e8eb6e1ff0310fd3a19b6d753"
+  ],
+  "generator/studies/asrs.two-decant.json": [
+    "schema-config-or-synthetic-data",
+    "7cb68aa7ed17084314120298a516b3e1169d4048611e013e386dd874ccece15f"
+  ],
+  "generator/studies/asrs.window-4.json": [
+    "schema-config-or-synthetic-data",
+    "cc215c95cff3761121df1ac1f37845c08dc99c067cf8b8caaa8746a0438754cf"
+  ],
+  "generator/studies/asrs.window-8.json": [
+    "schema-config-or-synthetic-data",
+    "d66db51c6065dc3739a3a66bed5820ed3009667a4ac6e978ea9caf39db0edcfd"
+  ],
+  "package-lock.json": [
+    "dependencies",
+    "fc9b9c458b7e129c5f91a5373b7288d7bbbbf7448059dd74b440d1b95b18db6a"
+  ],
+  "package.json": [
+    "dependencies",
+    "899fa4794c798474373d49cccaa1744cd7e7d431ee47863ce17561a13faa33d2"
+  ],
+  "schemas/facility.schema.json": [
+    "schema-config-or-synthetic-data",
+    "50ace544841240f0c212732ecf8495286b04bb30f23e8146217d91dd4c1b83b7"
+  ],
+  "schemas/fixtures/live-v1.json": [
+    "schema-config-or-synthetic-data",
+    "df9e7c58fcd706f95e711093fcb86b6d14b8520737096c79f9c369c2a5123131"
+  ],
+  "schemas/live-v1.schema.json": [
+    "schema-config-or-synthetic-data",
+    "2ed45ef8b6447d7f1344c5f15640328a9fe53b91f265fe934ddc143855fe8ed8"
+  ],
+  "schemas/stock-balance.schema.json": [
+    "schema-config-or-synthetic-data",
+    "ab4f9c2b4cbb96ffd8ecc97e19de24d23c6a0125600e3b71eceb2f78973e6b64"
+  ],
+  "verification/baselines/warehouse-seed-42.json": [
+    "schema-config-or-synthetic-data",
+    "9c8c92e0a509559bb9bcbd8156663deaa3e7221676a6623065b26fc379c771bc"
+  ],
+  "verification/fixtures/annex-mapping.json": [
+    "schema-config-or-synthetic-data",
+    "545eff3456454f61619ced21c04e434a2afa6dafb7ff2a50a95d7a114f9c4ee4"
+  ],
+  "verification/fixtures/live-warehouse-ledger.json": [
+    "schema-config-or-synthetic-data",
+    "c858f1143fc6e189d4e5deeb9a407380fca1243266ed697ba586b4f64f1865c9"
+  ],
+  "verification/fixtures/master-records/events.csv": [
+    "schema-config-or-synthetic-data",
+    "c53c737966e8dfe61b0935cfd0a1e96cdc3562dc2a5e91b76f6c599944d663a7"
+  ],
+  "verification/fixtures/master-records/facility.json": [
+    "schema-config-or-synthetic-data",
+    "e269707a90eaf7b3609a9a9e9552c1b3b305401f565eb8d54504a24b40398da5"
+  ],
+  "verification/fixtures/master-records/transport-cases.json": [
+    "schema-config-or-synthetic-data",
+    "80d9af3b66feb67cc841d467ee60a64d5befdc747d9870bc470b676b748536b9"
+  ],
+  "verification/fixtures/pick.csv": [
+    "schema-config-or-synthetic-data",
+    "8cc96f422b1436b6d0e408accf2be525098c48b0912dd915e7b19d7515a8b051"
+  ],
+  "verification/package-lock.json": [
+    "dependencies",
+    "069f4d1ef5fb8dacd529008e26cec9a4bd50360573904a6931187b6fbb392593"
+  ],
+  "verification/package.json": [
+    "dependencies",
+    "ccf850020b6351ace6d1bdc174fe11fa9cf7f646eed7a4aa207123c53c28f6b7"
+  ]
+}

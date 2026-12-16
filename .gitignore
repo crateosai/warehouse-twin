@@ -1,0 +1,22 @@
+node_modules/
+app/dist/
+app/public/dataset/
+.venv/
+.local/
+__pycache__/
+.pytest_cache/
+
+# Local inputs and production media
+.env
+.env.*
+*.pem
+*.key
+*.mp4
+*.mov
+*.webm
+*.blend*
+*.zip
+*.private.*
+private/
+marketing/
+renders/

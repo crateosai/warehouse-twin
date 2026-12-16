@@ -1,0 +1,22 @@
+{
+  "standards_file": "store-day",
+  "world": {
+    "site": "DC-CART",
+    "site_name": "Shuttle Study DC, before",
+    "profile": "cart",
+    "orders": 360,
+    "skus": 4800,
+    "demand": { "book": "store", "routes": 5, "cycle_stock": true, "safety_days": 3.0 }
+  },
+  "policy": {
+    "waves": { "release": "truck", "standard_lines_per_hour": 81.0, "release_when_stocked": true },
+    "restock": { "layered": true },
+    "physics": { "hoist_speed_mps": 0.46 },
+    "standards": { "on": true },
+    "shifts": {
+      "on": true,
+      "late_crew": { "cart_pickers": 12, "replen_trucks": 3, "palletizers": 1, "shippers": 1, "loaders": 1 },
+      "moves": true
+    }
+  }
+}

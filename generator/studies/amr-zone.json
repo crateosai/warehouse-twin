@@ -1,0 +1,10 @@
+{
+  "world": {
+    "site": "DC-AMR",
+    "site_name": "AMR Study DC",
+    "profile": "amr",
+    "orders": 3000,
+    "skus": 2400,
+    "demand": { "case_heavy_share": 0.05 }
+  }
+}

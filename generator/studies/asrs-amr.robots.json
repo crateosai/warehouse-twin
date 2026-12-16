@@ -1,0 +1,27 @@
+{
+  "name": "Robot picking: 34 robots, 20 zone associates in cells, 5 inductors, 6 replenishment trucks, zone-balanced slotting",
+  "policy": {
+    "roster": {
+      "order_pickers": 0,
+      "case_pickers": 0,
+      "bulk_forklifts": 0,
+      "packers": 0,
+      "robots": 34,
+      "zone_pickers": 20,
+      "inductors": 5,
+      "replen_trucks": 6,
+      "palletizers": 2,
+      "putaway_trucks": 1,
+      "receivers": 1,
+      "shippers": 2,
+      "loaders": 2
+    },
+    "amr": {
+      "top": "array",
+      "cells": true
+    },
+    "slotting": "zone_balanced",
+    "replenish_to": "capacity",
+    "putaway_to": "free"
+  }
+}

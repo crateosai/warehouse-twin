@@ -1,0 +1,19 @@
+{
+  "name": "Robot zone: 27 robots, 9 zone associates, 3 palletizers",
+  "policy": {
+    "roster": {
+      "order_pickers": 0,
+      "robots": 27,
+      "zone_pickers": 9,
+      "inductors": 4,
+      "packers": 0,
+      "replen_trucks": 8,
+      "palletizers": 3
+    },
+    "amr": {
+      "top": "array"
+    },
+    "slotting": "zone_balanced",
+    "replenish_to": "capacity"
+  }
+}
