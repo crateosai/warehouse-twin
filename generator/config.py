@@ -167,6 +167,13 @@ class WorldConfig:
     site_name: str = "Sample Distribution Centre"
     profile: str = "standard"
 
+    def __post_init__(self) -> None:
+        if self.skus < 1:
+            raise ConfigError("world.skus must be at least one")
+        for name in ("orders", "inbound_asns", "seed"):
+            if getattr(self, name) < 0:
+                raise ConfigError(f"world.{name} cannot be negative")
+
 
 # --------------------------------------------------------------------------------------
 # Policy — how the operation answers it
