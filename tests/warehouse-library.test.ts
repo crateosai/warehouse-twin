@@ -62,3 +62,22 @@ it('refuses impossible timing and unsupported reconstructions', async () => {
   expect(Object.keys(run.dataset.master.resources)).toHaveLength(4)
   await expect(model(run, 'reconstructed', defaults)).rejects.toThrow(/pick-only/)
 })
+
+it('preserves the synthetic source declaration when estimating routes without field grounding', async () => {
+  const base = await osprey()
+  const input = {
+    ...base,
+    dataset: {
+      ...base.dataset,
+      meta: {
+        ...base.dataset.meta,
+        grounding: undefined,
+        source: { ...base.dataset.meta.source!, kind: 'synthetic' as const },
+      },
+    },
+  }
+  expect(input.dataset.meta.source?.kind).toBe('synthetic')
+  const run = await model(input, 'reconstructed', defaults)
+  expect(run.dataset.meta.source?.kind).toBe('synthetic')
+  expect((await prepare(run.files)).dataset.meta.source?.kind).toBe('synthetic')
+})
