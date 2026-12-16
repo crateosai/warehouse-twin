@@ -674,7 +674,8 @@ def _ledger_consistency(events: list[dict], handling: list[dict]) -> list[str]:
         if row["type"] == "PICK" and row.get("orderLineId"):
             ledger_units[row["orderLineId"]] += row["qty"]
 
-    for line, units in sorted(picked_units.items()):
+    for line in sorted(picked_units.keys() | ledger_units.keys()):
+        units = picked_units.get(line, 0)
         if ledger_units.get(line, 0) != units:
             problems.append(
                 f"handling ledger disagrees with event log for {line}: "
