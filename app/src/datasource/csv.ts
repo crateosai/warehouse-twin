@@ -26,7 +26,7 @@ function siteOffsetAt(format: Intl.DateTimeFormat | undefined, ts: number, suppl
   throw new Error('provide facility timeZone or event_time_zone_offset for the warehouse')
 }
 const number = (value: string | undefined, label: string) => {
-  const result = value === undefined || value === '' ? undefined : Number(value)
+  const result = value?.trim() ? Number(value) : undefined
   if (result !== undefined && (!Number.isFinite(result) || result < 0)) throw new Error(`${label} must be a non-negative number`)
   return result
 }
