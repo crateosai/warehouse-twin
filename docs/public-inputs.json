@@ -1,11 +1,19 @@
 {
   "app/public/models/amr.glb": [
     "model",
-    "59ab8f145b82274c0cb94973627a87ef270b265293b0c3e778f5db219c7763ff"
+    "710d0c107247a6abc7a288f503533133bfc150927ec7167c1a7f048b9ca58e2b"
   ],
   "app/public/models/library.json": [
     "schema-config-or-synthetic-data",
-    "595d00ced9f0a95e962946304fc9afcdf0e7f522200d9ef4a0c5de30f70288d4"
+    "126346fe3aa319b037fa97766a0aec0d21527b179c855e3c80945fe15256dc12"
+  ],
+  "app/public/models/order-picker.glb": [
+    "model",
+    "5d6b8ad4d637b113bd9b729bbcba89ebe81774c51fe091df80cfc04c415541a9"
+  ],
+  "app/public/models/pallet.glb": [
+    "model",
+    "1de58a1644458fbba43ac66e1fbdda93e14837a305eb43c1ca1243a423bfbc58"
   ],
   "app/public/models/scan-stand.glb": [
     "model",
@@ -14,6 +22,10 @@
   "app/public/models/semi-truck.glb": [
     "model",
     "dc4f5475fe687825b2c1c5ebc3b59c94f81be31d3c93d975564f2e1c70ea71f0"
+  ],
+  "app/public/models/worker.glb": [
+    "model",
+    "3ef7364c33dbbc8938d0d8266253477c2e96585d96cf9aa4daf10a96535cf32f"
   ],
   "app/src/examples/osprey/events.epcis.json": [
     "schema-config-or-synthetic-data",
@@ -29,51 +41,51 @@
   ],
   "app/src/ui/media/cart-dark.webp": [
     "demo-image",
-    "c4c29af0030c1ab7916284dcbbbb6ebb30e44655d4956c6ed845e4ee43da6e74"
+    "07d94cb7f21f650de34fa026b0e4aa2bf0dece2ab0a648cb38242b65a86071b5"
   ],
   "app/src/ui/media/cart-light.webp": [
     "demo-image",
-    "9591e994abb22aad7b04329d1c87d66a548417b0c764c8d9c9d761b4f4c3718d"
+    "bb6c4f0eb086b28b01794d1e9ee539c712116ff9defec9ec04a1a923cdc183c9"
   ],
   "app/src/ui/media/robot-picking-dark.webp": [
     "demo-image",
-    "fcacfe905cfb9341c3903c15a8d1737bafa569c171ec1acc7d0cfc80a9bf8480"
+    "542db1e42ae9f2935ce10837a2f6b92997735e06809e0a280f5883cc52e7cf08"
   ],
   "app/src/ui/media/robot-picking-light.webp": [
     "demo-image",
-    "a16b2fb7c8f067f468fd48bdee5b098aceec3df1ec120972c32ef650341d76a7"
+    "0ce1fdf86fa7f6c2b5861168005bc2cce749e21e7cc0cff4c451bbbf70393e51"
   ],
   "app/src/ui/media/robots-dark.webp": [
     "demo-image",
-    "adb618ad0285a5597a48b04c79ae94077996c74e93e93d54c1310d27c247373c"
+    "2f300f6068c0105e4b7e31574d520c301aa7a200df6b77be0ae423cb071cb887"
   ],
   "app/src/ui/media/robots-light.webp": [
     "demo-image",
-    "5d213433da9da0b32459ce0a473386a6e603843d769021b6338517a47a2b7e46"
+    "5ac27e01a0c97f50c6d65f6777784775d13aa61c4fd7cb4601144f37b233243d"
   ],
   "app/src/ui/media/shift-dark.webp": [
     "demo-image",
-    "e92879ee170f2668d1ef639bb51bf46926954ede7f8d7e6236a9c32e042508a4"
+    "74d80f8176b31cb4bda7a6abc40de6dfcf24a6ae475d5f2a7ba1adca8b2ab32e"
   ],
   "app/src/ui/media/shift-light.webp": [
     "demo-image",
-    "0afac42e4a30ebda4e64c2ae015fddcadaf64b10b9f4a5a932b7883d90facfc0"
+    "8a1c07ec70f41a9b1b4b39d7e1fd52369fddab2ff8a6bfdcd8be422fbf894180"
   ],
   "app/src/ui/media/shuttle-dark.webp": [
     "demo-image",
-    "57f223737878055e43aeaf305f5894b91f5b59aaefc1a8266c441e18362d98ea"
+    "fb6a15cde37bae16defb45ed6afdd7fd57e2f00f4a6a8e4f7ec29c40c2bb8e97"
   ],
   "app/src/ui/media/shuttle-light.webp": [
     "demo-image",
-    "08b35db1f417fbb3cae444099dda4deb1a9b961d0a3552321c18054edc980839"
+    "29764a927ff33b658af4894c4e11986fe02adda1959e818aefbe983b432244e0"
   ],
   "app/src/ui/media/small-dark.webp": [
     "demo-image",
-    "3437cf39a1a5b3b8c9763b80495f5fa0c35ba60fb6fb991fc7e8d1c2f18e241a"
+    "620fdf0b8090a4008be5f368eb5fe4dedf69f878f9c5ff7f726a3d7d5002c852"
   ],
   "app/src/ui/media/small-light.webp": [
     "demo-image",
-    "6c90280571f3d73bb29f40adbd461aaf47e353f9ad6958586ef5f543c767cd35"
+    "fda498b560014ad7cb37a7f269625a23d2b95ee441d535d7e5dd07fe1d27f07f"
   ],
   "app/tsconfig.json": [
     "schema-config-or-synthetic-data",
@@ -81,7 +93,7 @@
   ],
   "docs/images/warehouse-replay.png": [
     "demo-image",
-    "0837b735d82ae203c01cd32bb98bc3965949b03e04acc5641709c7f02bfd9772"
+    "3e79a7862a472d179cfdcea3b2f7c13a08ef45901f8057ab416115818ca730bd"
   ],
   "gateway/tsconfig.json": [
     "schema-config-or-synthetic-data",
@@ -261,11 +273,11 @@
   ],
   "package-lock.json": [
     "dependencies",
-    "a7e8710c47578ef21d27fc0cce77b55ef63b7c56953eae79c8961cbba87f6b5e"
+    "4eb0167b7d2ebae42be173e10935e4257423f32ece28643b0def1de86ba980ed"
   ],
   "package.json": [
     "dependencies",
-    "967b30ed5adfbf00bb966dcee8e32fe1de3d1d2369cd81661671e4b0a679bd37"
+    "15ce46ad12819b8191a572f98b144d9fff0cf4327eeb757d3ad80eb28982b4ce"
   ],
   "schemas/facility.schema.json": [
     "schema-config-or-synthetic-data",
