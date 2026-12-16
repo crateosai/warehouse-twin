@@ -95,10 +95,10 @@ export function dayMetrics(ds: Dataset): DayMetrics {
   const { windowStart, windowEnd } = ds.meta
   const steps = Math.max(1, Math.ceil((windowEnd - windowStart) / METRIC_STEP_MS) + 1)
   const times: number[] = []
-  for (let i = 0; i < steps; i += 1) times.push(windowStart + i * METRIC_STEP_MS)
+  for (let i = 0; i < steps; i += 1) times.push(Math.min(windowEnd, windowStart + i * METRIC_STEP_MS))
 
   const bucketOf = (t: number) =>
-    Math.min(steps - 1, Math.max(0, Math.floor((t - windowStart) / METRIC_STEP_MS)))
+    Math.min(steps - 1, Math.max(0, Math.ceil((t - windowStart) / METRIC_STEP_MS)))
 
   const zeros = () => new Array(steps).fill(0)
   const increments: Record<string, number[]> = {
@@ -115,6 +115,7 @@ export function dayMetrics(ds: Dataset): DayMetrics {
   const shipped = new Set<string>()
 
   for (const event of ds.events) {
+    // Count each event at the first sample that is at or after its timestamp.
     const at = bucketOf(event.ts)
 
     if (event.type === 'PICK_CONFIRM') {
@@ -182,6 +183,7 @@ export function dayMetrics(ds: Dataset): DayMetrics {
 export function valueAt(metrics: DayMetrics, id: string, t: number): number {
   const series = metrics.series[id]
   if (!series?.length) return 0
+  if (t >= metrics.times[metrics.times.length - 1]) return series[series.length - 1]
   const i = Math.min(
     series.length - 1,
     Math.max(0, Math.floor((t - metrics.times[0]) / METRIC_STEP_MS)),
