@@ -59,6 +59,11 @@ export async function verifyRobots(page, { url, evidenceDirectory }) {
   await page.getByRole('heading', { name: 'Warehouse replay and simulation' }).waitFor()
   strictEqual(await page.locator('canvas').count(), 0, 'Landing page does not open WebGL')
   strictEqual(await page.getByRole('link', { name: 'Live picks' }).count(), 0)
+  const modelFiles = new Set()
+  page.on('response', response => {
+    const path = new URL(response.url()).pathname
+    if (response.ok() && path.endsWith('.glb')) modelFiles.add(path.split('/').pop())
+  })
   await page.getByRole('link', { name: 'Robot picking' }).click()
   await page.getByRole('slider', { name: 'Replay position' }).waitFor()
   const camera = page.getByRole('button', { name: 'Robot zone', exact: true })
@@ -69,6 +74,9 @@ export async function verifyRobots(page, { url, evidenceDirectory }) {
   await page.getByText('Synthetic data · Simulation', { exact: true }).waitFor()
   const fleet = await fleetLabel.innerText()
   strictEqual(fleet, 'Robots: 27')
+  for (const id of ['worker', 'order-picker', 'pallet', 'semi-truck', 'amr']) {
+    strictEqual(modelFiles.has(id + '.glb'), true, 'Robot picking loads ' + id)
+  }
   strictEqual(await page.getByRole('link', { name: 'Live picks' }).count(), 0)
   strictEqual(await page.getByRole('heading', { name: 'Warehouse replay and simulation' }).count(), 0)
   await page.screenshot({ path: join(evidenceDirectory, 'robot-zone.png') })

@@ -87,6 +87,21 @@ box('Front status bar', 'light', white, (0.192, 0.018, 0.032), (0, -0.288, 0.213
 wheel('leftWheel', 0.238)
 wheel('rightWheel', -0.238)
 
+porcelain = material('Porcelain enamel', (0.81, 0.87, 0.91))
+box('Sensor surround', 'chassis', porcelain, (0.422, 0.075, 0.114), (0, -0.221, 0.278), 0.023)
+box('Scanner recess', 'chassis', graphite, (0.248, 0.023, 0.05), (0, -0.257, 0.29), 0.009)
+box('Mast fascia', 'chassis', porcelain, (0.201, 0.058, 0.798), (0, -0.191, 0.752), 0.022)
+box('Mast inset', 'chassis', teal, (0.093, 0.023, 0.564), (0, -0.218, 0.741), 0.011)
+for side in (-1, 1):
+    box('Guard stripe', 'chassis', amber, (0.015, 0.264, 0.022), (side * 0.262, 0.024, 0.23))
+    box('Side shell', 'chassis', porcelain, (0.052, 0.39, 0.078), (side * 0.219, 0.032, 0.288), 0.018)
+    box('Status strip', 'light', white, (0.014, 0.033, 0.127), (side * 0.117, -0.184, 1.24))
+    for i in range(4):
+        box('Vent', 'chassis', graphite, (0.012, 0.019, 0.038), (side * 0.243, 0.082 + 0.031 * i, 0.288))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.018, depth=0.018,
+        location=(side * 0.073, -0.271, 0.29), rotation=(math.pi / 2, 0, 0))
+    finish_object('Range sensor', 'chassis', steel)
+
 # Carrier floors match the mounting points used by the replay's tote renderer.
 box('Tray floor', 'tray', teal, (0.536, 0.400, 0.023), (0, 0.130, 0.4495), 0.005)
 for side in (-1, 1):

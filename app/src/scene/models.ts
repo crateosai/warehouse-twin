@@ -47,25 +47,6 @@ function namedModelParts<K extends string>(root: THREE.Object3D, names: readonly
   return result
 }
 
-const surface = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.76 })
-const vest = surface(0xe5a941)
-const uniform = surface(0x374b60)
-const machine = surface(0xe3a427)
-const steel = surface(0x414952)
-const tyre = surface(0x292b31)
-const wood = surface(0xb78553)
-
-function box(size: [number, number, number], position: [number, number, number], material: THREE.Material): ModelPart {
-  return { geometry: new THREE.BoxGeometry(...size).translate(...position), material }
-}
-
-function wheel(x: number, y: number, z: number, radius: number): ModelPart {
-  return {
-    geometry: new THREE.CylinderGeometry(radius, radius, 0.12, 10).rotateZ(Math.PI / 2).translate(x, y, z),
-    material: tyre,
-  }
-}
-
 export async function loadModelLibrary(baseUrl = 'models/', requested: readonly string[]): Promise<ReadonlyMap<string, THREE.Object3D>> {
   const base = new URL(baseUrl, document.baseURI)
   const response = await fetch(new URL('library.json', base))
@@ -80,36 +61,25 @@ export async function loadModelLibrary(baseUrl = 'models/', requested: readonly 
 }
 
 export async function loadActorModels(baseUrl = 'models/', fixtureIds: readonly string[] = [], includeRobot = true): Promise<ActorModels> {
-  const requested = includeRobot ? ['semi-truck', 'amr', ...fixtureIds] : ['semi-truck', ...fixtureIds]
-  const loaded = await loadModelLibrary(baseUrl, requested)
-  const robot = includeRobot ? loaded.get('amr') : undefined
-  const truck = loaded.get('semi-truck')
-  if (!truck) throw new Error('The truck model did not load')
-  const { Tractor, Trailer } = namedModelParts(truck, ['Tractor', 'Trailer'] as const, 'Semi-truck')
+  const requested = ['worker', 'order-picker', 'pallet', 'semi-truck', ...fixtureIds]
+  if (includeRobot) requested.push('amr')
+  return assembleActorModels(await loadModelLibrary(baseUrl, requested), includeRobot)
+}
+
+export function assembleActorModels(loaded: ReadonlyMap<string, THREE.Object3D>, includeRobot: boolean): ActorModels {
+  function required(id: string) {
+    const model = loaded.get(id)
+    if (!model) throw new Error('Missing actor model: ' + id)
+    return model
+  }
+  const { Tractor, Trailer } = namedModelParts(required('semi-truck'), ['Tractor', 'Trailer'] as const, 'Semi-truck')
   return {
-    worker: {
-      body: [box([0.38, 0.58, 0.25], [0, 1.17, 0], vest), box([0.23, 0.25, 0.23], [0, 1.61, 0], uniform)],
-      rightLeg: [box([0.12, 0.68, 0.13], [-0.11, 0.36, 0], uniform)],
-      leftLeg: [box([0.12, 0.68, 0.13], [0.11, 0.36, 0], uniform)],
-      rightArm: [box([0.105, 0.55, 0.105], [-0.25, 1.15, 0], uniform)],
-      leftArm: [box([0.105, 0.55, 0.105], [0.25, 1.15, 0], uniform)],
-    },
-    orderPicker: {
-      chassis: [box([0.9, 0.55, 1.5], [0, 0.4, -0.3], machine)],
-      mast: [box([0.52, 1.8, 0.12], [0, 1, 0.38], steel)],
-      carriage: [box([0.58, 0.28, 0.12], [0, 0.3, 0.5], steel)],
-      forks: [box([0.12, 0.06, 0.86], [-0.22, 0.16, 0.89], steel), box([0.12, 0.06, 0.86], [0.22, 0.16, 0.89], steel)],
-      leftWheel: [wheel(-0.43, 0.21, -0.64, 0.21)],
-      rightWheel: [wheel(0.43, 0.21, -0.64, 0.21)],
-      frontLeftRoller: [wheel(-0.34, 0.12, 0.37, 0.12)],
-      frontRightRoller: [wheel(0.34, 0.12, 0.37, 0.12)],
-      rearLeftRoller: [wheel(-0.34, 0.12, -0.92, 0.12)],
-      rearRightRoller: [wheel(0.34, 0.12, -0.92, 0.12)],
-    },
-    pallet: [box([1.2, 0.15, 1], [0, 0.075, 0], wood)],
+    worker: namedModelParts(required('worker'), ['body', 'leftLeg', 'rightLeg', 'leftArm', 'rightArm'] as const, 'Worker'),
+    orderPicker: namedModelParts(required('order-picker'), ['chassis', 'mast', 'carriage', 'forks', ...PICKER_WHEELS] as const, 'Order picker'),
+    pallet: namedModelParts(required('pallet'), ['deck'] as const, 'Pallet').deck,
     tractor: Tractor,
     trailer: Trailer,
-    amr: robot ? namedModelParts(robot, AMR_NODES, 'AMR') : undefined,
+    amr: includeRobot ? namedModelParts(required('amr'), AMR_NODES, 'AMR') : undefined,
     fixtures: loaded,
   }
 }

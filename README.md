@@ -8,7 +8,7 @@ A pick record tells you which bin an item came from and when. It can’t tell yo
 
 The demos simulate warehouse activity. Importing your own records gives you a replay. To build a digital twin of a real warehouse, decide what you need to track, connect a source of observations and measure how often and how closely the model matches the site. Document how you resolve discrepancies. The [live pick demo](docs/live-quickstart.md) shows how to connect a synthetic feed. See [what the replay can tell you](docs/evidence.md) and the [public roadmap](docs/roadmap.md).
 
-![Warehouse Twin replay showing robots moving between storage racks during a synthetic picking shift](docs/images/warehouse-replay.png)
+![Warehouse Twin replay showing a warehouse worker and a mobile robot at a picking station during a synthetic shift](docs/images/warehouse-replay.png)
 
 ## Run the demos
 
@@ -90,7 +90,7 @@ Some entries are visual models. Check the [component contracts](docs/warehouse-c
 | Workstations | Receiving and packing areas, benches, AMR handoff stations, and sort lanes in the robotic demo |
 | Transport equipment | Configurable conveyors and sorters, AMRs, forklifts, reach trucks, pallet jacks, order pickers, tractors, and trailers |
 | People and freight | Warehouse workers, pallets, cases, cartons, and totes |
-| Blender models | Autonomous mobile robot, fixed barcode scan stand, and articulated tractor and trailer in the [model catalog](app/public/models/library.json) |
+| Blender models | Warehouse worker, OP-24 order picker, four-way pallet, autonomous mobile robot, barcode scan stand, and articulated tractor and trailer in the [model catalog](app/public/models/library.json) |
 
 [Compose a facility](docs/warehouse-components.md) or [add a Blender model](docs/asset-authoring.md). The [agent instructions](AGENTS.md) work with Codex, Claude Code, and other coding agents that can read the checkout.
 

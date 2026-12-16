@@ -2,6 +2,27 @@
   "version": 1,
   "models": [
     {
+      "id": "worker",
+      "boundsM": [[0.8, 0.84], [1.83, 1.86], [0.36, 0.39]],
+      "label": "Warehouse worker",
+      "license": "Apache-2.0",
+      "source": ["app/public/models/worker.glb"]
+    },
+    {
+      "id": "order-picker",
+      "boundsM": [[1.48, 1.51], [3.61, 3.64], [4.22, 4.26]],
+      "label": "OP-24 order picker",
+      "license": "Apache-2.0",
+      "source": ["app/public/models/order-picker.glb"]
+    },
+    {
+      "id": "pallet",
+      "boundsM": [[1.19, 1.21], [0.14, 0.16], [0.99, 1.01]],
+      "label": "Four-way block pallet",
+      "license": "Apache-2.0",
+      "source": ["scripts/build-pallet.py"]
+    },
+    {
       "id": "amr",
       "boundsM": [[0.5, 0.6], [1.4, 1.6], [0.6, 0.7]],
       "label": "Autonomous mobile robot",

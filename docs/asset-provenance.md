@@ -1,10 +1,14 @@
 # Model and dependency provenance
 
-The worker, order picker, and pallet in the standalone viewer are built from geometric primitives in `app/src/scene/models.ts`. The demo AMR is an original procedural model built from boxes and cylinders. Its named parts preserve the viewer's screen, status light, wheel, and carrier behavior.
+The AXIOM warehouse worker and OP-24 order picker are original models distributed under Apache 2.0. Their editable GLBs in `app/public/models/` are the source assets. Open them in Blender with **File → Import → glTF 2.0**. Preserve the named limb, lift and wheel groups when exporting. The viewer uses those groups to animate each part independently.
+
+The four-way pallet has seven deck boards, three crossboards, nine blocks and three runners. Regenerate it with `blender -b --factory-startup --python-exit-code 1 --python scripts/build-pallet.py -- app/public/models/pallet.glb`.
+
+The demo AMR is an original procedural model built from boxes and cylinders. Its named parts preserve the viewer's screen, status light, wheel, and carrier behavior.
 
 The AMR script uses the demo's mounting points and replay envelope. The model uses no external meshes, images, textures, or reference renders. The model and its source use the [project license](../LICENSE).
 
-The README screenshot shows the Robot zone at 09:30 in the synthetic robot picking demo. The twelve WebP previews in `app/src/ui/media/` are light and dark views of synthetic scenes in Twin. The `shift` and `robot-picking` pairs show the standard demos. The `cart`, `robots` and `shuttle` pairs show the three study layouts. The `small` pair shows the guided import example.
+The README screenshot shows a close-up of a worker and robot at 09:30 in the synthetic robot picking demo. The camera looks from (88.7, 2.85, 35.3) toward (85, 1.02, 31.85) in metres. The twelve WebP previews in `app/src/ui/media/` are light and dark views of synthetic scenes in Twin. The `shift` and `robot-picking` pairs show the standard demos. The `cart`, `robots` and `shuttle` pairs show the three study layouts. The `small` pair shows the guided import example.
 
 These project illustrations use the [project license](../LICENSE). The [input inventory](public-inputs.json) identifies the exact files. When replacing a preview, capture the corresponding synthetic example with the repository models and record any additional artwork and its license here.
 

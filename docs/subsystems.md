@@ -236,7 +236,7 @@ Each entry describes a boundary that another part of Twin or an external tool co
 
 ## assets
 
-- **Owns** `app/public/models/` `app/src/contracts/asset-library.ts` `app/src/scene/models.ts` `scripts/build-amr-model.py` `scripts/build-semi-truck.py` `scripts/build-scan-stand.py` `scripts/export-amr-model.py` `scripts/export-asset.py` `scripts/verify_assets.py`
+- **Owns** `app/public/models/` `app/src/contracts/asset-library.ts` `app/src/scene/models.ts` `scripts/build-pallet.py` `scripts/build-amr-model.py` `scripts/build-semi-truck.py` `scripts/build-scan-stand.py` `scripts/export-amr-model.py` `scripts/export-asset.py` `scripts/verify_assets.py`
 - **Input** Registered model IDs, GLB files, placements and dimensions in metres
 - **Output** Validated meshes with known axes and dimensions
 - **Consumer** Scene and release packager
