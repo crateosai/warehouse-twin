@@ -61,7 +61,7 @@ Each entry describes a boundary that another part of Twin or an external tool co
 - **Output** A validated dataset and preserved source attributes
 - **Consumer** Replay loader and saved warehouse library
 - **Assumptions** Pick quantities count the lowest pickable unit. Extra columns carry context.
-- **Failure** Stop on ambiguous units, malformed timestamps or conflicting attributes.
+- **Failure** Stop on ambiguous units, malformed timestamps, conflicting attributes or contradictory mapped values.
 - **Check** `tests/master-records.test.ts#imports the records example and keeps every attribute it does not read`
 
 ## handoff
