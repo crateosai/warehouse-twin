@@ -1,4 +1,4 @@
-# Working on CrateOS Twin
+# Working on Warehouse Twin
 
 For edits confined to `README.md`, `CONTRIBUTING.md` or Markdown under `docs/`, use the short documentation path in `CONTRIBUTING.md`. Check the affected text and publication rules, fill in Claim and Evidence and let CI run the subsystem suite. Skip the post-CI comment.
 
@@ -19,7 +19,7 @@ These instructions and the linked skills can be read directly by any coding agen
 
 For every PR follow the [definition of done](CONTRIBUTING.md#definition-of-done-for-every-pull-request). For changes outside the short documentation path, complete the four evidence fields with synthetic examples and state what remains unverified. Check [the evidence guide](docs/evidence.md) before changing claims, labels, metrics or agent briefs.
 
-Outside the short documentation path, confirm the PR conversation has a verification comment for the current head. Follow the [verification skill](.agents/skills/verify-crateos-twin/SKILL.md). If you lack permission to post, give the author the draft and flag the outstanding step.
+Outside the short documentation path, confirm the PR conversation has a verification comment for the current head. Follow the [verification skill](.agents/skills/verify-warehouse-twin/SKILL.md). If you lack permission to post, give the author the draft and flag the outstanding step.
 
 ## Publication review
 

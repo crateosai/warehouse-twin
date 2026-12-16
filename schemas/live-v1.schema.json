@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "CrateOS Twin live delivery v1",
+  "title": "Warehouse Twin live delivery v1",
   "oneOf": [
     { "$ref": "#/definitions/snapshot" },
     { "$ref": "#/definitions/history" },

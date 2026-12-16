@@ -28,7 +28,7 @@ createRoot(document.getElementById('root')!).render(
     <Suspense
       fallback={
         <main className="p-6" role="status">
-          Loading CrateOS Twin…
+          Loading Warehouse Twin…
         </main>
       }
     >

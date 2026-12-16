@@ -90,7 +90,7 @@ export default function DemoLanding({ onCreate }: { onCreate: (source: Replay) =
   return (
     <div className="min-h-full bg-background px-5 text-foreground sm:px-8">
       <header className="mx-auto flex max-w-6xl items-center gap-2 border-b border-border py-4 text-sm font-semibold">
-        <Warehouse className="h-5 w-5" aria-hidden="true" /> CrateOS Twin
+        <Warehouse className="h-5 w-5" aria-hidden="true" /> <span>Warehouse Twin</span>
         <div className="ml-auto flex gap-2">
           <Help screen="menu" />
           <ThemeToggle isDark={isDark} toggle={toggle} />

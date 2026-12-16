@@ -1,4 +1,4 @@
-# Contributing to CrateOS Twin
+# Contributing to Warehouse Twin
 
 Use a synthetic dataset in bug reports, screenshots, and test fixtures. Include the revision, the smallest example that reproduces the issue, and the expected and observed results. Keep customer exports and facility layouts in approved private storage.
 

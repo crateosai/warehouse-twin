@@ -54,6 +54,8 @@ export async function verifyRobots(page, { url, evidenceDirectory }) {
   demo.searchParams.delete('dataset')
   demo.searchParams.delete('live')
   await page.goto(demo.href)
+  strictEqual(await page.title(), 'Warehouse Twin · Warehouse replay and simulation')
+  await page.getByText('Warehouse Twin', { exact: true }).waitFor()
   await page.getByRole('heading', { name: 'Warehouse replay and simulation' }).waitFor()
   strictEqual(await page.locator('canvas').count(), 0, 'Landing page does not open WebGL')
   strictEqual(await page.getByRole('link', { name: 'Live picks' }).count(), 0)

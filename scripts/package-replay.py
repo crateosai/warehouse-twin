@@ -100,7 +100,7 @@ def main():
     for name in resources:
         if not (ROOT / name).resolve().is_relative_to(ROOT) or not (ROOT / name).is_file():
             parser.error('Help refers to a missing source file')
-    instructions = f"""CrateOS Twin | Warehouse replay
+    instructions = f"""Warehouse Twin | Warehouse replay
 
 Extract the entire ZIP. In the folder containing index.html, run
 
