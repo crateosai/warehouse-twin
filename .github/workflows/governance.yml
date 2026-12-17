@@ -1,0 +1,33 @@
+name: Maintainer tools
+on:
+  pull_request:
+    paths:
+      - '.agents/skills/**'
+      - '.claude/skills/**'
+      - '.github/**'
+      - 'docs/governance/**'
+      - 'CHANGELOG.md'
+      - 'GOVERNANCE.md'
+      - 'MAINTAINERS.md'
+      - 'package*.json'
+      - 'scripts/version.py'
+      - 'scripts/release.py'
+      - 'tests/test_maintainer.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  governance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check the maintainer entry points and release metadata
+        run: |
+          python3.11 -c 'from scripts.version import ROOT, metadata, notes; notes(ROOT, metadata())'
+          python3.11 -m pip install --require-hashes -r generator/requirements-dev.txt
+          python3.11 -m pytest -q tests/test_maintainer.py tests/test_publication.py tests/test_subsystems.py

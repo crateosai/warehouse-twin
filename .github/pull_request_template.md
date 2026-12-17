@@ -11,7 +11,14 @@
 - [ ] I checked the affected subsystem contracts and [evidence rules](../docs/evidence.md). I included compatibility results and linked any relevant browser evidence.
 - [ ] After CI finished, I updated the [verification comment](../CONTRIBUTING.md#definition-of-done-for-every-pull-request) for this revision.
 
+### Scope
+
+Link the issue or proposal for features. Explain how another warehouse can use the change.
+
 ### Maintainer check before merge
+
+- [ ] Classified under GOVERNANCE.md. Linked the two scope decisions when required.
+- [ ] Reviewed the actual diff and trust boundaries. Confirmed the current independent approval and resolved objections.
 
 - [ ] Required checks passed on the current head commit.
 - [ ] The verification comment names that same commit and links the latest CI run. If the head changed or CI ran again, request an update before merging.

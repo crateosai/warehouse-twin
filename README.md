@@ -162,3 +162,7 @@ Some entries are visual models. Check the [component contracts](docs/warehouse-c
 ## License
 
 The project code, synthetic warehouse datasets, and original demo models use [Apache 2.0](LICENSE). The [project notice](NOTICE) and [asset provenance](docs/asset-provenance.md) describe what ships.
+
+## Help shape Warehouse Twin
+
+[Propose a use case](https://github.com/crateosai/warehouse-twin/discussions/categories/ideas), [report a bug](https://github.com/crateosai/warehouse-twin/issues/new/choose) or [contribute a change](CONTRIBUTING.md). See [how maintainers decide](GOVERNANCE.md) and [what changed in each release](CHANGELOG.md).

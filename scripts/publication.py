@@ -10,7 +10,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = 'docs/public-inputs.json'
-ROOT_FILES = set('.gitignore AGENTS.md CONTRIBUTING.md LICENSE NOTICE README.md SECURITY.md package.json package-lock.json vitest.config.ts'.split())
+ROOT_FILES = set('.gitignore AGENTS.md CHANGELOG.md GOVERNANCE.md MAINTAINERS.md CONTRIBUTING.md LICENSE NOTICE README.md SECURITY.md package.json package-lock.json vitest.config.ts'.split())
 DIRECTORIES = set('.agents .claude .github app docs gateway generator schemas scripts tests verification'.split())
 TEXT = set('.ts .tsx .mjs .js .py .json .md .yml .css .sh .html .txt .csv'.split())
 MEDIA = {'.png', '.webp', '.glb'}
@@ -35,7 +35,7 @@ def category(name):
 
 def check_path(name):
     path = Path(name)
-    if name in ROOT_FILES or name in {'verification/.gitignore', 'app/src/datasource/local-replay.ts', 'docs/roadmap.md'}:
+    if name in ROOT_FILES or name in {'.github/CODEOWNERS', 'verification/.gitignore', 'app/src/datasource/local-replay.ts', 'docs/roadmap.md'}:
         return
     if (not re.fullmatch(r'[\w.-]+(?:/[\w.-]+)+', name, re.ASCII)
             or path.parts[0] not in DIRECTORIES or '..' in name

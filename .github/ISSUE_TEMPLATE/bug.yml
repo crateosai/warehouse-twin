@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible problem with synthetic data.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use SECURITY.md for vulnerabilities. Omit private files and real warehouse identifiers.
+  - type: input
+    id: revision
+    attributes:
+      label: Release or commit and environment
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic input and steps
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected result, actual result and affected workflow
+    validations:
+      required: true

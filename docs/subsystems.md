@@ -314,6 +314,16 @@ Each entry describes a boundary that another part of Twin or an external tool co
 - **Failure** Reject missing declarations, ambiguous ownership or skipped proofs.
 - **Check** `tests/test_subsystems.py#test_missing_or_skipped_consumer_fails`
 
+## release-management
+
+- **Owns** `scripts/version.py` `scripts/release.py`
+- **Input** Approved version change, release notes and successful main workflow IDs
+- **Output** Version proposal or checked source and viewer archives with checksums
+- **Consumer** Release manager
+- **Assumptions** Release approval and publishing are separate human actions.
+- **Failure** Reject wrong revisions, fork artifacts, stale identifiers or mismatched files.
+- **Check** `tests/test_maintainer.py#test_rejects_untrusted_runs`
+
 ## publication
 
 - **Owns** `scripts/publication.py`

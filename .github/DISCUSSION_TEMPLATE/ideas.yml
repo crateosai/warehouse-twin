@@ -1,0 +1,16 @@
+title: "Proposal for "
+body:
+  - type: markdown
+    attributes:
+      value: Share synthetic examples only. Use SECURITY.md for confidential reports.
+  - type: textarea
+    attributes:
+      label: What warehouse problem do you want to solve?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How would this work in two different facilities?
+  - type: textarea
+    attributes:
+      label: Which interfaces change and how could we test the result?

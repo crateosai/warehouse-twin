@@ -4,6 +4,12 @@ Use a synthetic dataset in bug reports, screenshots, and test fixtures. Include 
 
 Follow the [security policy](SECURITY.md) to report a vulnerability privately.
 
+## Before starting a feature
+
+Check the [roadmap](docs/roadmap.md) and [governance policy](GOVERNANCE.md). A small fix can go straight to a PR. For new behavior, [open a proposal](https://github.com/crateosai/warehouse-twin/discussions/categories/ideas) and link the accepted issue before implementation. Give two facility configurations and identify the interface or module you would extend.
+
+Maintainers use the [review playbook](docs/governance/review.md) and [release procedure](docs/governance/releases.md). Only a human maintainer can approve the final revision.
+
 ## Contribute with a coding agent
 
 Clone or fork the repo, start your coding agent in the checkout, and point it at [AGENTS.md](AGENTS.md). Describe the warehouse problem, the equipment involved, and what you expect to see in a synthetic replay. Codex can use `$author-twin-asset`, and Claude Code can use `/author-twin-asset`. Any coding agent can follow the same [asset workflow](docs/asset-authoring.md) directly.

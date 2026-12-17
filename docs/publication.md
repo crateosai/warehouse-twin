@@ -1,5 +1,7 @@
 # Preparing a public release
 
+Start with the [release manager workflow](governance/releases.md) for version review and publication. The commands below reproduce the standard package locally.
+
 Stage only the files you intend to share. Run `npm run verify:publication` before pushing. It reads the Git index, so stage corrections before rerunning it. The Publication workflow also runs Gitleaks with redacted output. A check on a pull request runs **after** the push. Keep confidential work in a separate private repository.
 
 ## Review changed inputs
