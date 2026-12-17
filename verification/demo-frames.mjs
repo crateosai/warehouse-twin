@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'
-import { resolve } from 'node:path'
+import { captureStudyFrame } from './study-capture.mjs'
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 
@@ -15,7 +15,7 @@ try {
   page.on('pageerror', e => errors.push(e.message))
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
   await page.route('**/*', route => new URL(route.request().url()).origin === url.origin ? route.continue() : route.abort())
-  await page.goto(new URL('?dataset=shift&renderMetrics=1', url).href)
+  await page.goto(new URL('?dataset=shift&renderMetrics=1&captureFrames=1&fidelity=simple', url).href)
   const canvas = page.locator('canvas[data-scene-ready="true"]').first()
   await canvas.waitFor()
   const button = name => page.getByRole('button', { name, exact: true })
@@ -26,8 +26,18 @@ try {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     await page.waitForFunction(() => document.querySelector('canvas[data-scene-ready="true"]')?.dataset.frameIdle === 'true')
     assert.ok(Number(await canvas.getAttribute('data-draw-calls')) > 0)
-    await page.screenshot({path: resolve(output, name + '.png')})
-    return canvas.screenshot()
+    const data = await canvas.evaluate(element => {
+      const sample = document.createElement('canvas')
+      sample.width = sample.height = 96
+      const ctx = sample.getContext('2d')
+      ctx.drawImage(element, 0, 0, 96, 96)
+      const pixels = ctx.getImageData(0, 0, 96, 96).data
+      if (new Set(new Uint32Array(pixels.buffer)).size < 16) throw new Error('Blank demo frame')
+      return element.toDataURL('image/png')
+    })
+    const png = Buffer.from(data.split(',')[1], 'base64')
+    await captureStudyFrame(() => png, output, name + '.png')
+    return png
   }
   const yard = await capture('yard', 'Yard')
   const overview = await capture('overview', 'Overview')
