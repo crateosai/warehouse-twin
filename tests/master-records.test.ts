@@ -121,6 +121,19 @@ describe('master data, transactional data and inventory records', () => {
     })).toBe('')
   })
 
+  it('rejects conflicting CSV quantity and SKU values before publishing a replay', async () => {
+    const [header, first] = csv.trim().split('\n')
+    const quote = (value: object) => `"${JSON.stringify(value).replaceAll('"', '""')}"`
+    const withValues = (sku: string, qty: number) =>
+      `${header},references,details\n${first},${quote({ sku })},${quote({ qty })}\n`
+
+    const event = readEvents(await importCsv(withValues('BLUE', 2), source), source)[0]
+    expect(event.refs.sku).toBe('BLUE')
+    expect(event.payload?.qty).toBe(2)
+    await expect(importCsv(withValues('RED', 2), source)).rejects.toThrow('sku disagrees with references.sku')
+    await expect(importCsv(withValues('BLUE', 9), source)).rejects.toThrow('quantity disagrees with details.qty')
+  })
+
   it('keeps extra CSV columns and refuses a pick with a unit of measure', async () => {
     const [header, ...rows] = csv.trim().split('\n')
     await expect(importCsv(`${header},uom\n${rows[0]},CS\n`, source)).rejects.toThrow(
