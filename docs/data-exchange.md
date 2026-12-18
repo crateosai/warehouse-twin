@@ -35,15 +35,12 @@ The command writes one [stock balance JSON object](../schemas/stock-balance.sche
 
 ### Read the result from a script
 
-Keep npm quiet with `-s` so the redirected output contains just the balance
-object. Read the count only after the command succeeds. A rejected lookup
-can leave an empty output file, which must not become a zero balance.
+Use `-s` to keep npm quiet. Check the lookup status before reading the
+balance so callers can distinguish a failed lookup from a valid zero.
 
 ```sh
-balance=$(mktemp)
-if npm run -s read:stock -- "$out/replay" B-07 BLUE > "$balance"; then
-  jq '{site, location, sku, opening, closing, windowEnd, mode}' "$balance"
-fi
+balance=$(npm run -s read:stock -- "$out/replay" B-07 BLUE) || exit "$?"
+printf '%s\n' "$balance" | jq -e '{site, location, sku, opening, closing, windowEnd, mode}'
 ```
 
 Keep the replay window and mode with the count. A closing balance is valid
