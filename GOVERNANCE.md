@@ -14,7 +14,9 @@ Warehouse Twin helps teams model warehouse operations, replay records and compar
 | Roadmap feature | Link an issue with accepted scope and a testable outcome | Two maintainers agree on scope and one independent owner reviews the final code |
 | New feature or architectural change | Discuss the proposal and agree on scope first | Record the group decision and obtain independent code review |
 
-A change to public behavior, event meaning, outputs or compatibility needs group review even when described as a fix. Changes to release authority, governance or security boundaries also need both maintainers to agree. Report vulnerabilities [privately](SECURITY.md).
+One human code owner other than the PR author can approve routine contributions, including fixes that restore documented behavior. The reviewer may use AI to inspect the diff, reproduce the problem and run tests. They can also push routine corrections. The human makes the decision and remains accountable. Every required check must pass on the current revision.
+
+Ask a second maintainer to agree before changing a public contract, architecture, security boundary, permissions, licensing, governance or release authority. Record that agreement on the proposal or PR. GitHub enforces one code owner approval. Maintainers check the extra agreement for sensitive changes. Report vulnerabilities [privately](SECURITY.md).
 
 ## Decide what belongs
 
