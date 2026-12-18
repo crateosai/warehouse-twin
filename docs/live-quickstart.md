@@ -10,11 +10,16 @@ live_gateway="$PWD/gateway/main.mjs"
 live_feeder="$PWD/gateway/feed.mjs"
 ```
 
-From a source checkout, install dependencies, prepare the synthetic shifts, and build both entry points. Use the following paths from the repository root.
+If your download only contains the standard or study viewer, build the live
+viewer and gateway from source. From the checkout root, install the Node
+dependencies and use Python 3.11 with the pinned generator dependencies.
+Pass that interpreter explicitly when preparing the synthetic shifts.
 
 ```sh
 npm ci
-npm run prepare:demo
+python3.11 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r generator/requirements.txt
+PYTHON=.venv/bin/python npm run prepare:demo
 npm run build:live
 live_static="$PWD/app/dist"
 live_gateway="$PWD/.local/live-gateway/main.js"
