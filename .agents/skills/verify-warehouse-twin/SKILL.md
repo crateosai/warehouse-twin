@@ -26,7 +26,7 @@ Keep screenshots and the trace in a separate evidence directory. A failed journe
 
 ## Cleanup
 
-For changes outside the short documentation path, wait for CI to finish and confirm the head SHA. Follow the [definition of done](../../../CONTRIBUTING.md#definition-of-done-for-every-pull-request). With posting permission, add one PR conversation comment summarizing the change and tested SHA. Link hosted checks, distinguish local observations and explain skips, failures or gaps. Update your own comment after a push or rerun. Verify the posted comment against the current head and check results before merging. If you cannot post, return the draft and leave the step open.
+For changes outside the short documentation path, wait for CI to finish and confirm the head SHA. Follow the [definition of done](../../../CONTRIBUTING.md#definition-of-done-for-every-pull-request). The maintainer owns the verification comment. When authorized by that maintainer, post the change and tested SHA in the PR conversation. Link hosted checks, distinguish local observations and explain skips, failures or gaps. Update the same comment after a push, base change or rerun. Verify the posted comment against the current head and check results before merging. If you cannot post, return the draft and leave the step open.
 
 Stop the local server and browser you started. Keep the observations and trace after cleanup. Put temporary contract fixtures in the scratch build so they never enter the distribution.
 

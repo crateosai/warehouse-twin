@@ -19,7 +19,7 @@ For a small documentation correction, check the text, linked instructions and pu
 
 ## Reviewer handoff
 
-Record PR, base and head, proposed class, issue and scope, affected contracts, risks, reproduction, expected and observed results, CI links, limits, blocking findings with file and line, owner and next action. Separate product disposition from engineering recommendation. Give contributors a concrete way to resolve each blocker.
+Record PR, base and head, proposed class, issue and scope, affected contracts, risks, reproduction, expected and observed results, CI links, limits, blocking findings with file and line, owner and next action. Separate product disposition from engineering recommendation. Thank the contributor for the specific improvement. Maintainers reproduce failures, add missing tests, handle routine corrections and post the verification comment. Ask contributors only for information or decisions the team cannot supply. Keep the last pusher separate from the independent approver.
 
 Before merging, a human verifies the current head, all relevant workflows including conditional studies, independent approval, resolved threads and current verification comment where required. Confirm that any rerun and base update are covered. GitHub enforces the required checks and approval. Maintainers check scope, evidence quality and comment freshness. A label cannot waive a failing check, unresolved defect, unsupported claim, incompatible contract or uncertain asset rights. Record any nonblocking follow-up as an issue with owner and review date.
 

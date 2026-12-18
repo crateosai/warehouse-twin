@@ -65,9 +65,11 @@ For data changes, follow the [input and output guide](docs/data-exchange.md). Ru
 
 Fill in the four evidence lines in the [PR template](.github/pull_request_template.md). Keep the bold labels and put each answer on the same line. Explain any item that does not apply. The Review evidence workflow selects the required fields from the changed paths and checks for answers. Reviewers decide whether the evidence supports the claim.
 
-Before merging a change that requires all four fields, the author must post a verification comment in the PR conversation once CI finishes. Summarize what changed for the reader and identify the tested commit. Link the CI results, distinguish local checks from hosted checks and report what you observed. Explain any failures, skipped checks or remaining limits. Keep private data out of the comment.
+**Maintainers own verification.** Tell us what you tried and what you couldn’t check in the PR description. We’ll reproduce the behavior, run the remaining checks and handle routine fixes. We’ll ask you for help if we need context only you have. You don’t need to return after CI to summarize the results.
 
-If you push another commit or rerun a check, update the same comment with the latest results. The person merging the PR checks that the comment covers the current head and that required checks passed. Use the maintainer checklist in the PR template. A stale comment blocks the merge until the author updates it.
+For changes that require all four fields, a maintainer posts a verification comment after CI finishes. Name the tested commit, link the hosted checks and describe what passed locally. Distinguish individual PR results from tests of several changes together. Explain failures, skips and remaining limits. Keep private data out of the comment.
+
+After a push, base update or rerun, the maintainer checks the new results and updates the same comment. A missing or stale comment blocks the merge. The person merging confirms that the evidence covers the current revision, required checks passed and an independent reviewer approved the change.
 
 Use [the evidence guide](docs/evidence.md) for user-facing terms. Separate data origin from replay mode. Name the input, units, denominator, time window, coverage and assumptions for each metric. Keep conflicting events and show what remains unconfirmed. Include a negative example with missing or contradictory evidence. Check that the same limits reach the UI, Help, agent guidance, examples and exports.
 

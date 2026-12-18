@@ -21,7 +21,7 @@ These instructions and the linked skills can be read directly by any coding agen
 
 For every PR follow the [definition of done](CONTRIBUTING.md#definition-of-done-for-every-pull-request). For changes outside the short documentation path, complete the four evidence fields with synthetic examples and state what remains unverified. Check [the evidence guide](docs/evidence.md) before changing claims, labels, metrics or agent briefs.
 
-Outside the short documentation path, confirm the PR conversation has a verification comment for the current head. Follow the [verification skill](.agents/skills/verify-warehouse-twin/SKILL.md). If you lack permission to post, give the author the draft and flag the outstanding step.
+Outside the short documentation path, confirm the PR conversation has a verification comment for the current head. Follow the [verification skill](.agents/skills/verify-warehouse-twin/SKILL.md). Maintainers own verification. Give the recording maintainer the draft if you lack posting permission. Never ask contributors to summarize our CI runs.
 
 ## Publication review
 
