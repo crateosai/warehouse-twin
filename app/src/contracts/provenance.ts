@@ -7,6 +7,10 @@ export type Provenance = 'observed' | 'derived' | 'modeled' | 'synthetic'
  */
 export const PROVENANCE_ORDER: readonly Provenance[] = ['observed', 'derived', 'modeled', 'synthetic']
 
+export function weakestProvenance(a: Provenance, b: Provenance): Provenance {
+  return PROVENANCE_ORDER.indexOf(a) >= PROVENANCE_ORDER.indexOf(b) ? a : b
+}
+
 export function isProvenance(value: unknown): value is Provenance {
   return typeof value === 'string' && (PROVENANCE_ORDER as readonly string[]).includes(value)
 }

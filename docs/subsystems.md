@@ -210,7 +210,7 @@ Each entry describes a boundary that another part of Twin or an external tool co
 - **Input** Base replay and worker, robot or synthetic pick settings
 - **Output** New replay with mode, source identity and modeled movement
 - **Consumer** Library and scenario viewer
-- **Assumptions** Estimated routes keep the source picks. Simulated demand replaces the source stock and orders.
+- **Assumptions** Estimated routes keep the source picks. Modeled timestamps stay modeled. Without grounding metadata, imported layouts and timestamps default to modeled. Simulated demand replaces the source stock and orders.
 - **Failure** Reject impossible timing and unsupported reconstruction inputs.
 - **Check** `tests/warehouse-library.test.ts#preserves source pick identities, balances, timestamps and layout while reconstructing workers`
 

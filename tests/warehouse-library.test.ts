@@ -81,3 +81,33 @@ it('preserves the synthetic source declaration when estimating routes without fi
   expect(run.dataset.meta.source?.kind).toBe('synthetic')
   expect((await prepare(run.files)).dataset.meta.source?.kind).toBe('synthetic')
 })
+
+it.each([
+  ['observed', 'derived'],
+  ['derived', 'derived'],
+  ['modeled', 'modeled'],
+  ['synthetic', 'synthetic'],
+  [undefined, 'modeled'],
+] as const)('keeps conservative grounding for imported timestamps %s', async (timestamps, expected) => {
+  const { files } = await osprey()
+  const facility = JSON.parse(await files['facility.json'].text())
+  facility.meta.source.kind = 'imported'
+  facility.meta.grounding = timestamps && {
+    timestamps,
+    motion: 'modeled',
+    layout: 'observed',
+    orders: 'observed',
+    inventory: 'observed',
+    resources: 'observed',
+  }
+  const input = await prepare({ ...files, 'facility.json': new Blob([JSON.stringify(facility)]) })
+  const run = await model(input, 'reconstructed', defaults)
+  const saved = await prepare(run.files)
+  for (const replay of [run, saved]) {
+    expect(replay.dataset.meta.grounding).toMatchObject({
+      timestamps: expected,
+      layout: timestamps ? 'observed' : 'modeled',
+    })
+    expect(replay.dataset.events.filter((e) => e.type === 'PICK_CONFIRM')).toEqual(input.dataset.events)
+  }
+})
