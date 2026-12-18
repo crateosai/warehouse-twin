@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, truncate, writeFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -110,6 +110,18 @@ describe('master data, transactional data and inventory records', () => {
     expect(await problemsWith(change)).toContain(expected)
   })
 
+  it('does not turn quoted blank pick counts into known zero stock movement', async () => {
+    const header = 'event_id,event_time,event_type,system,from_location,sku,quantity,duration_ms'
+    const pick = 'blank-pick,2026-11-03T13:01:00Z,PICK_CONFIRM,WMS,B-07,BLUE'
+    await expect(importCsv(`${header}\n${pick},"   ",\n`, source)).rejects.toThrow(
+      'PICK_CONFIRM requires from_location, sku, and quantity',
+    )
+    const zero = await importCsv(`${header}\n${pick},0,"   "\n`, source)
+    const [event] = readEvents(zero, source)
+    expect(event.payload?.qty).toBe(0)
+    expect(event.durMs).toBeUndefined()
+  })
+
   it('accepts an ASN without a trailer yet and keeps extra line attributes', async () => {
     expect(await problemsWith(master => { delete master.asns!['ASN-1'].trailerId })).toBe('')
     expect(source.master.asns!['ASN-1'].lines[0]).toMatchObject({ lot: 'L2612-C', expiry: '2027-08-31' })
@@ -119,6 +131,19 @@ describe('master data, transactional data and inventory records', () => {
     expect(await problemsWith(master => {
       master.asns!['ASN-2'] = { id: 'ASN-2', trailerId: 'TRL-IN-1', lines: [{ sku: 'BLUE', pallets: 2, unitsPerPallet: 240, qty: 400 }] }
     })).toBe('')
+  })
+
+  it('rejects conflicting CSV quantity and SKU values before publishing a replay', async () => {
+    const [header, first] = csv.trim().split('\n')
+    const quote = (value: object) => `"${JSON.stringify(value).replaceAll('"', '""')}"`
+    const withValues = (sku: string, qty: number) =>
+      `${header},references,details\n${first},${quote({ sku })},${quote({ qty })}\n`
+
+    const event = readEvents(await importCsv(withValues('BLUE', 2), source), source)[0]
+    expect(event.refs.sku).toBe('BLUE')
+    expect(event.payload?.qty).toBe(2)
+    await expect(importCsv(withValues('RED', 2), source)).rejects.toThrow('sku disagrees with references.sku')
+    await expect(importCsv(withValues('BLUE', 9), source)).rejects.toThrow('quantity disagrees with details.qty')
   })
 
   it('keeps extra CSV columns and refuses a pick with a unit of measure', async () => {
@@ -216,6 +241,38 @@ it('reads the exported ZIP as a downstream consumer and rejects missing balances
     expect(missing.status).toBe(1)
     expect(missing.stdout).toBe('')
     expect(missing.stderr).toContain('Opening count unavailable')
+  } finally {
+    await rm(dir, { recursive: true })
+  }
+})
+
+it('verifies a saved replay ZIP with the same checks as an extracted bundle', async () => {
+  const { facility, events } = await bundle()
+  const dir = await mkdtemp(join(tmpdir(), 'verify-bundle-'))
+  try {
+    const files = documents(facility, events)
+    for (const [name, body] of Object.entries(files)) {
+      await writeFile(join(dir, name), new Uint8Array(await body.arrayBuffer()))
+    }
+    const path = join(dir, 'export.zip')
+    await writeFile(path, await archive(files))
+    const verify = (input: string) => spawnSync(process.execPath, ['scripts/verify-replay-bundle.mjs', input], { encoding: 'utf8' })
+    const directory = verify(dir)
+    expect(directory.status, directory.stderr).toBe(0)
+    expect(JSON.parse(directory.stdout)).toMatchObject({ site: 'KESTREL', events: 4 })
+    const zipped = verify(path)
+    expect(zipped.status, zipped.stderr).toBe(0)
+    expect(JSON.parse(zipped.stdout)).toEqual(JSON.parse(directory.stdout))
+
+    await writeFile(path, zipSync({ 'facility.json': new TextEncoder().encode(JSON.stringify(facility)) }))
+    const incomplete = verify(path)
+    expect(incomplete.status).toBe(1)
+    expect(incomplete.stdout).toBe('')
+    expect(incomplete.stderr).toContain('Missing events.epcis.json')
+    await truncate(path, 256 * 1024 * 1024 + 1)
+    const oversized = verify(path)
+    expect(oversized.status).toBe(1)
+    expect(oversized.stderr).toContain('Replay ZIP input exceeds 256 MiB')
   } finally {
     await rm(dir, { recursive: true })
   }

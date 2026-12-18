@@ -167,6 +167,13 @@ class WorldConfig:
     site_name: str = "Sample Distribution Centre"
     profile: str = "standard"
 
+    def __post_init__(self) -> None:
+        for name in ("skus", "orders", "inbound_asns", "seed"):
+            if getattr(self, name) < 0:
+                raise ConfigError(f"world.{name} cannot be negative")
+        if not self.skus and (self.orders or self.inbound_asns):
+            raise ConfigError("world.skus must be at least one when orders or receipts are requested")
+
 
 # --------------------------------------------------------------------------------------
 # Policy — how the operation answers it
@@ -865,8 +872,14 @@ class Disruption:
         if self.kind not in DISRUPTION_KINDS:
             known = ", ".join(sorted(DISRUPTION_KINDS))
             raise ConfigError(f"unknown disruption kind '{self.kind}' (known: {known})")
+        for field_name in ("start_minutes", "duration_minutes", "delay_minutes"):
+            value = getattr(self, field_name)
+            if not math.isfinite(value) or not math.isfinite(value * 60_000):
+                raise ConfigError(f"disruption {field_name} must be finite")
         if self.duration_minutes < 0:
             raise ConfigError("disruption duration cannot be negative")
+        if self.kind == "trailer_late" and self.delay_minutes < 0:
+            raise ConfigError("trailer delay cannot be negative")
 
     @property
     def window_ms(self) -> tuple[int, int]:
@@ -1004,6 +1017,10 @@ def _overlay(instance: Any, data: dict, path: str) -> Any:
             if not isinstance(value, (list, tuple)) or len(value) != len(current):
                 raise ConfigError(f"{path}{key} expects {len(current)} values")
             updates[key] = tuple(type(c)(v) for c, v in zip(current, value))
+        elif isinstance(current, bool):
+            if not isinstance(value, bool):
+                raise ConfigError(f"{path}{key} must be a boolean")
+            updates[key] = value
         elif is_dataclass(current):
             # A block is set field by field: a bare value would land in its first field.
             raise ConfigError(f"{path}{key} is a block of settings and takes an object")
@@ -1019,6 +1036,8 @@ def _disruptions(items: Any, path: str) -> tuple[Disruption, ...]:
     for i, item in enumerate(items):
         if not isinstance(item, dict):
             raise ConfigError(f"{path}[{i}] must be an object")
+        if "kind" not in item:
+            raise ConfigError(f"{path}[{i}] must name a disruption kind")
         out.append(_overlay(Disruption(kind="door_out"), item, f"{path}[{i}]."))
     return tuple(out)
 
