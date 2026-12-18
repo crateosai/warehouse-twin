@@ -156,3 +156,11 @@ The reference profile runs at 10 events/s for one hour, plus a 60-second burst a
 ## Check claims and limits
 
 Run `npm test -- tests/evidence.test.ts tests/pr-evidence.test.ts` for source labels, stock, elapsed time, alerts and PR evidence. The handoff and warehouse library journeys also exercise a pick of 1,000 against 18 units through the builder, raw bundle, ZIP and CSV. Expect a 982-unit discrepancy before the viewer opens. Repeat with valid inputs and verify the balance after rewinding. Follow the [PR requirements](../CONTRIBUTING.md#definition-of-done-for-every-pull-request) for every change.
+
+## Combined demo integrity
+
+Every pull request builds the proposed merge with current main. The warehouse job checks the seeded replay, inventory, CSV imports, the live package, model files and browser journeys. The study job generates the shuttle, cart and robot comparisons and checks carry, release and rewind. The required `demo-integrity` check fails if either suite fails, skips or reports a revision other than the proposed merge. The optional ten-seed comparison still uses the paired-study label.
+
+For a local browser check, serve the standard build on loopback and run `node verification/demo-frames.mjs http://127.0.0.1:8812/ /tmp/demo-frames`. Inspect yard, overview, density and traffic in the warehouse browser evidence. Compare them with the robot and shuttle screenshots. A changed frame establishes that the display changed. A reviewer still needs to check placement and appearance.
+
+Merge one PR at a time. Refresh later branches against the updated main, rerun checks and obtain fresh review. When import changes interact, try quoted blanks, explicit zero and conflicting JSON values together. Confirm accepted quantities in the stock reader and that rejected input leaves no bundle.
