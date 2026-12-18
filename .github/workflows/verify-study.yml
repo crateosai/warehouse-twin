@@ -1,25 +1,10 @@
 name: Verify Twin study
 
 on:
-  pull_request:
-    types: [opened, reopened, synchronize, labeled]
-    paths:
-      - 'app/src/contracts/**'
-      - 'app/src/flows/**'
-      - 'app/src/runtime/**'
-      - 'app/src/scene/**'
-      - 'app/src/ui/DemoLanding.tsx'
-      - 'app/vite.config.ts'
-      - 'generator/**'
-      - 'schemas/**'
-      - 'scripts/prepare-study-replay.mjs'
-      - 'scripts/package-replay.py'
-      - 'scripts/verify_release.py'
-      - 'tests/study-replay.test.ts'
-      - 'verification/build-study-replay-pair.sh'
-      - 'verification/verify-shuttle-scene.mjs'
-      - 'verification/study-capture*.mjs'
-      - '.github/workflows/verify-study.yml'
+  workflow_call:
+    outputs:
+      tested_revision:
+        value: ${{ jobs.study.outputs.tested_revision }}
   workflow_dispatch:
 
 permissions:
@@ -27,11 +12,12 @@ permissions:
 
 jobs:
   study:
+    outputs:
+      tested_revision: ${{ steps.verified.outputs.sha }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -68,13 +54,17 @@ jobs:
           python scripts/verify_release.py "$RUNNER_TEMP/warehouse-study.zip" "$(git rev-parse HEAD)" --study
       - uses: actions/upload-artifact@v6
         with:
-          name: warehouse-study-${{ github.event.pull_request.head.sha || github.sha }}
+          name: warehouse-study-${{ github.sha }}
           path: ${{ runner.temp }}/warehouse-study.zip
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: shuttle-study-browser-evidence
           path: ${{ runner.temp }}/study-browser/
+
+      - name: Record the verified study revision
+        id: verified
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   paired-study:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'paired-study')
@@ -87,7 +77,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
