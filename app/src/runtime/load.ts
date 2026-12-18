@@ -104,7 +104,7 @@ export function adaptiveSnapshotInterval(dataset: Dataset, componentCount = 0): 
     Object.keys(dataset.master.orders).length + componentCount +
     Object.values(dataset.master.shuttleStorage ?? {}).reduce((count, storage) => count + storage.totes.length, 0)
   const memoryTarget = Math.max(12, Math.floor(2_000_000 / Math.max(1, stateSize)))
-  const target = Math.max(12, Math.min(256, requested ?? memoryTarget))
+  const target = Math.max(12, Math.min(256, memoryTarget, requested ?? 256))
   return Math.max(SNAPSHOT_INTERVAL_MS, Math.ceil(duration / target))
 }
 
