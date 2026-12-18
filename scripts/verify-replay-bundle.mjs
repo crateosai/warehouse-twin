@@ -13,7 +13,10 @@ if (!input || process.argv.length !== 3) {
 }
 
 try {
-  const directory = (await stat(input)).isDirectory()
+  const info = await stat(input)
+  const directory = info.isDirectory()
+  if (!directory && !info.isFile()) throw Error('Expected a directory or regular ZIP file')
+  if (!directory && info.size > 256 * 1024 * 1024) throw Error('Replay ZIP input exceeds 256 MiB')
   const files = directory ? undefined : await replayZipEntries(await readFile(input))
   const source = replayBundleFiles(async name => {
     if (!files) return readFile(join(input, name))

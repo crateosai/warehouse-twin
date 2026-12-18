@@ -17,6 +17,7 @@ npm run -s read:stock -- "$out/replay" B-07 BLUE
 For a saved warehouse, choose **Export ZIP** in **My warehouses** and pass that file directly.
 
 ```sh
+# For ZIPs larger than 256 MiB, verify the extracted directory instead.
 npm run verify:bundle -- warehouse.zip
 npm run -s read:stock -- warehouse.zip B-07 BLUE
 ```

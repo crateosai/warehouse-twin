@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, truncate, writeFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -244,6 +244,10 @@ it('verifies a saved replay ZIP with the same checks as an extracted bundle', as
     expect(incomplete.status).toBe(1)
     expect(incomplete.stdout).toBe('')
     expect(incomplete.stderr).toContain('Missing events.epcis.json')
+    await truncate(path, 256 * 1024 * 1024 + 1)
+    const oversized = verify(path)
+    expect(oversized.status).toBe(1)
+    expect(oversized.stderr).toContain('Replay ZIP input exceeds 256 MiB')
   } finally {
     await rm(dir, { recursive: true })
   }
