@@ -17,6 +17,8 @@ npm run -s read:stock -- "$out/replay" B-07 BLUE
 For a saved warehouse, choose **Export ZIP** in **My warehouses** and pass that file directly.
 
 ```sh
+# For ZIPs larger than 256 MiB, verify the extracted directory instead.
+npm run verify:bundle -- warehouse.zip
 npm run -s read:stock -- warehouse.zip B-07 BLUE
 ```
 
@@ -32,6 +34,19 @@ The command writes one [stock balance JSON object](../schemas/stock-balance.sche
 | `windowStart`, `windowEnd` | UTC epoch milliseconds for the replay window. |
 | `datasetId`, `sourceKind`, `inventoryOrigin` | Source identity, how it entered Twin and where the inventory came from. Missing metadata is null. Imported files can contain synthetic stock. |
 | `mode` | `recorded`, `reconstructed` or `synthetic`. Keep this with each result when comparing runs. |
+
+### Read the result from a script
+
+Use `-s` to keep npm quiet. Check the lookup status before reading the
+balance so callers can distinguish a failed lookup from a valid zero.
+
+```sh
+balance=$(npm run -s read:stock -- "$out/replay" B-07 BLUE) || exit "$?"
+printf '%s\n' "$balance" | jq -e '{site, location, sku, opening, closing, windowEnd, mode}'
+```
+
+Keep the replay window and mode with the count. A closing balance is valid
+for the reported replay window.
 
 ## Choose what to export
 

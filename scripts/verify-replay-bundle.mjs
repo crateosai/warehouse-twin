@@ -1,17 +1,28 @@
 import { dimensionReview } from '../app/src/contracts/dimensions.ts'
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { readAssetLibrary, readModelPlacements } from '../app/src/contracts/asset-library.ts'
 import { replayBundleFiles, validateReplayBundle } from '../app/src/datasource/bundle-files.ts'
 
-const [, , directory] = process.argv
-if (!directory || process.argv.length !== 3) {
-  console.error('Usage: npm run verify:bundle -- <replay-bundle-directory>')
+import { replayZipEntries } from '../app/src/datasource/replay-zip.ts'
+
+const [, , input] = process.argv
+if (!input || process.argv.length !== 3) {
+  console.error('Usage: npm run verify:bundle -- <directory-or-zip>')
   process.exit(2)
 }
 
 try {
-  const source = replayBundleFiles(name => readFile(join(directory, name)))
+  const info = await stat(input)
+  const directory = info.isDirectory()
+  if (!directory && !info.isFile()) throw Error('Expected a directory or regular ZIP file')
+  if (!directory && info.size > 256 * 1024 * 1024) throw Error('Replay ZIP input exceeds 256 MiB')
+  const files = directory ? undefined : await replayZipEntries(await readFile(input))
+  const source = replayBundleFiles(async name => {
+    if (!files) return readFile(join(input, name))
+    if (!files[name]) throw Error('Missing ' + name)
+    return files[name]
+  })
   const { meta, master, events, handling } = await validateReplayBundle(source)
   const modelPlacements = readModelPlacements(meta.layout?.models)
   if (modelPlacements.length) {
@@ -32,7 +43,7 @@ try {
   }, null, 2))
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error))
-  if (directory === 'app/public/dataset' && error?.code === 'ENOENT') {
+  if (input === 'app/public/dataset' && error?.code === 'ENOENT') {
     console.error('Missing demo files. Run npm run prepare:demo or copy dataset/ from the extracted viewer into app/public/dataset/.')
   }
   process.exitCode = 1
