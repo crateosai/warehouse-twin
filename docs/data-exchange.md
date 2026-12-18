@@ -35,6 +35,19 @@ The command writes one [stock balance JSON object](../schemas/stock-balance.sche
 | `datasetId`, `sourceKind`, `inventoryOrigin` | Source identity, how it entered Twin and where the inventory came from. Missing metadata is null. Imported files can contain synthetic stock. |
 | `mode` | `recorded`, `reconstructed` or `synthetic`. Keep this with each result when comparing runs. |
 
+### Read the result from a script
+
+Use `-s` to keep npm quiet. Check the lookup status before reading the
+balance so callers can distinguish a failed lookup from a valid zero.
+
+```sh
+balance=$(npm run -s read:stock -- "$out/replay" B-07 BLUE) || exit "$?"
+printf '%s\n' "$balance" | jq -e '{site, location, sku, opening, closing, windowEnd, mode}'
+```
+
+Keep the replay window and mode with the count. A closing balance is valid
+for the reported replay window.
+
 ## Choose what to export
 
 Use the [replay bundle](data-contract.md) to exchange the underlying facility, EPCIS events and handling records. The ZIP contains the saved bundle files. CSV import maps rows into events, so the original CSV is absent. Check extra columns and company records for private data before sharing any export.
