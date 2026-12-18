@@ -68,13 +68,18 @@ export class TwinEngine {
   private lastFrameWallMs = 0
   private lastUiPushMs = 0
   private status: EngineStatus = 'idle'
+  private loadGeneration = 0
 
   // -- lifecycle -----------------------------------------------------------------------
 
   async load(source: DatasetSource): Promise<LoadedDataset> {
+    const generation = ++this.loadGeneration
+    this.clock?.pause()
+    this.stopLoop()
     this.setStatus('loading')
     try {
       const dataset = await loadDataset(source)
+      if (generation !== this.loadGeneration) return dataset
       this.dataset = dataset
       // Synthetic scenarios are authored around their focus window. A bundle that carries
       // evidence-backed capabilities is an evidence exploration: opening at a late peak folds
@@ -97,12 +102,15 @@ export class TwinEngine {
       this.pushUi(true)
       return dataset
     } catch (error) {
-      this.setStatus('error', error instanceof Error ? error.message : String(error))
+      if (generation === this.loadGeneration) {
+        this.setStatus('error', error instanceof Error ? error.message : String(error))
+      }
       throw error
     }
   }
 
   dispose(): void {
+    this.loadGeneration += 1
     this.stopLoop()
     this.frameListeners.clear()
     this.uiListeners.clear()

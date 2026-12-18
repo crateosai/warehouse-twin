@@ -62,3 +62,52 @@ it('refuses impossible timing and unsupported reconstructions', async () => {
   expect(Object.keys(run.dataset.master.resources)).toHaveLength(4)
   await expect(model(run, 'reconstructed', defaults)).rejects.toThrow(/pick-only/)
 })
+
+it('preserves the synthetic source declaration when estimating routes without field grounding', async () => {
+  const base = await osprey()
+  const input = {
+    ...base,
+    dataset: {
+      ...base.dataset,
+      meta: {
+        ...base.dataset.meta,
+        grounding: undefined,
+        source: { ...base.dataset.meta.source!, kind: 'synthetic' as const },
+      },
+    },
+  }
+  expect(input.dataset.meta.source?.kind).toBe('synthetic')
+  const run = await model(input, 'reconstructed', defaults)
+  expect(run.dataset.meta.source?.kind).toBe('synthetic')
+  expect((await prepare(run.files)).dataset.meta.source?.kind).toBe('synthetic')
+})
+
+it.each([
+  ['observed', 'derived'],
+  ['derived', 'derived'],
+  ['modeled', 'modeled'],
+  ['synthetic', 'synthetic'],
+  [undefined, 'modeled'],
+] as const)('keeps conservative grounding for imported timestamps %s', async (timestamps, expected) => {
+  const { files } = await osprey()
+  const facility = JSON.parse(await files['facility.json'].text())
+  facility.meta.source.kind = 'imported'
+  facility.meta.grounding = timestamps && {
+    timestamps,
+    motion: 'modeled',
+    layout: 'observed',
+    orders: 'observed',
+    inventory: 'observed',
+    resources: 'observed',
+  }
+  const input = await prepare({ ...files, 'facility.json': new Blob([JSON.stringify(facility)]) })
+  const run = await model(input, 'reconstructed', defaults)
+  const saved = await prepare(run.files)
+  for (const replay of [run, saved]) {
+    expect(replay.dataset.meta.grounding).toMatchObject({
+      timestamps: expected,
+      layout: timestamps ? 'observed' : 'modeled',
+    })
+    expect(replay.dataset.events.filter((e) => e.type === 'PICK_CONFIRM')).toEqual(input.dataset.events)
+  }
+})

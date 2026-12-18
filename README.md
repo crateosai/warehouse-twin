@@ -72,6 +72,17 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 Open [the demo](http://127.0.0.1:8080/) in a browser with WebGL 2. Choose robot picking or the conventional warehouse shift. Press Play or scrub the timeline in the 3D viewer.
 
+### Open the guide files offline
+
+The viewer ZIP contains the Help catalog and the demo data. Its
+`START-HERE.txt` names the source revision. Download and verify
+`source.zip` with `source.sha256` from the same release to get the Markdown
+guides and agent instructions linked by Help. Extract it separately and
+resolve those paths from the `warehouse-twin/` folder inside that archive.
+
+For contribution checks that read the Git index, use a Git checkout of the
+recorded revision.
+
 ## Try an import
 
 Choose **Import replay → Try sample files**. Twin loads three synthetic files into the regular importer. Select **Open replay** and press Play. Check that the first pick takes two BLUE units from B-07, leaving 16. [Explore estimated routes and simulations](docs/owner-replay.md#try-different-runs).
