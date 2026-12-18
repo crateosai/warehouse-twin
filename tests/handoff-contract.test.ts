@@ -43,10 +43,13 @@ it('reports incomplete handoff mappings without publishing partial output', asyn
   try {
     const input = join(dir, 'input.zip'), review = join(dir, 'mapping.json'), output = join(dir, 'output')
     writeFileSync(input, zip)
-    const build = (options: object, ...extra: string[]) => {
+    const build = (options: object | null, ...extra: string[]) => {
       writeFileSync(review, JSON.stringify(options))
       return spawnSync(process.execPath, ['scripts/build-handoff.mjs', input, review, output, ...extra], { encoding: 'utf8' })
     }
+    expect(build(null).stderr).toContain('Mapping must be a JSON object')
+    expect(build({ ...mapping, columns: {} }).stderr).toContain('Map six distinct columns')
+    expect(build({ ...mapping, plan: { ...mapping.plan, boundsPx: Array(4).fill(null) } }).stderr).toContain('Invalid plan dimensions')
     const missing = build({ ...mapping, plan: undefined })
     expect(missing.status).toBe(1)
     expect(missing.stderr).toContain('Mapping requires a floor plan and a CSV column map')
