@@ -116,6 +116,7 @@ export function dayMetrics(ds: Dataset): DayMetrics {
 
   for (const event of ds.events) {
     // Count each event at the first sample that is at or after its timestamp.
+    if (event.ts > windowEnd) continue
     const at = bucketOf(event.ts)
 
     if (event.type === 'PICK_CONFIRM') {

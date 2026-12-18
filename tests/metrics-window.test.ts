@@ -9,6 +9,7 @@ it('never reports a future pick and includes the partial final minute', () => {
     meta: { windowStart: start, windowEnd: end },
     events: [
       { id: 'first', type: 'PICK_CONFIRM', ts: start + 30000, refs: {}, payload: { qty: 1 } },
+      { id: 'outside', type: 'PICK_CONFIRM', ts: end + 1, refs: {}, payload: { qty: 1 } },
       { id: 'last', type: 'PICK_CONFIRM', ts: end, refs: {}, payload: { qty: 1 } },
     ],
   } as Dataset
