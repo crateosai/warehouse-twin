@@ -2,6 +2,7 @@ name: Verify Twin
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
@@ -19,12 +20,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  study:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/verify-study.yml
+
   warehouse:
+    outputs:
+      tested_revision: ${{ steps.verified.outputs.sha }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -101,6 +107,7 @@ jobs:
           curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8812/ > /dev/null
           npm run verify:handoff -- http://127.0.0.1:8812/ "$RUNNER_TEMP/owner-handoff"
           python scripts/verify-schemas.py "$RUNNER_TEMP/epcis-schema.json" "$RUNNER_TEMP/owner-handoff/bundle"
+          node verification/demo-frames.mjs http://127.0.0.1:8812/ "$RUNNER_TEMP/demo-frames"
           node verification/pallet-wrapper.mjs http://127.0.0.1:8812/ "$RUNNER_TEMP/pallet-wrapper.png"
           node verification/study-library.mjs http://127.0.0.1:8812/
           node verification/warehouse-library.mjs http://127.0.0.1:8812/ "$RUNNER_TEMP/library-browser"
@@ -110,6 +117,7 @@ jobs:
         with:
           name: warehouse-browser-evidence
           path: |
+            ${{ runner.temp }}/demo-frames/
             ${{ runner.temp }}/twin-browser/
             ${{ runner.temp }}/pallet-wrapper.png
             ${{ runner.temp }}/library-browser/
@@ -127,7 +135,7 @@ jobs:
           unzip -p "$RUNNER_TEMP/warehouse-replay.zip" help.json | cmp - app/dist/help.json
       - uses: actions/upload-artifact@v6
         with:
-          name: warehouse-replay-${{ github.event.pull_request.head.sha || github.sha }}
+          name: warehouse-replay-${{ github.sha }}
           path: |
             ${{ runner.temp }}/warehouse-replay.zip
             ${{ runner.temp }}/warehouse-replay.sha256
@@ -189,7 +197,30 @@ jobs:
           retention-days: 7
       - uses: actions/upload-artifact@v6
         with:
-          name: warehouse-live-${{ github.event.pull_request.head.sha || github.sha }}
+          name: warehouse-live-${{ github.sha }}
           path: |
             ${{ runner.temp }}/warehouse-live.zip
             ${{ runner.temp }}/warehouse-live.sha256
+
+      - name: Record the verified warehouse revision
+        id: verified
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  demo-integrity:
+    if: always() && github.event_name == 'pull_request'
+    needs: [warehouse, study]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require both demo suites on the same proposed merge
+        env:
+          STANDARD_RESULT: ${{ needs.warehouse.result }}
+          STANDARD_SHA: ${{ needs.warehouse.outputs.tested_revision }}
+          STUDY_RESULT: ${{ needs.study.result }}
+          STUDY_SHA: ${{ needs.study.outputs.tested_revision }}
+        run: |
+          test "$STANDARD_RESULT" = success
+          test "$STUDY_RESULT" = success
+          test "$STANDARD_SHA" = "$GITHUB_SHA"
+          test "$STUDY_SHA" = "$GITHUB_SHA"
+          echo "Verified both demo suites on $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
