@@ -865,8 +865,14 @@ class Disruption:
         if self.kind not in DISRUPTION_KINDS:
             known = ", ".join(sorted(DISRUPTION_KINDS))
             raise ConfigError(f"unknown disruption kind '{self.kind}' (known: {known})")
+        for field_name in ("start_minutes", "duration_minutes", "delay_minutes"):
+            value = getattr(self, field_name)
+            if not math.isfinite(value) or not math.isfinite(value * 60_000):
+                raise ConfigError(f"disruption {field_name} must be finite")
         if self.duration_minutes < 0:
             raise ConfigError("disruption duration cannot be negative")
+        if self.kind == "trailer_late" and self.delay_minutes < 0:
+            raise ConfigError("trailer delay cannot be negative")
 
     @property
     def window_ms(self) -> tuple[int, int]:
@@ -1023,6 +1029,8 @@ def _disruptions(items: Any, path: str) -> tuple[Disruption, ...]:
     for i, item in enumerate(items):
         if not isinstance(item, dict):
             raise ConfigError(f"{path}[{i}] must be an object")
+        if "kind" not in item:
+            raise ConfigError(f"{path}[{i}] must name a disruption kind")
         out.append(_overlay(Disruption(kind="door_out"), item, f"{path}[{i}]."))
     return tuple(out)
 
