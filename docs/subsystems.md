@@ -326,7 +326,7 @@ Each entry describes a boundary that another part of Twin or an external tool co
 
 ## publication
 
-- **Owns** `scripts/publication.py`
+- **Owns** `scripts/publication.py` `scripts/public_ci.py`
 - **Input** Staged Git files and hashes for models, images, data and dependency inputs
 - **Output** File counts and a process exit status
 - **Consumer** Contributors, release reviewers and CI

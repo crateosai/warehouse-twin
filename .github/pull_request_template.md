@@ -15,6 +15,8 @@ Link the issue or proposal for features. Explain how another warehouse can use t
 
 ### Maintainer check before merge
 
+- [ ] Confirmed all warehouse inputs are synthetic. Reviewed changed workflow and fixture hashes, screenshot contents and seven-day diagnostic retention.
+
 - [ ] Classified under GOVERNANCE.md. Linked the two scope decisions when required.
 - [ ] Reviewed the actual diff and trust boundaries. Confirmed the current independent approval and resolved objections.
 

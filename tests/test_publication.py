@@ -30,7 +30,7 @@ def test_renaming_retired_media_cannot_bypass_review(monkeypatch):
 
 def test_rejects_changed_input():
     name = 'verification/fixtures/pick.csv'
-    records = {name: ['schema-config-or-synthetic-data', hashlib.sha256(b'synthetic').hexdigest()]}
+    records = {name: ['synthetic-fixture', hashlib.sha256(b'synthetic').hexdigest()]}
     validate(name, b'synthetic', records)
     with pytest.raises(ValueError):
         validate(name, b'changed', records)
@@ -77,3 +77,71 @@ def test_schema_digest_checked_before_parsing(tmp_path):
     )
     assert result.returncode != 0
     assert 'does not match the pinned GS1' in result.stderr
+
+
+def test_public_workflow_policy():
+    from scripts.public_ci import WORKFLOWS, check_workflow
+    from scripts.publication import ROOT, INVENTORY
+    inventory = json.loads((ROOT / INVENTORY).read_text())
+    paths = list((ROOT / '.github/workflows').glob('*.yml'))
+    assert {p.stem for p in paths} == WORKFLOWS
+    for path in paths:
+        name = path.relative_to(ROOT).as_posix()
+        data = path.read_bytes()
+        validate(name, data, inventory)
+        with pytest.raises(ValueError, match='preflight'):
+            check_workflow(name, data.replace(b'python3 scripts/publication.py', b'true'))
+        with pytest.raises(ValueError, match='matching review'):
+            validate(name, data + b'\n# unreviewed change\n', inventory)
+        if b'retention-days:' in data:
+            for before, after in [(b'retention-days: 7', b'retention-days: 30'),
+                                  (b'/*.png', b'/**'), (b'retention-days: 7', b'')]:
+                with pytest.raises(ValueError, match='Diagnostics'):
+                    check_workflow(name, data.replace(before, after))
+    with pytest.raises(ValueError, match='Unreviewed'):
+        check_workflow('.github/workflows/extra.yml', b'')
+
+
+def test_synthetic_grounding_and_mapping():
+    from scripts.public_ci import ASPECTS, check_fixture, require_synthetic
+    grounding = dict.fromkeys(ASPECTS, 'synthetic')
+    require_synthetic({'grounding': grounding})
+    for modified in [None, {}, {**grounding, 'orders': 'observed'}, {**grounding, 'extra': 'derived'}]:
+        with pytest.raises(ValueError, match='synthetic'):
+            check_fixture('verification/fixtures/warehouse/facility.json',
+                          json.dumps({'meta': {'grounding': modified}}).encode())
+    with pytest.raises(ValueError, match='synthetic'):
+        check_fixture('verification/fixtures/annex-mapping.json', b'{"synthetic":false}')
+    with pytest.raises(ValueError):
+        validate('docs/example.csv', b'rows', {})
+
+
+def test_diagnostics_only_stage_expected_screenshots(tmp_path):
+    import struct
+    import zlib
+    from scripts.public_ci import SHOTS, stage, screen_png
+
+    def chunk(kind, data):
+        return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
+
+    png = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 1, 1, 8, 2, 0, 0, 0))
+           + chunk(b'tEXt', b'note\0example') + chunk(b'IDAT', zlib.compress(bytes(4))) + chunk(b'IEND', b''))
+    for bad in [b'not png', png[:-3], png + b'trailing', png[:-1] + b'x']:
+        with pytest.raises(ValueError):
+            screen_png(bad)
+    for name in SHOTS['live']:
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(png)
+    (path.parent / 'trace.zip').write_bytes(b'not public')
+    stage(tmp_path, 'live')
+    files = list((tmp_path / 'public-live').iterdir())
+    assert len(files) == 2
+    assert all(f.suffix == '.png' and b'example' not in f.read_bytes() for f in files)
+    with pytest.raises(FileExistsError):
+        stage(tmp_path, 'live')
+    link = tmp_path / SHOTS['study'][0]
+    link.parent.mkdir()
+    link.symlink_to(path)
+    with pytest.raises(ValueError, match='Unsafe'):
+        stage(tmp_path, 'study')

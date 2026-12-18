@@ -57,6 +57,8 @@ Keep existing version 1 bundles readable when adding optional fields. Update the
 
 ## Definition of done for every pull request
 
+**Public CI uses synthetic warehouse data only.** Before pushing, confirm the source of every warehouse input, including screenshots and examples embedded in code. Never use customer exports, real floor plans or production logs, even after removing names. Review fixture and workflow changes against [the public CI rules](docs/publication.md#public-ci). Check the actual screenshots and confirm diagnostic uploads expire after seven days. Maintainers record these checks with the PR evidence. If the source is uncertain, stop before uploading.
+
 **Documentation only.** For the Markdown paths above, keep just **Claim** and **Evidence** in the PR description. Say what changed and how you checked the rendered text, links or commands. Mention any limits there. Run the publication check and let CI run the full suite. No follow-up comment is required.
 
 **All other changes.** Confirm the [subsystem contracts](#subsystem-contracts) still match the change. For each affected boundary, identify its consumer, show the expected and observed output, and include failure and compatibility evidence. If behavior is unchanged, state why. The subsystem check must pass.

@@ -12,6 +12,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+      - name: Check reviewed public inputs before running project code
+        run: python3 scripts/publication.py
       - name: Identify documentation-only changes
         run: git diff --no-renames --name-only -z HEAD^1 HEAD > "$RUNNER_TEMP/pr-files"
       - run: node scripts/check-pr-evidence.mjs "$RUNNER_TEMP/pr-files"

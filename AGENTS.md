@@ -25,4 +25,6 @@ Outside the short documentation path, confirm the PR conversation has a verifica
 
 ## Publication review
 
+Use only synthetic warehouse data in public workflows. Check fixture origins, workflow inputs and visible screenshots against [the CI policy](docs/publication.md#public-ci). Keep diagnostic uploads to the approved PNGs for seven days. Review these changes before authorizing a fork run.
+
 Inspect the staged diff and run `npm run verify:publication` before pushing. Follow `docs/publication.md`. Stop on unknown provenance. Never refresh hashes just to pass a check. Report the result and any limits without disclosing private inputs.

@@ -1,4 +1,28 @@
 {
+  ".github/workflows/evidence.yml": [
+    "public-workflow",
+    "6d8af5c817e5e7bef2c8e43b3864eb7d13e9dade41afc3487acf1656e23b59aa"
+  ],
+  ".github/workflows/governance.yml": [
+    "public-workflow",
+    "46a70d54dfd1f2603c90ed4439edd32ee6e25d94cd1ebe6b7c4fa5ea97443038"
+  ],
+  ".github/workflows/publication.yml": [
+    "public-workflow",
+    "7491dc32ec973b13732f777aecd4800f4904ffd53611730b22ff76c8d2288d3a"
+  ],
+  ".github/workflows/release.yml": [
+    "public-workflow",
+    "171f97e84ca8aa6b882827498a5b373cf841353a8e41ff830a3c3a3c26e63e38"
+  ],
+  ".github/workflows/verify-study.yml": [
+    "public-workflow",
+    "92583f2eab75c6c9d13f7f6cd97504fc0267ce3bc4e0a625f89e41303916dbcd"
+  ],
+  ".github/workflows/verify.yml": [
+    "public-workflow",
+    "4d78b6ed08e7a80df32bec6b2a2eeb691675f9d38325759a30ddce5df906a70e"
+  ],
   "app/public/models/amr.glb": [
     "model",
     "710d0c107247a6abc7a288f503533133bfc150927ec7167c1a7f048b9ca58e2b"
@@ -28,15 +52,15 @@
     "3ef7364c33dbbc8938d0d8266253477c2e96585d96cf9aa4daf10a96535cf32f"
   ],
   "app/src/examples/osprey/events.epcis.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "9fb16f22b72921f3b079e0b0e0cceb9a1c06e2d9386b717ceafb2bfe6db18504"
   ],
   "app/src/examples/osprey/facility.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "3f6ae6720d3f9d4cee285d6d2921361e898e08bf7fc3497c14e249454775c8f4"
   ],
   "app/src/examples/osprey/handling.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
   ],
   "app/src/ui/media/cart-dark.webp": [
@@ -116,19 +140,19 @@
     "5fdb19e6fb081b28b96afb81149837f3b4aba1fc326cc0bb56b05d779b606dde"
   ],
   "generator/fixtures/seed-42/events.json.gz": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "99f35ac800be5125654f55be6e479554e9db6a700a28fa482b6233f78c5afdc2"
   ],
   "generator/fixtures/seed-42/handling.json.gz": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "c8d40761f3f4397f8ab3d9c7bdecc3d375eff6e6f87e323aac2439e39b1365db"
   ],
   "generator/fixtures/seed-42/master.json.gz": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "770ff1613a4fb283da48f6bfc55151ae52cc071b05e7b534f99a96749fe4790d"
   ],
   "generator/fixtures/seed-42/meta.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "71d85032784e559cf092abe27170c6c69bf332a18e067ec208b132483f18a707"
   ],
   "generator/labor-standards/store-day.json": [
@@ -300,7 +324,7 @@
     "fa84277d44912c828abbc8a52eebe8b88adc09db7686aad64cae8dbf3032894d"
   ],
   "schemas/fixtures/live-v1.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "df9e7c58fcd706f95e711093fcb86b6d14b8520737096c79f9c369c2a5123131"
   ],
   "schemas/live-v1.schema.json": [
@@ -312,31 +336,31 @@
     "ab4f9c2b4cbb96ffd8ecc97e19de24d23c6a0125600e3b71eceb2f78973e6b64"
   ],
   "verification/baselines/warehouse-seed-42.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "9c8c92e0a509559bb9bcbd8156663deaa3e7221676a6623065b26fc379c771bc"
   ],
   "verification/fixtures/annex-mapping.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "545eff3456454f61619ced21c04e434a2afa6dafb7ff2a50a95d7a114f9c4ee4"
   ],
   "verification/fixtures/live-warehouse-ledger.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "c858f1143fc6e189d4e5deeb9a407380fca1243266ed697ba586b4f64f1865c9"
   ],
   "verification/fixtures/master-records/events.csv": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "c53c737966e8dfe61b0935cfd0a1e96cdc3562dc2a5e91b76f6c599944d663a7"
   ],
   "verification/fixtures/master-records/facility.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "e269707a90eaf7b3609a9a9e9552c1b3b305401f565eb8d54504a24b40398da5"
   ],
   "verification/fixtures/master-records/transport-cases.json": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "80d9af3b66feb67cc841d467ee60a64d5befdc747d9870bc470b676b748536b9"
   ],
   "verification/fixtures/pick.csv": [
-    "schema-config-or-synthetic-data",
+    "synthetic-fixture",
     "8cc96f422b1436b6d0e408accf2be525098c48b0912dd915e7b19d7515a8b051"
   ],
   "verification/package-lock.json": [
