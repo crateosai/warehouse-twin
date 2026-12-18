@@ -8,15 +8,19 @@ Warehouse Twin helps teams model warehouse operations, replay records and compar
 
 | Contribution | Before implementation | Before merge |
 |---|---|---|
-| Documentation | A small correction can go straight to a PR | One independent owner checks the instructions |
-| Bug fix | Show the expected behavior and a failing example | One independent owner checks the regression test |
-| Minor improvement | Identify the subsystem and show the measurable benefit | One independent owner checks compatibility and cost |
+| Documentation | A small correction can go straight to a PR | One code owner checks the instructions |
+| Bug fix | Show the expected behavior and a failing example | One code owner checks the regression test |
+| Minor improvement | Identify the subsystem and show the measurable benefit | One code owner checks compatibility and cost |
 | Roadmap feature | Link an issue with accepted scope and a testable outcome | Two maintainers agree on scope and one independent owner reviews the final code |
 | New feature or architectural change | Discuss the proposal and agree on scope first | Record the group decision and obtain independent code review |
 
-One human code owner other than the PR author can approve routine contributions, including fixes that restore documented behavior. The reviewer may use AI to inspect the diff, reproduce the problem and run tests. They can also push routine corrections. The human makes the decision and remains accountable. Every required check must pass on the current revision.
+## Routine review
 
-Ask a second maintainer to agree before changing a public contract, architecture, security boundary, permissions, licensing, governance or release authority. Record that agreement on the proposal or PR. GitHub enforces one code owner approval. Maintainers check the extra agreement for sensitive changes. Report vulnerabilities [privately](SECURITY.md).
+External contributions require approval from a human code owner other than the author. This includes fork PRs and work brought in from a contributor on an internal branch. A reviewer may push routine corrections and approve the updated contribution after checking the changes. AI can help reproduce a defect and review the diff. The human owns the decision.
+
+For a routine PR authored entirely by @mattmattkim on a branch in this repository, @mattmattkim may authorize the exact reviewed revision after AI-assisted verification. This exception covers documentation corrections, fixes that restore documented behavior and small compatible improvements. Record the decision and verification on the PR. Every required check must pass against current main. A new revision requires a fresh decision.
+
+All other PRs need independent approval. Ask a second maintainer to agree before changing a public contract, architecture, security boundary, permissions, licensing, governance or release authority. Record that agreement on the proposal or PR. If scope or authorship is unclear, use independent review. Report vulnerabilities [privately](SECURITY.md).
 
 ## Decide what belongs
 

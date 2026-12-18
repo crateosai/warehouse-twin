@@ -71,7 +71,7 @@ Fill in the four evidence lines in the [PR template](.github/pull_request_templa
 
 For changes that require all four fields, a maintainer posts a verification comment after CI finishes. Name the tested commit, link the hosted checks and describe what passed locally. Distinguish individual PR results from tests of several changes together. Explain failures, skips and remaining limits. Keep private data out of the comment.
 
-After a push, base update or rerun, the maintainer checks the new results and updates the same comment. A missing or stale comment blocks the merge. The person merging confirms that the evidence covers the current revision, required checks passed and an independent reviewer approved the change.
+After a push, base update or rerun, the maintainer checks the new results and updates the same comment. A missing or stale comment blocks the merge. The person merging confirms that the evidence covers the current revision, required checks passed and the PR has independent approval or a recorded [routine internal decision](GOVERNANCE.md#routine-review).
 
 Use [the evidence guide](docs/evidence.md) for user-facing terms. Separate data origin from replay mode. Name the input, units, denominator, time window, coverage and assumptions for each metric. Keep conflicting events and show what remains unconfirmed. Include a negative example with missing or contradictory evidence. Check that the same limits reach the UI, Help, agent guidance, examples and exports.
 
