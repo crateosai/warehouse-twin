@@ -1,0 +1,26 @@
+name: Feature or architecture proposal
+description: Discuss scope before building a reusable capability.
+labels: [enhancement, needs-decision]
+body:
+  - type: input
+    id: roadmap
+    attributes:
+      label: Roadmap theme or discussion link
+  - type: textarea
+    id: need
+    attributes:
+      label: Operator problem and two synthetic warehouse configurations
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Existing options, proposed interface, alternatives and maintenance cost
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Acceptance example, failure case and compatibility impact
+    validations:
+      required: true

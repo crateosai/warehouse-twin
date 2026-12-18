@@ -1,0 +1,75 @@
+name: Prepare release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Reviewed package version with v prefix
+        required: true
+      warehouse:
+        description: Successful Verify Twin main run ID
+        required: true
+      study:
+        description: Successful manually dispatched Verify Twin study main run ID
+        required: true
+      publication:
+        description: Successful Publication main run ID
+        required: true
+      draft:
+        description: Create an unpublished draft after verification
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+concurrency:
+  group: warehouse-twin-release
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.repository == 'crateosai/warehouse-twin' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check reviewed public inputs before running project code
+        run: python3 scripts/publication.py
+      - name: Verify exact main revision and trusted artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          WAREHOUSE: ${{ inputs.warehouse }}
+          STUDY: ${{ inputs.study }}
+          PUBLICATION: ${{ inputs.publication }}
+        run: |
+          python3 scripts/release.py "$TAG" "$GITHUB_SHA" "$RUNNER_TEMP/files" "$WAREHOUSE" "$STUDY" "$PUBLICATION"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: candidate-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/files/
+            ${{ runner.temp }}/notes.md
+          if-no-files-found: error
+  draft:
+    needs: candidate
+    if: inputs.draft && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: candidate-${{ github.sha }}
+      - name: Create draft for human review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          refs=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$TAG" <<< "$refs"; then exit 1; fi
+          (cd files && sha256sum -c ./*.sha256)
+          gh release create "$TAG" files/*.zip files/*.sha256 --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md

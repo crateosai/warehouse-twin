@@ -9,8 +9,10 @@ import tempfile
 
 if __package__:
     from .publication import scan
+    from .public_ci import require_synthetic
 else:
     from publication import scan
+    from public_ci import require_synthetic
 from zipfile import ZipFile
 
 
@@ -36,6 +38,8 @@ def verify(path, revision):
         for name, digest in files.items():
             data = archive.read(name)
             scan(name, data)
+            if name.startswith('dataset/') and name.endswith('/facility.json'):
+                require_synthetic(json.loads(data).get('meta'))
             if hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(f"Digest mismatch for {name}")
 

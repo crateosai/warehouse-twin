@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check reviewed public inputs before running project code
+        run: python3 scripts/publication.py
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -34,6 +36,7 @@ jobs:
       - run: bash verification/build-study-replay-pair.sh "$RUNNER_TEMP/study"
       - name: Verify the facility and EPCIS schemas for the three study buildings
         run: |
+          python3 scripts/public_ci.py "$RUNNER_TEMP"/study/replay-{asrs,cart,robots}/facility.json
           # verify-schemas.py checks the pinned SHA-256 before parsing.
           curl --fail --silent --show-error --location https://ref.gs1.org/standards/epcis/2.0.1/epcis-json-schema.json --output "$RUNNER_TEMP/epcis-schema.json"
           python scripts/verify-schemas.py "$RUNNER_TEMP/epcis-schema.json" "$RUNNER_TEMP/study/replay-asrs" "$RUNNER_TEMP/study/replay-cart" "$RUNNER_TEMP/study/replay-robots"
@@ -44,6 +47,7 @@ jobs:
           cp -R "$RUNNER_TEMP/study/replay-asrs" app/public/dataset/shuttle
           cp -R "$RUNNER_TEMP/study/replay-cart" app/public/dataset/cart
           cp -R "$RUNNER_TEMP/study/replay-robots" app/public/dataset/robots
+          python3 scripts/public_ci.py app/public/dataset/{,amr/,shuttle/,cart/,robots/}facility.json
           VITE_TWIN_ENABLE_STUDY=true npm run build
           npm ci --prefix verification
           npm exec --prefix verification -- playwright install --with-deps chromium
@@ -56,11 +60,14 @@ jobs:
         with:
           name: warehouse-study-${{ github.sha }}
           path: ${{ runner.temp }}/warehouse-study.zip
+      - name: Stage reviewed study screenshots
+        run: python3 scripts/public_ci.py --stage study "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v6
-        if: always()
         with:
           name: shuttle-study-browser-evidence
-          path: ${{ runner.temp }}/study-browser/
+          path: ${{ runner.temp }}/public-study/*.png
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Record the verified study revision
         id: verified
@@ -78,6 +85,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check reviewed public inputs before running project code
+        run: python3 scripts/publication.py
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -94,6 +103,7 @@ jobs:
           STUDY_SEED: ${{ matrix.seed }}
         run: |
           bash verification/build-study-replay-pair.sh "$RUNNER_TEMP/study" "$STUDY_SEED"
+          python3 scripts/public_ci.py "$RUNNER_TEMP"/study/replay-{asrs,cart,robots}/facility.json
           # verify-schemas.py checks the pinned SHA-256 before parsing.
           curl --fail --silent --show-error --location https://ref.gs1.org/standards/epcis/2.0.1/epcis-json-schema.json --output "$RUNNER_TEMP/epcis-schema.json"
           python scripts/verify-schemas.py "$RUNNER_TEMP/epcis-schema.json" "$RUNNER_TEMP/study/replay-asrs" "$RUNNER_TEMP/study/replay-cart" "$RUNNER_TEMP/study/replay-robots"

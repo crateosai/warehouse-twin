@@ -1,6 +1,18 @@
 # Preparing a public release
 
+Start with the [release manager workflow](governance/releases.md) for version review and publication. The commands below reproduce the standard package locally.
+
 Stage only the files you intend to share. Run `npm run verify:publication` before pushing. It reads the Git index, so stage corrections before rerunning it. The Publication workflow also runs Gitleaks with redacted output. A check on a pull request runs **after** the push. Keep confidential work in a separate private repository.
+
+## Public CI
+
+Treat workflow names, logs and downloadable files as public. Use only generated warehouse shifts and reviewed synthetic fixtures. An import may exercise a real file format, but its contents must be invented. Never connect CI to a warehouse system, pass a private export as a workflow input or use a production credential. Dependencies and standards schemas are build inputs, not warehouse records.
+
+Before approving a fork run, inspect the diff against trusted main, including workflow definitions, scripts, inline test data and every changed fixture. Check the generator or other source of the data. Hashes detect changes, but cannot establish origin. CI starts after a push and cannot retract confidential material.
+
+The publication check reads the staged inventory. Each workflow requires a reviewed `public-workflow` digest. Synthetic examples and fixture files use `synthetic-fixture`. Review the full change before recording a new digest. Register any new workflow in `scripts/public_ci.py` and run the input check immediately after checkout. Generated and packaged demo facilities must identify all six aspects as synthetic.
+
+Warehouse, live and shuttle diagnostics contain only the named PNGs in `scripts/public_ci.py`. Inspect visible labels and rendered content before accepting changes. Stage them only after successful verification, strip metadata and keep them for seven days. Never upload raw traces, logs, databases or whole temporary directories. Versioned packages and release candidates keep their release settings. These rules do not shorten GitHub workflow log retention or change older uploads.
 
 ## Review changed inputs
 

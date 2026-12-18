@@ -8,9 +8,14 @@ from pathlib import Path
 import re
 import subprocess
 
+if __package__:
+    from .public_ci import FIXTURE_ROOTS, check_fixture, check_workflow
+else:
+    from public_ci import FIXTURE_ROOTS, check_fixture, check_workflow
+
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = 'docs/public-inputs.json'
-ROOT_FILES = set('.gitignore AGENTS.md CONTRIBUTING.md LICENSE NOTICE README.md SECURITY.md package.json package-lock.json vitest.config.ts'.split())
+ROOT_FILES = set('.gitignore AGENTS.md CHANGELOG.md GOVERNANCE.md MAINTAINERS.md CONTRIBUTING.md LICENSE NOTICE README.md SECURITY.md package.json package-lock.json vitest.config.ts'.split())
 DIRECTORIES = set('.agents .claude .github app docs gateway generator schemas scripts tests verification'.split())
 TEXT = set('.ts .tsx .mjs .js .py .json .md .yml .css .sh .html .txt .csv'.split())
 MEDIA = {'.png', '.webp', '.glb'}
@@ -24,6 +29,10 @@ SENSITIVE = re.compile(
 
 def category(name):
     path = Path(name)
+    if name.startswith('.github/workflows/'):
+        return 'public-workflow'
+    if name.startswith(FIXTURE_ROOTS) and path.suffix in {'.json', '.csv', '.gz'}:
+        return 'synthetic-fixture'
     if path.suffix in MEDIA:
         return 'model' if path.suffix == '.glb' else 'demo-image'
     if path.name in {'package.json', 'package-lock.json', 'requirements.txt', 'requirements-dev.txt'}:
@@ -35,7 +44,7 @@ def category(name):
 
 def check_path(name):
     path = Path(name)
-    if name in ROOT_FILES or name in {'verification/.gitignore', 'app/src/datasource/local-replay.ts', 'docs/roadmap.md'}:
+    if name in ROOT_FILES or name in {'.github/CODEOWNERS', 'verification/.gitignore', 'app/src/datasource/local-replay.ts', 'docs/roadmap.md'}:
         return
     if (not re.fullmatch(r'[\w.-]+(?:/[\w.-]+)+', name, re.ASCII)
             or path.parts[0] not in DIRECTORIES or '..' in name
@@ -90,6 +99,12 @@ def validate(name, data, inventory, terms=()):
     kind = category(name)
     if kind and inventory.get(name) != [kind, hashlib.sha256(data).hexdigest()]:
         raise ValueError('input has no matching review record')
+    if kind == 'synthetic-fixture':
+        check_fixture(name, data)
+    elif kind == 'public-workflow':
+        check_workflow(name, data)
+    elif name.endswith(('.csv', '.gz', '/facility.json', '/events.epcis.json', '/handling.json')):
+        raise ValueError('Warehouse data must be a reviewed synthetic fixture')
     scan(name, data, terms)
 
 

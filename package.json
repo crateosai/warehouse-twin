@@ -8,6 +8,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "release:plan": "python3.11 scripts/version.py",
     "guide": "node scripts/guide.mjs",
     "prepare:demo": "node scripts/prepare-demo.mjs",
     "build:handoff": "node scripts/build-handoff.mjs",

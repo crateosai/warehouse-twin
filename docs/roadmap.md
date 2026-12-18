@@ -4,6 +4,8 @@ Warehouse Twin is a framework for building warehouse digital twins. You can [run
 
 **Available** covers features you can try now. **Next** describes the improvements we plan to tackle first. **Exploring** lists ideas we’d like to test with contributors. We haven’t set delivery dates.
 
+[Discuss a proposal](https://github.com/crateosai/warehouse-twin/discussions/categories/ideas) or read [how maintainers select work](../GOVERNANCE.md). Look for an issue labeled `accepted-scope` before starting a feature.
+
 ## Warehouse modeling and configuration
 
 ### Available

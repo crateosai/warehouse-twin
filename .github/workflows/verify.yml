@@ -32,6 +32,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check reviewed public inputs before running project code
+        run: python3 scripts/publication.py
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -44,6 +46,7 @@ jobs:
       - run: npm ci
       - run: python -m pip install --require-hashes -r generator/requirements-dev.txt
       - run: npm run prepare:demo
+      - run: python3 scripts/public_ci.py app/public/dataset/{,amr/}facility.json
       - run: npm run typecheck
       - run: npm run typecheck:gateway
       - name: Require component discovery, typed handoffs and pallet wrapper acceptance
@@ -112,18 +115,13 @@ jobs:
           node verification/study-library.mjs http://127.0.0.1:8812/
           node verification/warehouse-library.mjs http://127.0.0.1:8812/ "$RUNNER_TEMP/library-browser"
           npm --prefix verification run browser -- 'http://127.0.0.1:8812/?fidelity=simple' "$RUNNER_TEMP/twin-browser" --milestone
+      - name: Stage reviewed warehouse screenshots
+        run: python3 scripts/public_ci.py --stage warehouse "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v6
-        if: always()
         with:
           name: warehouse-browser-evidence
-          path: |
-            ${{ runner.temp }}/demo-frames/
-            ${{ runner.temp }}/twin-browser/
-            ${{ runner.temp }}/pallet-wrapper.png
-            ${{ runner.temp }}/library-browser/
-            ${{ runner.temp }}/twin-preview.log
-            ${{ runner.temp }}/twin-scale.json
-          if-no-files-found: ignore
+          path: ${{ runner.temp }}/public-warehouse/*.png
+          if-no-files-found: error
           retention-days: 7
       - name: Package the verified replay
         run: |
@@ -183,17 +181,13 @@ jobs:
               fi
             )
           done
+      - name: Stage reviewed live screenshots
+        run: python3 scripts/public_ci.py --stage live "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v6
-        if: always()
         with:
           name: warehouse-live-evidence
-          path: |
-            ${{ runner.temp }}/twin-live-browser/
-            ${{ runner.temp }}/twin-live-crash/
-            ${{ runner.temp }}/twin-live-profile/
-            ${{ runner.temp }}/live-gateway-browser.log
-            ${{ runner.temp }}/live-gateway-profile.log
-          if-no-files-found: ignore
+          path: ${{ runner.temp }}/public-live/*.png
+          if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v6
         with:
