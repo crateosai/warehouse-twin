@@ -110,6 +110,18 @@ describe('master data, transactional data and inventory records', () => {
     expect(await problemsWith(change)).toContain(expected)
   })
 
+  it('does not turn quoted blank pick counts into known zero stock movement', async () => {
+    const header = 'event_id,event_time,event_type,system,from_location,sku,quantity,duration_ms'
+    const pick = 'blank-pick,2026-11-03T13:01:00Z,PICK_CONFIRM,WMS,B-07,BLUE'
+    await expect(importCsv(`${header}\n${pick},"   ",\n`, source)).rejects.toThrow(
+      'PICK_CONFIRM requires from_location, sku, and quantity',
+    )
+    const zero = await importCsv(`${header}\n${pick},0,"   "\n`, source)
+    const [event] = readEvents(zero, source)
+    expect(event.payload?.qty).toBe(0)
+    expect(event.durMs).toBeUndefined()
+  })
+
   it('accepts an ASN without a trailer yet and keeps extra line attributes', async () => {
     expect(await problemsWith(master => { delete master.asns!['ASN-1'].trailerId })).toBe('')
     expect(source.master.asns!['ASN-1'].lines[0]).toMatchObject({ lot: 'L2612-C', expiry: '2027-08-31' })
