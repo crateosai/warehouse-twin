@@ -26,7 +26,7 @@ function siteOffsetAt(format: Intl.DateTimeFormat | undefined, ts: number, suppl
   throw new Error('provide facility timeZone or event_time_zone_offset for the warehouse')
 }
 const number = (value: string | undefined, label: string) => {
-  const result = value === undefined || value === '' ? undefined : Number(value)
+  const result = value?.trim() ? Number(value) : undefined
   if (result !== undefined && (!Number.isFinite(result) || result < 0)) throw new Error(`${label} must be a non-negative number`)
   return result
 }
@@ -87,12 +87,18 @@ export async function importCsv(input: string, facility: FacilityDocument) {
       if (!timestamp.test(row.event_time) || ts === undefined) throw new Error('event_time must have a valid ISO timestamp and zone offset')
 
       const refs = fields<EventRefs>(row.references, 'references')
-      if (row.sku) refs.sku = row.sku
+      if (row.sku) {
+        if (refs.sku !== undefined && refs.sku !== row.sku) throw new Error('sku disagrees with references.sku')
+        refs.sku = row.sku
+      }
       const payload = fields<EventPayload>(row.details, 'details')
       const attributes = columnAttributes(row, extras, payload.attributes)
       if (attributes !== undefined) payload.attributes = attributes
       const qty = number(row.quantity, 'quantity')
-      if (qty !== undefined) payload.qty = qty
+      if (qty !== undefined) {
+        if (payload.qty !== undefined && payload.qty !== qty) throw new Error('quantity disagrees with details.qty')
+        payload.qty = qty
+      }
       if (row.event_type === 'PICK_CONFIRM') {
         if (!row.from_location || !refs.sku || payload.qty === undefined) {
           throw new Error('PICK_CONFIRM requires from_location, sku, and quantity')

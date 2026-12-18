@@ -61,7 +61,7 @@ Each entry describes a boundary that another part of Twin or an external tool co
 - **Output** A validated dataset and preserved source attributes
 - **Consumer** Replay loader and saved warehouse library
 - **Assumptions** Pick quantities count the lowest pickable unit. Extra columns carry context.
-- **Failure** Stop on ambiguous units, malformed timestamps or conflicting attributes.
+- **Failure** Stop on ambiguous units, malformed timestamps, conflicting attributes or contradictory mapped values.
 - **Check** `tests/master-records.test.ts#imports the records example and keeps every attribute it does not read`
 
 ## handoff
@@ -170,9 +170,9 @@ Each entry describes a boundary that another part of Twin or an external tool co
 - **Input** Time-bounded observations, handling tasks and mapped locations
 - **Output** Counts, queue evidence and overlay values with coverage limits
 - **Consumer** Operators reviewing a replay
-- **Assumptions** A concentration of picks alone cannot establish a queue.
+- **Assumptions** A concentration of picks alone cannot establish a queue. Samples include only events through the sample time.
 - **Failure** Disable unsupported analyses and distinguish missing evidence from zero.
-- **Check** `tests/evidence.test.ts#reports 90/5/5 as concentration with zero wait and excludes unmapped and idle aisles`
+- **Check** `tests/metrics-window.test.ts#never reports a future pick and includes the partial final minute`
 
 ## studies
 
