@@ -92,3 +92,12 @@ def test_generator_rejects_picking_bin_as_receiving_door(small_run):
     asn = next(iter(master["asns"].values()))
     asn["doorId"] = next(key for key, loc in master["locations"].items() if loc["type"] == "EACH_PICK")
     assert any("DOCK_IN" in problem for problem in validate_mod._referential_integrity(master, events))
+
+
+def test_generator_rejects_ledger_picks_with_no_matching_event(small_run):
+    _, meta, master, events, handling = small_run
+    original = next(row for row in handling if row["type"] == "PICK" and row.get("orderLineId"))
+    # Keep the original event IDs and times. Only the phantom pick's line differs.
+    phantom = {**original, "id": "SYNTHETIC-EXTRA-PICK", "orderLineId": "SYNTHETIC-NO-EVENT"}
+    problems = validate_mod.validate_bundle(meta=meta, master=master, events=events, handling=[*handling, phantom])
+    assert "handling ledger disagrees with event log for SYNTHETIC-NO-EVENT: " + f"{phantom['qty']} vs 0 units" in problems
