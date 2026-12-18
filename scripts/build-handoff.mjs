@@ -21,6 +21,8 @@ const source = await readFile(archive)
 const digest = (data) => createHash('sha256').update(data).digest('hex')
 const map = JSON.parse(await readFile(mapping, 'utf8'))
 const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+requireValue(record(map), 'Mapping must be a JSON object')
+const { site, name, timeZone, columns, plan } = map
 requireValue(
   map.version === 1 &&
     map.scope === 'confirmed-unit-picks' &&
@@ -49,10 +51,6 @@ function input(filename) {
   requireValue(path.startsWith('inputs/') && files[path]?.length === bytes, 'Invalid input: ' + filename)
   return files[path]
 }
-requireValue(
-  record(map), 'Mapping must be a JSON object',
-)
-const { site, name, timeZone, columns, plan } = map
 requireValue(
   record(plan) && typeof plan.file === 'string' && Array.isArray(plan.boundsPx) &&
     plan.boundsPx.length === 4 && record(plan.racksPx) && record(columns),
