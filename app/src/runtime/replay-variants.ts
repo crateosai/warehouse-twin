@@ -1,3 +1,4 @@
+import { weakestProvenance } from '../contracts/provenance'
 import type { Dataset, TwinEvent } from '../contracts/replay'
 import { warehouseRoutes } from './warehouse-routes'
 import { distance } from './motion'
@@ -168,12 +169,14 @@ export function variant(base: Dataset, mode: Exclude<Mode, 'recorded'>, settings
   const syntheticSource = base.meta.source?.kind === 'synthetic'
   const provenance = synthetic || syntheticSource || base.meta.grounding?.layout === 'synthetic' ? 'synthetic' : 'modeled'
   meta.grounding = {
-    layout: base.meta.grounding?.layout ?? (syntheticSource ? 'synthetic' : 'derived'),
+    layout: base.meta.grounding?.layout ?? (syntheticSource ? 'synthetic' : 'modeled'),
     motion: provenance,
     resources: provenance,
     orders: synthetic || syntheticSource ? 'synthetic' : (base.meta.grounding?.orders ?? 'modeled'),
     inventory: synthetic || syntheticSource ? 'synthetic' : (base.meta.grounding?.inventory ?? 'modeled'),
-    timestamps: synthetic || syntheticSource || base.meta.grounding?.timestamps === 'synthetic' ? 'synthetic' : 'derived',
+    timestamps: synthetic || syntheticSource
+      ? 'synthetic'
+      : weakestProvenance('derived', base.meta.grounding?.timestamps ?? 'modeled'),
   }
   if (synthetic && meta.grounding.layout !== 'synthetic') meta.source.kind = 'imported'
   meta.presentation = {
