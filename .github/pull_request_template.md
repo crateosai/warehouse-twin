@@ -18,7 +18,7 @@ Link the issue or proposal for features. Explain how another warehouse can use t
 - [ ] Confirmed all warehouse inputs are synthetic. Reviewed changed workflow and fixture hashes, screenshot contents and seven-day diagnostic retention.
 
 - [ ] Classified under GOVERNANCE.md. Linked the two scope decisions when required.
-- [ ] Reviewed the actual diff and trust boundaries. Confirmed the current independent approval and resolved objections.
+- [ ] Reviewed the actual diff and trust boundaries. Confirmed independent approval or a recorded routine internal decision for this revision. Resolved objections.
 
 - [ ] Ran publication and subsystem checks. Verified compatibility, redistribution rights and any affected browser journeys.
 - [ ] Required checks passed on the current revision.
