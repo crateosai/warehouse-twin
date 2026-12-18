@@ -11,6 +11,8 @@ from disruptions import Disruptions, WINDOW_START
 @pytest.mark.parametrize(
     ("item", "message"),
     [
+        ({"kind": "door_out", "start_minutes": 1e308}, "start_minutes must be finite"),
+        ({"kind": "trailer_late", "delay_minutes": 1e308}, "delay_minutes must be finite"),
         ({"target": "D-02"}, r"disruptions\[0\].*kind"),
         ({"kind": "door_out", "start_minutes": float("inf")}, "start_minutes must be finite"),
         ({"kind": "door_out", "duration_minutes": float("nan")}, "duration_minutes must be finite"),

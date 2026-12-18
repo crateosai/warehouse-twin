@@ -866,7 +866,8 @@ class Disruption:
             known = ", ".join(sorted(DISRUPTION_KINDS))
             raise ConfigError(f"unknown disruption kind '{self.kind}' (known: {known})")
         for field_name in ("start_minutes", "duration_minutes", "delay_minutes"):
-            if not math.isfinite(getattr(self, field_name)):
+            value = getattr(self, field_name)
+            if not math.isfinite(value) or not math.isfinite(value * 60_000):
                 raise ConfigError(f"disruption {field_name} must be finite")
         if self.duration_minutes < 0:
             raise ConfigError("disruption duration cannot be negative")
