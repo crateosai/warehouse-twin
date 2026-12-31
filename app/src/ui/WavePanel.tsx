@@ -92,11 +92,11 @@ export function WavePanel() {
   )
 
   return (
-    <Card className="pointer-events-auto w-[22rem] border-border bg-card shadow-lg">
+    <Card className="pointer-events-auto flex min-h-0 w-[22rem] flex-col border-border bg-card shadow-lg">
       <CardHeader className="pb-2">
         <CardTitle className="text-sm">Waves</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-2.5">
+      <CardContent className="min-h-0 space-y-2.5 overflow-y-auto">
         <div className="grid grid-cols-4 gap-1.5">
           <Stat label="Planned" value={totals.planned} />
           <Stat label="Picked" value={totals.picked} />
