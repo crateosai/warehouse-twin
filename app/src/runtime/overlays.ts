@@ -123,11 +123,13 @@ export function trafficAt(grid: TrafficGrid, t?: number, out?: Float32Array): Fl
   return target
 }
 
-function isTrafficEvent(ds: Dataset, event: TwinEvent): boolean {
-  // Synthetic runs distinguish powered travel in the event payload. Imported runs carry
-  // reconstructed operator routes without inventing equipment assignments; those routes
-  // are still the intended input to the explicitly modeled-schematic traffic layer.
-  return ds.meta.layout?.mode === 'inferred' || typeof event.payload?.equipment === 'string'
+function trafficEvents(ds: Dataset): TwinEvent[] {
+  const moves = ds.events.filter((event) => (event.payload?.path?.length ?? 0) > 1)
+  if (ds.meta.layout?.mode === 'inferred') return moves
+  // Generated days distinguish powered travel in the event payload. Estimated routes, simulated
+  // picks and imported walks name no equipment; there every supplied path is traffic.
+  const powered = moves.filter((event) => typeof event.payload?.equipment === 'string')
+  return powered.length ? powered : moves
 }
 
 /**
@@ -212,10 +214,8 @@ export function trafficGrid(ds: Dataset, span = overlaySpan(ds)): TrafficGrid {
     slices[slice][cz * cols + cx] += amount
   }
 
-  for (const event of ds.events) {
-    if (!isTrafficEvent(ds, event)) continue
-    const path = event.payload?.path as number[][] | undefined
-    if (!path || path.length < 2) continue
+  for (const event of trafficEvents(ds)) {
+    const path = event.payload?.path as number[][]
 
     for (let i = 1; i < path.length; i += 1) {
       const [ax, , az] = path[i - 1]

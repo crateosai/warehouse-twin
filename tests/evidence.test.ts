@@ -9,8 +9,8 @@ import { worldStateAt } from '../app/src/runtime/playhead'
 import { dataLabel, defaults, modes } from '../app/src/runtime/replay-variants'
 import { formatElapsed } from '../app/src/runtime/clock'
 import { reviewChecks } from '../app/src/runtime/findings'
-import { congestionByFace } from '../app/src/runtime/overlays'
-import type { TwinEvent } from '../app/src/contracts/replay'
+import { congestionByFace, trafficAt, trafficGrid } from '../app/src/runtime/overlays'
+import type { Dataset, TwinEvent } from '../app/src/contracts/replay'
 
 it('stops on the first shortfall without editing the event, even if later receipts cover it', async () => {
   const { dataset, source } = await osprey()
@@ -100,6 +100,25 @@ it('distinguishes synthetic file replay from estimated routes and generated pick
     ['Synthetic data', 'Estimated routes'],
     ['Generated picks', 'Simulation'],
   ])
+})
+
+it('shows traffic along routes that name no equipment and keeps powered travel apart when it is named', async () => {
+  const sum = (field: Float32Array) => field.reduce((total, metres) => total + metres, 0)
+  const metres = (ds: Dataset) => sum(trafficGrid(ds).metres)
+  const base = await osprey()
+  expect(metres(base.dataset)).toBe(0)
+
+  // One picker: 8 m along the first aisle, 21.5 m to the next rack, 8 m along that one.
+  const estimated = structuredClone((await model(base, 'reconstructed', defaults)).dataset)
+  expect(metres(estimated)).toBeCloseTo(37.5, 3)
+  const grid = trafficGrid(estimated)
+  expect(sum(trafficAt(grid, estimated.meta.windowStart))).toBe(0)
+  expect(sum(trafficAt(grid, estimated.meta.windowEnd))).toBeCloseTo(37.5, 3)
+  expect(metres((await model(base, 'synthetic', defaults)).dataset)).toBeGreaterThan(37.5)
+
+  const powered = estimated.events.find((event) => event.type === 'PICK_MOVE' && event.durMs! > 1)!
+  powered.payload = { ...powered.payload, equipment: 'REACH_TRUCK' }
+  expect(metres(estimated)).toBeCloseTo(8, 3)
 })
 
 it('reports 90/5/5 as concentration with zero wait and excludes unmapped and idle aisles', async () => {
